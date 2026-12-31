@@ -77,14 +77,27 @@ export async function GET(
   });
 
   const payload = (await upstream.json().catch(() => ({}))) as {
+    selection_required?: boolean;
+    selection_id?: string;
     connection?: { display_name?: string | null; username?: string | null };
     connections?: { display_name?: string | null; username?: string | null }[];
     detail?: string;
   };
 
   if (!upstream.ok) {
-    return settingsRedirect({
+    const errQuery: Record<string, string> = {
       error: payload.detail || `Could not connect your ${provider} account`,
+    };
+    if (provider === "facebook" || provider === "instagram") {
+      errQuery.retry = provider;
+    }
+    return settingsRedirect(errQuery);
+  }
+
+  if (payload.selection_required && payload.selection_id) {
+    return settingsRedirect({
+      select: provider,
+      sid: payload.selection_id,
     });
   }
 

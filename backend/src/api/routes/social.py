@@ -172,8 +172,64 @@ async def complete_connection(
         request, db, session_only=True, require_team_manager=True
     )
     body = await _json_body(request)
+    service = _service(request, db)
+    normalized = (provider or "").strip().lower()
+
+    # Meta Unified Login (Facebook Pages & Instagram Business): NEVER auto-select.
+    # Stage ALL fetched accounts encrypted in Redis and let the user choose in UI.
+    if normalized in {"facebook", "instagram"}:
+        from ...social.pending_selection import save_pending_selection
+
+        try:
+            code = str(body.get("code") or "")
+            state = str(body.get("state") or "")
+            prov = service._provider(normalized)
+            await service._ensure_not_paused(normalized, ctx.user_id)
+            if not code or not state:
+                raise HTTPException(status_code=400, detail="Missing OAuth code or state")
+            state_row = await service.repo.consume_oauth_state(db, state)
+            if (
+                not state_row
+                or state_row["user_id"] != ctx.user_id
+                or state_row["provider"] != prov.name
+                or state_row.get("team_id") != ctx.team_id
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="This sign-in link has expired or does not belong to you. Try connecting again.",
+                )
+            tokens = await service._call_provider(
+                prov.exchange_code,
+                code=code,
+                redirect_uri=state_row["redirect_uri"],
+                code_verifier=state_row.get("code_verifier"),
+            )
+            account_pairs = await service._call_provider(
+                prov.fetch_accounts, tokens.access_token
+            )
+            staged = await save_pending_selection(
+                get_config(),
+                user_id=ctx.user_id,
+                team_id=ctx.team_id,
+                provider=prov.name,
+                account_pairs=account_pairs,
+            )
+            return {
+                "selection_required": True,
+                "selection_id": staged["selection_id"],
+                "provider": staged["provider"],
+                "count": staged["count"],
+            }
+        except SocialError as exc:
+            raise _http_error(exc)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+    # YouTube (untouched existing flow).
     try:
-        connections = await _service(request, db).complete_connections(
+        connections = await service.complete_connections(
             ctx.user_id,
             provider,
             code=str(body.get("code") or ""),
@@ -183,6 +239,58 @@ async def complete_connection(
     except SocialError as exc:
         raise _http_error(exc)
     return {"connection": connections[0], "connections": connections}
+
+
+@router.get("/selections/{selection_id}")
+async def get_selection(
+    selection_id: str, request: Request, db: AsyncSession = Depends(get_db)
+):
+    from ...social.pending_selection import get_pending_selection_public
+
+    ctx = await _allowed_context(
+        request, db, session_only=True, require_team_manager=True
+    )
+    data = await get_pending_selection_public(
+        get_config(),
+        selection_id=selection_id,
+        user_id=ctx.user_id,
+        team_id=ctx.team_id,
+    )
+    if not data:
+        raise HTTPException(
+            status_code=404,
+            detail="This account selection session has expired. Please click Connect again.",
+        )
+    return data
+
+
+@router.post("/selections/{selection_id}/confirm")
+async def confirm_selection(
+    selection_id: str, request: Request, db: AsyncSession = Depends(get_db)
+):
+    from ...social.pending_selection import confirm_pending_selection
+
+    ctx = await _allowed_context(
+        request, db, session_only=True, require_team_manager=True
+    )
+    body = await _json_body(request)
+    raw_ids = body.get("selected_ids")
+    if not isinstance(raw_ids, list):
+        raise HTTPException(status_code=400, detail="selected_ids must be a list")
+    try:
+        saved = await confirm_pending_selection(
+            db,
+            get_config(),
+            selection_id=selection_id,
+            user_id=ctx.user_id,
+            team_id=ctx.team_id,
+            selected_ids=[str(item) for item in raw_ids],
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {"connection": saved[0], "connections": saved}
 
 
 @router.delete("/connections")

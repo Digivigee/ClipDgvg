@@ -76,6 +76,7 @@ class FacebookProvider(SocialProvider):
             "config_id": self.config.facebook_config_id,
             "response_type": "code",
             "override_default_response_type": "true",
+            "auth_type": "rerequest",
             "state": state,
         }
         return f"{AUTHORIZE_URL}?{urlencode(params)}"
@@ -193,33 +194,67 @@ class FacebookProvider(SocialProvider):
             scopes=",".join(SCOPES),
         )
 
-    def fetch_accounts(self, access_token: str) -> List[Tuple[AccountProfile, OAuthTokens]]:
-        """Fetch all managed Facebook Pages and their permanent Page Access Tokens."""
-        response = self.http.get(
-            f"{GRAPH_API}/me/accounts",
-            params={
-                "fields": "id,name,access_token,category,picture{url},link,tasks",
-                "limit": 100,
-            },
-            headers=self._auth_headers(access_token),
-            timeout=DEFAULT_HTTP_TIMEOUT,
-        )
-        self._raise_for_status(response, "load your Facebook Pages")
-        payload = response.json()
-        pages = payload.get("data") or []
-        if not pages:
-            assigned_res = self.http.get(
-                f"{GRAPH_API}/me/assigned_pages",
-                params={
-                    "fields": "id,name,access_token,category,picture{url},link,tasks",
-                    "limit": 100,
-                },
-                headers=self._auth_headers(access_token),
+    def _fetch_all_graph_items(
+        self,
+        url: str,
+        *,
+        params: Dict[str, Any],
+        headers: Dict[str, str],
+        max_pages: int = 50,
+    ) -> tuple[List[Dict[str, Any]], int]:
+        """Follow Meta Graph API paging.next until all items are collected."""
+        items: List[Dict[str, Any]] = []
+        next_url: Optional[str] = url
+        next_params: Optional[Dict[str, Any]] = params
+        last_status = 200
+        for _ in range(max_pages):
+            if not next_url:
+                break
+            response = self.http.get(
+                next_url,
+                params=next_params,
+                headers=headers,
                 timeout=DEFAULT_HTTP_TIMEOUT,
             )
-            if assigned_res.status_code < 400:
-                pages = assigned_res.json().get("data") or []
-        results: List[Tuple[AccountProfile, OAuthTokens]] = []
+            last_status = response.status_code
+            if response.status_code >= 400:
+                if not items:
+                    return [], last_status
+                logger.warning("Facebook pagination stopped at HTTP %s", response.status_code)
+                break
+            payload = response.json()
+            batch = payload.get("data") or []
+            if isinstance(batch, list):
+                items.extend(batch)
+            paging = payload.get("paging") or {}
+            next_url = str(paging.get("next") or "").strip() or None
+            # paging.next already includes signed cursor/fields query parameters.
+            next_params = None
+        return items, last_status
+
+    def fetch_accounts(self, access_token: str) -> List[Tuple[AccountProfile, OAuthTokens]]:
+        """Fetch ALL managed Facebook Pages (with pagination) and their Page Access Tokens."""
+        headers = self._auth_headers(access_token)
+        fields = (
+            "id,name,picture{url},access_token,category,link,tasks,"
+            "instagram_business_account{id,username,name,profile_picture_url}"
+        )
+        pages, status_code = self._fetch_all_graph_items(
+            f"{GRAPH_API}/me/accounts",
+            params={"fields": fields, "limit": 100},
+            headers=headers,
+        )
+        if status_code >= 400 and not pages:
+            logger.warning("Facebook /me/accounts returned HTTP %s; trying /me/assigned_pages", status_code)
+
+        if not pages:
+            pages, _ = self._fetch_all_graph_items(
+                f"{GRAPH_API}/me/assigned_pages",
+                params={"fields": fields, "limit": 100},
+                headers=headers,
+            )
+
+        deduped: Dict[str, Tuple[AccountProfile, OAuthTokens]] = {}
         for page in pages:
             page_id = str(page.get("id") or "").strip()
             page_token = str(page.get("access_token") or "").strip()
@@ -228,6 +263,9 @@ class FacebookProvider(SocialProvider):
             picture_data = (page.get("picture") or {}).get("data") or {}
             avatar_url = picture_data.get("url")
             page_name = page.get("name") or f"Facebook Page {page_id}"
+            ig_acct = page.get("instagram_business_account") or {}
+            ig_username = str(ig_acct.get("username") or "").strip() or None
+            ig_id = str(ig_acct.get("id") or "").strip() or None
             profile = AccountProfile(
                 external_account_id=page_id,
                 display_name=page_name,
@@ -239,10 +277,11 @@ class FacebookProvider(SocialProvider):
                     "category": page.get("category"),
                     "link": page.get("link"),
                     "tasks": page.get("tasks") or [],
+                    "linked_ig_id": ig_id,
+                    "linked_ig_username": ig_username,
                     "auth_mode": "meta_unified",
                 },
             )
-            # Page Access Tokens obtained from a long-lived user token do not expire.
             tokens = OAuthTokens(
                 access_token=page_token,
                 refresh_token=None,
@@ -250,14 +289,15 @@ class FacebookProvider(SocialProvider):
                 scopes=",".join(SCOPES),
                 raw={"auth_mode": "meta_unified", "page_id": page_id},
             )
-            results.append((profile, tokens))
+            deduped[page_id] = (profile, tokens)
 
-        if not results:
+        logger.info("Facebook fetched %d unique managed Page(s) from %d raw item(s)", len(deduped), len(pages))
+        if not deduped:
             raise SocialProviderError(
                 "No managed Facebook Page was found for this account. "
-                "Make sure you are an admin of a Facebook Page and selected it during login."
+                "Make sure you are an admin of a Facebook Page, click Reconnect, and select your Page(s) in the popup."
             )
-        return results
+        return list(deduped.values())
 
     def fetch_profile(self, access_token: str) -> AccountProfile:
         return self.fetch_accounts(access_token)[0][0]

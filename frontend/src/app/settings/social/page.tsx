@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SocialAccountPickerModal } from "@/components/social-account-picker-modal";
 import { SocialProviderIcon } from "@/components/social-provider-icon";
 import { YouTubeSmallIcon } from "@/components/youtube-icon";
 import { PAGE_NARROW, PageHeader } from "@/components/app/page";
@@ -88,13 +89,25 @@ function SocialSettingsContent() {
   const [actionError, setError] = useState<string | null>(null);
   const error = actionError ?? (settings.isError ? settings.error.message || t("page.loadError") : null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [retryProvider, setRetryProvider] = useState<"facebook" | "instagram" | null>(null);
+  const [pickerProvider, setPickerProvider] = useState<"facebook" | "instagram" | null>(null);
+  const [pickerSelectionId, setPickerSelectionId] = useState<string | null>(null);
 
-  // Surface the result of an OAuth round-trip, then clean the URL.
+  // Surface the result of an OAuth round-trip (or open the Meta picker modal), then clean the URL.
   useEffect(() => {
+    const select = searchParams.get("select");
+    const sid = searchParams.get("sid");
+    if ((select === "facebook" || select === "instagram") && sid) {
+      setPickerProvider(select);
+      setPickerSelectionId(sid);
+      router.replace("/settings/social");
+      return;
+    }
     const connected = searchParams.get("connected");
     const account = searchParams.get("account");
     const count = Number(searchParams.get("count") || "1");
     const oauthError = searchParams.get("error");
+    const retry = searchParams.get("retry");
     if (!connected && !oauthError) return;
     if (connected === "youtube" || connected === "facebook" || connected === "instagram") {
       const label = PROVIDER_LABELS[connected];
@@ -107,10 +120,12 @@ function SocialSettingsContent() {
             ? `${label} connected as ${account}!`
             : `${label} connected!`;
       setNotice(message);
+      setRetryProvider(null);
       toast.success(message);
     }
     if (oauthError) {
       setError(oauthError);
+      setRetryProvider(retry === "facebook" || retry === "instagram" ? retry : null);
       toast.error(oauthError);
     }
     router.replace("/settings/social");
@@ -173,7 +188,17 @@ function SocialSettingsContent() {
         {error && (
           <Alert variant="destructive">
             <AlertIcon className="h-4 w-4" />
-            <AlertDescription>{error}</AlertDescription>
+            <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+              <span>{error}</span>
+              {retryProvider && (
+                <Button asChild size="sm" variant="outline" className="shrink-0 gap-1.5 border-destructive/40 text-foreground">
+                  <a href={`/api/social/connect/${retryProvider}`}>
+                    <RefreshIcon className="size-3.5" />
+                    Reconnect
+                  </a>
+                </Button>
+              )}
+            </AlertDescription>
           </Alert>
         )}
         {notice && (
@@ -294,6 +319,32 @@ function SocialSettingsContent() {
           )}
         </section>
       </div>
+      <SocialAccountPickerModal
+        provider={pickerProvider}
+        selectionId={pickerSelectionId}
+        onClose={() => {
+          setPickerProvider(null);
+          setPickerSelectionId(null);
+        }}
+        onConnected={(connectedProvider, count, firstName) => {
+          const label = PROVIDER_LABELS[connectedProvider];
+          const message =
+            count > 1
+              ? connectedProvider === "facebook"
+                ? `${count} Facebook Pages connected!`
+                : `${count} ${label} accounts connected!`
+              : firstName
+                ? `${label} connected as ${firstName}!`
+                : `${label} connected!`;
+          setPickerProvider(null);
+          setPickerSelectionId(null);
+          setError(null);
+          setRetryProvider(null);
+          setNotice(message);
+          toast.success(message);
+          void queryClient.invalidateQueries({ queryKey: socialSettingsKeys.all });
+        }}
+      />
     </main>
   );
 }
