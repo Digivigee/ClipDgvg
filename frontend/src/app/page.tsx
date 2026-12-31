@@ -6,7 +6,7 @@ import { HomeRouter } from "@/components/home-router";
 import { IntlScope } from "@/components/intl-scope";
 import { assignLanding, LANDING_COOKIE } from "@/lib/landing-experiment";
 import { getLandingFaqs } from "@/lib/landing-faq";
-import { COMPANY_NAME, getSiteUrl } from "@/lib/site";
+import { APP_STORE_URL, COMPANY_NAME, getSiteUrl } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
