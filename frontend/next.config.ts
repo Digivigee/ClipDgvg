@@ -60,16 +60,22 @@ const nextConfig: NextConfig = {
       "/tours/:path*",
       "/billing/:path*",
       "/brand/:path*",
-      // Only the pictures: articles depend on the reader's language.
-      "/blog/:file.webp",
-      "/desktop/:path*",
     ].map((source) => ({
       source,
       headers: [{ key: "Cache-Control", value: STATIC_MEDIA_CACHE_CONTROL }],
     }));
   },
   async redirects() {
-    return [{ source: "/download", destination: "/downloads", permanent: false }];
+    return [
+      { source: "/download", destination: "/", permanent: true },
+      { source: "/downloads", destination: "/", permanent: true },
+      { source: "/downloads/:path*", destination: "/", permanent: true },
+      { source: "/affiliate", destination: "/", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
+      { source: "/open-source-video-clipper", destination: "/", permanent: true },
+      { source: "/changelog", destination: "/", permanent: true },
+    ];
   },
   async rewrites() {
     const afterFiles = [
@@ -101,7 +107,7 @@ export default posthogPersonalApiKey && posthogProjectId
       host: posthogHost.replace(/^https:\/\/(us|eu)\.i\.posthog\.com$/, "https://$1.posthog.com"),
       sourcemaps: {
         enabled: true,
-        releaseName: "supoclip-web",
+        releaseName: "digiclip-web",
         releaseVersion: process.env.POSTHOG_RELEASE_VERSION?.trim() || undefined,
         deleteAfterUpload: true,
       },

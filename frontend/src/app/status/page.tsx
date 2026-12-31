@@ -76,8 +76,10 @@ export default async function StatusPage() {
       <header className="border-b bg-background">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="" width={24} height={24} className="rounded-lg dark:invert" />
-            <span className="font-display text-lg font-bold">SupoClip</span>
+            <Image src="/logo.png" alt="DigiClip" width={24} height={24} className="rounded-lg dark:invert" />
+            <span className="font-display text-lg font-bold">
+              <span className="text-foreground">Digi</span><span className="text-[#06d002]">Clip</span>
+            </span>
           </Link>
           <span className="text-sm text-muted-foreground">{t("title")}</span>
         </div>
@@ -106,7 +108,7 @@ export default async function StatusPage() {
                     <time dateTime={window.startsAt.toISOString()}>
                       {formatMaintenanceRange({ startsAt: window.startsAt.toISOString(), endsAt: window.endsAt.toISOString() }, intlLocale(locale))}
                     </time>{" "}
-                    {t("timezone")}
+                    IST
                   </p>
                   <p className="mt-3 whitespace-pre-line leading-7 text-muted-foreground">{window.description}</p>
                 </article>
@@ -140,8 +142,8 @@ export default async function StatusPage() {
                 </p>
                 <p className="mt-6 text-xs text-muted-foreground">
                   {t("lastUpdated")}{" "}
-                  <time dateTime={component.updatedAt.toISOString()}>{component.updatedAt.toLocaleString(intlLocale(locale), { timeZone: "Europe/Zurich", dateStyle: "long", timeStyle: "short" })}</time>{" "}
-                  {t("timezone")}
+                  <time dateTime={component.updatedAt.toISOString()}>{component.updatedAt.toLocaleString(intlLocale(locale), { timeZone: "Asia/Kolkata", dateStyle: "long", timeStyle: "short" })}</time>{" "}
+                  IST
                 </p>
               </div>
             </section>

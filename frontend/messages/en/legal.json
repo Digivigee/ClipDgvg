@@ -1,19 +1,19 @@
 {
   "bindingNotice": "The English version of this document is the legally binding one. This translation is provided for convenience.",
-  "hostedApp": "Hosted App",
+  "hostedApp": "Online App",
   "lastUpdated": "Last updated: {date}",
-  "back": "Back to ClipDgvg",
+  "back": "Back to DigiClip",
   "terms": {
-    "metaTitle": "Terms of Service | ClipDgvg",
-    "metaDescription": "The terms that govern your use of the ClipDgvg apps and hosted video-clipping service, including subscriptions purchased on the web or through the App Store.",
-    "ogTitle": "ClipDgvg Terms of Service",
-    "ogDescription": "The terms that govern your use of ClipDgvg.",
+    "metaTitle": "Terms of Service | DigiClip",
+    "metaDescription": "The terms that govern your use of DigiClip, the 100% free online AI video clipper operated by DIGIVIGEE.",
+    "ogTitle": "DigiClip Terms of Service",
+    "ogDescription": "The terms that govern your use of DigiClip.",
     "title": "Terms of Service",
     "privacyLink": "Privacy Policy",
     "agreement": {
       "title": "Agreement",
-      "p1": "These Terms of Service (“Terms”) are between you and {company} (formerly {formerCompany}) (“we,” “us,” “our”), the operator of the ClipDgvg apps and hosted service (the “Service”), which turn long-form videos into short, captioned clips. By creating an account or using the Service you agree to these Terms. If you do not agree, do not use the Service.",
-      "p2": "ClipDgvg is also available as open-source software you can self-host. These Terms apply to the SupoClip-operated hosted service; self-hosted instances are governed by the applicable software license and the operator’s own terms."
+      "p1": "These Terms of Service (“Terms”) are between you and {company} (“we,” “us,” “our”), the operator of DigiClip (the “Service”), a free online tool that turns long-form videos into short, captioned clips. By creating an account or using the Service you agree to these Terms.",
+      "p2": "DigiClip runs directly in your browser using your own Google Gemini API key for AI analysis and local Whisper for transcription."
     },
     "account": {
       "title": "Your Account",
@@ -25,13 +25,13 @@
       "p2": "You are solely responsible for having the necessary rights to any content you submit, including videos referenced by URL. You may not use the Service to process content that infringes the rights of others, is unlawful, or violates a platform’s terms that bind you."
     },
     "billing": {
-      "title": "Subscriptions & Billing",
-      "p1": "Paid plans (for example Pro and Creator) include a monthly allowance of source-video minutes and a maximum output resolution. Each video uses its full length, rounded up to the minute, when processing starts; jobs that fail without producing clips don't count. Allowances reset monthly, including on yearly plans, and unused minutes don't carry over. The same plan entitlement applies to your account regardless of where you purchased it.",
-      "webLabel": "Purchases on the web.",
-      "web": "Web subscriptions are billed by our payment processor, Stripe, on a monthly basis. They renew automatically until canceled. You can cancel anytime via the billing portal in Settings; access continues until the end of the paid period.",
-      "iosLabel": "Purchases in the iOS app.",
-      "ios": "Subscriptions purchased in the iOS app are billed to your Apple ID as auto-renewable subscriptions. Payment is charged at confirmation of purchase, and the subscription renews automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel App Store subscriptions in your device’s subscription settings; they cannot be managed from the web. Refunds for App Store purchases are handled by Apple.",
-      "p2": "A subscription is managed by the platform where it was purchased. Prices may change with notice; changes apply at the next renewal. Except where required by law or by the platform’s refund policy, fees are non-refundable."
+      "title": "Free Online Service & API Keys",
+      "p1": "DigiClip is free to use online with no subscription plans or payment processing. AI features run using the Google Gemini API key you optionally provide in Settings; any quotas or usage charges on that key are governed by your Google account.",
+      "webLabel": "Browser-based access.",
+      "web": "All editing, clipping, and exporting happens through the DigiClip web application with zero software downloads.",
+      "iosLabel": "API key control.",
+      "ios": "You can add, replace, or delete your encrypted Gemini API key anytime in Settings.",
+      "p2": "We do not charge subscription fees or collect payment card information."
     },
     "acceptable": {
       "title": "Acceptable Use",
@@ -43,7 +43,7 @@
     },
     "ip": {
       "title": "Intellectual Property",
-      "p1": "The Service, including its software, design, and branding, is owned by {company} or its licensors. The open-source components are licensed under their respective licenses. These Terms do not grant you any rights to our trademarks."
+      "p1": "The Service, including its interface, design, and branding, is owned by {company} or its licensors. These Terms do not grant you any rights to our trademarks."
     },
     "disclaimers": {
       "title": "Disclaimers",
@@ -63,19 +63,19 @@
     },
     "contact": {
       "title": "Contact Us",
-      "body": "Questions about these Terms? Email us at <email>support@supoclip.com</email>."
+      "body": "Questions about these Terms? Email us at <email>support@digivigee.com</email>."
     }
   },
   "privacy": {
-    "metaTitle": "Privacy Policy | ClipDgvg",
-    "metaDescription": "How ClipDgvg collects, uses, shares, and protects your data when you use the ClipDgvg video-clipping service.",
-    "ogTitle": "ClipDgvg Privacy Policy",
-    "ogDescription": "How ClipDgvg handles your data.",
+    "metaTitle": "Privacy Policy | DigiClip",
+    "metaDescription": "How DigiClip collects, uses, shares, and protects your data when you use the DigiClip video-clipping service.",
+    "ogTitle": "DigiClip Privacy Policy",
+    "ogDescription": "How DigiClip handles your data.",
     "title": "Privacy Policy",
     "overview": {
       "title": "Overview",
-      "p1": "{company} (formerly {formerCompany}) (“we,” “us”) operates the ClipDgvg apps and hosted service (the “Service”) and is the controller responsible for personal data processed to provide them. This Privacy Policy explains how we collect, use, share, and protect information when you use the Service, which turns long-form videos into short, captioned clips.",
-      "p2": "ClipDgvg is also available as open-source software you can self-host. If you use a self-hosted instance operated by you or a third party, that operator—not ClipDgvg—is responsible for the data processed by that instance. This policy describes the SupoClip-operated hosted service."
+      "p1": "{company} (“we,” “us”) operates DigiClip (the “Service”) and is responsible for personal data processed to provide it. This Privacy Policy explains how we collect, use, share, and protect information when you use DigiClip.",
+      "p2": "DigiClip is a browser-based online AI video clipper. Audio transcription runs locally via Whisper, and AI clip selection runs using your own encrypted Google Gemini API key."
     },
     "collect": {
       "title": "Information We Collect",
@@ -83,20 +83,20 @@
       "account": "When you create an account we collect your name, email address, and a securely hashed password. Authentication is handled by our auth provider; we do not store plaintext passwords.",
       "contentLabel": "Content you provide.",
       "content": "To generate clips, we process the video URLs you submit (for example links to videos you are authorized to use) and any video files you upload. We store the resulting clips, transcripts, captions, and related processing metadata so you can view, edit, and export them. You are responsible for having the rights to any content you submit.",
-      "billingLabel": "Billing information.",
-      "billing": "Paid plans are processed by our payment processor, Stripe. We do not store your full card number; we retain your subscription status and a customer identifier needed to manage billing.",
+      "billingLabel": "BYOK Gemini API keys.",
+      "billing": "If you add your own Google Gemini API key in Settings, we store it using AES-256-GCM encryption. We do not collect payment card details or process paid subscriptions.",
       "usageLabel": "Usage, device, and log data.",
       "usage": "We collect session identifiers, IP address, and basic technical logs to operate, secure, and debug the Service. If analytics are enabled for the hosted site, we use a privacy-friendly analytics provider that does not build cross-site advertising profiles. We also use PostHog on the hosted site to understand how the product is used, to replay sessions (with everything typed into form fields masked), and to receive error reports so we can fix problems.",
       "campaignLabel": "Campaign and referral information.",
       "campaign1": "When you visit our website while signed out, your browser keeps a record of how you first arrived, for up to 90 days. It stores this in your browser's local storage, not in a cookie. The record includes campaign tags in the link you followed (such as <utmSource>utm_source</utmSource>, <utmCampaign>utm_campaign</utmCampaign>, or a <ref>ref</ref> code), the domain of the referring website (not the full address), the page you landed on, and the time of that visit. Page addresses are reduced to their route, so share links and project IDs are never recorded. Nothing is recorded while you are signed in.",
-      "campaign2": "The first account to sign in on that browser claims the record, and it is then deleted from the browser so no other account can use it. If that account is new, we save the record to it once, shortly after sign-up. We also note when you first download or export a clip. We use this to learn which channels bring people who find ClipDgvg useful. If analytics are enabled, the sign-up and clip-export events we send to our analytics provider include the same campaign fields. We don't use this information for advertising or sell it. You can remove the record from your browser by clearing site data for supoclip.com."
+      "campaign2": "The first account to sign in on that browser claims the record, and it is then deleted from the browser so no other account can use it. If that account is new, we save the record to it once, shortly after sign-up. We also note when you first download or export a clip. We use this to learn which channels bring people who find DigiClip useful. If analytics are enabled, the sign-up and clip-export events we send to our analytics provider include the same campaign fields. We don't use this information for advertising or sell it. You can remove the record from your browser by clearing site data for DigiClip."
     },
     "use": {
       "title": "How We Use Your Information",
       "li1": "Provide the Service—process your videos and generate, edit, and export clips.",
       "li2": "Authenticate you and keep your account secure.",
-      "li3": "Process payments and manage subscriptions.",
-      "li4": "Send transactional email (for example sign-up confirmation, completion notices, and billing receipts).",
+      "li3": "Protect and manage your encrypted user-supplied Gemini API key.",
+      "li4": "Send transactional email (for example sign-up confirmation and completion notices).",
       "li5": "Maintain, debug, secure, and improve the Service.",
       "li6": "Understand which campaigns and referring sites lead to sign-ups and first clip exports.",
       "li7": "If you connect a social account, publish the clips you choose and show you how they perform.",
@@ -104,23 +104,23 @@
     },
     "social": {
       "title": "Connected Social Accounts",
-      "p1": "You can connect a YouTube, TikTok, or Instagram account so ClipDgvg can publish clips for you. Connecting is optional, happens through the platform's own sign-in page, and we never see your password for that platform.",
+      "p1": "You can connect a YouTube, TikTok, or Instagram account so DigiClip can publish clips for you. Connecting is optional, happens through the platform's own sign-in page, and we never see your password for that platform.",
       "accessLabel": "What we access and why.",
       "li1": "<label>Basic profile</label> (account ID, display name, username, profile picture) — to show which account is connected.",
       "li2": "<label>Permission to upload or publish</label> — to post the clips you choose, with the title, caption, visibility, and time you set. We never post anything you didn't ask us to.",
-      "li3": "<label>Statistics for posts made through ClipDgvg</label> (views, likes, comments, shares) — to show you how your clips perform and, once you have enough results, to tailor clip selection for your own future videos.",
+      "li3": "<label>Statistics for posts made through DigiClip</label> (views, likes, comments, shares) — to show you how your clips perform and, once you have enough results, to tailor clip selection for your own future videos.",
       "tokens": "We store the access tokens the platform issues in encrypted form and use them only for the purposes above. We do not sell this data, use it for advertising, share it with other users, or use it to train general-purpose AI models.",
       "disconnectLabel": "Disconnecting and deletion.",
-      "disconnect": "You can disconnect an account at any time from the Social page. Disconnecting deletes the stored tokens immediately, cancels any posts still scheduled for that account, and asks the platform to revoke ClipDgvg's access where it supports that. You can also remove records of published posts, including their statistics, from the app. Deleting your ClipDgvg account removes all of this data. You can also revoke access from the platform itself, for Google at <google>Google security settings</google>. To ask us to delete this data, email <email>privacy@supoclip.com</email>.",
+      "disconnect": "You can disconnect an account at any time from the Social page. Disconnecting deletes the stored tokens immediately, cancels any posts still scheduled for that account, and asks the platform to revoke DigiClip's access where it supports that. You can also remove records of published posts, including their statistics, from the app. Deleting your DigiClip account removes all of this data. You can also revoke access from the platform itself, for Google at <google>Google security settings</google>. To ask us to delete this data, email <email>privacy@digivigee.com</email>.",
       "youtubeLabel": "YouTube and Google.",
-      "youtube": "ClipDgvg uses YouTube API Services. By connecting a YouTube account you agree to the <youtubeTerms>YouTube Terms of Service</youtubeTerms>, and Google's handling of your data is described in the <googlePrivacy>Google Privacy Policy</googlePrivacy>. ClipDgvg's use and transfer to any other app of information received from Google APIs will adhere to the <googleApi>Google API Services User Data Policy</googleApi>, including the Limited Use requirements."
+      "youtube": "DigiClip uses YouTube API Services. By connecting a YouTube account you agree to the <youtubeTerms>YouTube Terms of Service</youtubeTerms>, and Google's handling of your data is described in the <googlePrivacy>Google Privacy Policy</googlePrivacy>. DigiClip's use and transfer to any other app of information received from Google APIs will adhere to the <googleApi>Google API Services User Data Policy</googleApi>, including the Limited Use requirements."
     },
     "processors": {
       "title": "Service Providers & Subprocessors",
       "intro": "We share data with vendors that process it on our behalf, only as needed to provide the Service:",
       "li1": "<label>Transcription</label> — to transcribe audio from your videos.",
       "li2": "<label>AI/LLM providers</label> — to analyze transcripts and identify clip-worthy segments.",
-      "li3": "<label>Stripe</label> — payment processing.",
+      "li3": "<label>Google AdSense</label> — advertising delivery and cookie disclosures where enabled.",
       "li4": "<label>Email delivery</label> — transactional emails.",
       "li5": "<label>Hosting & infrastructure</label> — to run the Service.",
       "li6": "<label>Analytics</label> — when enabled, to measure site visits, sign-ups, and clip exports.",
@@ -135,7 +135,7 @@
     },
     "rights": {
       "title": "Your Rights & Choices",
-      "p1": "You can access and update your account information in the app. You can delete individual tasks and clips at any time. You can delete your account—which removes your associated data—from the app, or by contacting us at <email>privacy@supoclip.com</email>.",
+      "p1": "You can access and update your account information in the app. You can delete individual tasks and clips at any time. You can delete your account—which removes your associated data—from the app, or by contacting us at <email>privacy@digivigee.com</email>.",
       "p2": "Depending on where you live (for example under GDPR or CCPA/CPRA), you may have rights to access, correct, delete, or port your personal data, and to object to or restrict certain processing. To exercise these rights, contact us at the address below. We will not discriminate against you for exercising your rights."
     },
     "security": {
@@ -156,8 +156,8 @@
     },
     "contact": {
       "title": "Contact Us",
-      "body": "Questions about this policy or your data? Email us at <email>privacy@supoclip.com</email>."
+      "body": "Questions about this policy or your data? Email us at <email>privacy@digivigee.com</email>."
     }
   },
-  "operatorDetails": "Service operator: {company}, a Delaware limited liability company (file number {registration}). Registered office: {address}. Legal notices: <legal>{legalEmail}</legal>."
+  "operatorDetails": "Service operator: {company}. Legal notices: <legal>{legalEmail}</legal>."
 }

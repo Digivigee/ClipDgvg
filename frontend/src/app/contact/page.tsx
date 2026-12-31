@@ -16,16 +16,16 @@ import {
 export async function generateMetadata(): Promise<Metadata> {
   const url = `${getSiteUrl()}/contact`;
   return {
-    title: { absolute: "Contact Us | ClipDgvg" },
+    title: { absolute: "Contact Us | DigiClip" },
     description:
-      "Contact the ClipDgvg team at Digivigee for product support, Gemini API key setup help, privacy requests, DMCA notices, or partnerships.",
+      "Contact the DigiClip team at DIGIVIGEE for product support, Gemini API key setup help, privacy requests, DMCA notices, or partnerships.",
     alternates: pageAlternates("/contact"),
     openGraph: {
-      title: "Contact Us | ClipDgvg",
-      description: "Get in touch with ClipDgvg support and legal teams.",
+      title: "Contact Us | DigiClip",
+      description: "Get in touch with DigiClip support and legal teams.",
       type: "website",
       url,
-      siteName: "ClipDgvg",
+      siteName: "DigiClip",
     },
   };
 }
@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <LegalPageShell
       title="Contact Us"
-      subtitle={`We typically respond within 24–48 business hours. Reach ${COMPANY_NAME} / ClipDgvg below.`}
+      subtitle={`We typically respond within 24–48 business hours. Reach ${COMPANY_NAME} / DigiClip below.`}
       activePath="/contact"
     >
       <LegalSection title="Send Us a Message">
@@ -72,7 +72,7 @@ export default function ContactPage() {
 
       <LegalSection title="Operator Details">
         <p>
-          <strong className="text-foreground">Platform:</strong> ClipDgvg ({DEFAULT_SITE_URL})
+          <strong className="text-foreground">Platform:</strong> DigiClip ({DEFAULT_SITE_URL})
           <br />
           <strong className="text-foreground">Operated by:</strong> {COMPANY_NAME}
           <br />

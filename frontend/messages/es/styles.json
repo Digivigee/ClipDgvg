@@ -10,7 +10,7 @@
     "learnHint": "Añade clips que ya hiciste y recibe preajustes que se parecen a ellos.",
     "run": {
       "adding": "Sigue añadiendo tus clips.",
-      "learning": "SupoClip está viendo tus clips.",
+      "learning": "DigiClip está viendo tus clips.",
       "ready": "Tus estilos están listos. Elige cuáles conservar.",
       "failed": "No funcionó. Mira qué puedes hacer.",
       "saved": "Añade clips que ya hiciste y recibe preajustes que se parecen a ellos.",
@@ -179,19 +179,19 @@
   },
   "add": {
     "title": "Aprender de tus clips",
-    "body": "Añade clips terminados que te gusten. SupoClip encuentra los estilos que usas y crea un preajuste para cada uno."
+    "body": "Añade clips terminados que te gusten. DigiClip encuentra los estilos que usas y crea un preajuste para cada uno."
   },
   "agent": {
     "title": "Deja que lo haga tu agente",
     "body": "Busca tus clips, pregunta qué cambiarías y los sube.",
     "prompt": {
-      "help": "Ayúdame a enseñarle a SupoClip mi estilo de edición. Mira clips que ya terminé y convierte cada estilo en un preajuste.",
+      "help": "Ayúdame a enseñarle a DigiClip mi estilo de edición. Mira clips que ya terminé y convierte cada estilo en un preajuste.",
       "guide": "Lee primero {url}. Explica cómo subir clips.",
       "clips": "Pregúntame dónde están mis clips terminados u ofrécete a buscarlos. Busca solo donde te diga que sí.",
       "pick": "Elige de 10 a 20 clips, muéstrame la lista y espera mi visto bueno antes de subirlos. No cambies ni borres ninguno de mis archivos.",
       "changes": "Pregúntame si quiero que algo sea diferente a partir de ahora, como subtítulos más grandes o sin título, y pásalo.",
-      "only": "No me preguntes nada más. SupoClip descubre los estilos por sí solo.",
-      "finish": "Cuando termines, dime que pulse Empezar a aprender en SupoClip.",
+      "only": "No me preguntes nada más. DigiClip descubre los estilos por sí solo.",
+      "finish": "Cuando termines, dime que pulse Empezar a aprender en DigiClip.",
       "key": "Clave:"
     },
     "copy": "Copiar mensaje",

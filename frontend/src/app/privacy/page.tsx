@@ -9,17 +9,17 @@ const LAST_UPDATED = "December 31, 2026";
 export async function generateMetadata(): Promise<Metadata> {
   const url = `${getSiteUrl()}/privacy`;
   return {
-    title: { absolute: "Privacy Policy | ClipDgvg" },
+    title: { absolute: "DigiClip Privacy Policy" },
     description:
-      "Learn how ClipDgvg collects, uses, stores, and protects your information, including Google AdSense advertising cookies, DoubleClick disclosures, and encrypted Gemini API keys.",
+      "Learn how DigiClip collects, uses, stores, and protects your information, including Google AdSense advertising cookies, DoubleClick disclosures, and encrypted Gemini API keys.",
     alternates: pageAlternates("/privacy"),
     openGraph: {
-      title: "Privacy Policy | ClipDgvg",
+      title: "Privacy Policy | DigiClip",
       description:
-        "Privacy Policy for ClipDgvg covering user data, encrypted BYOK Gemini API keys, cookies, and Google AdSense disclosures.",
+        "Privacy Policy for DigiClip covering user data, encrypted BYOK Gemini API keys, cookies, and Google AdSense disclosures.",
       type: "website",
       url,
-      siteName: "ClipDgvg",
+      siteName: "DigiClip",
     },
   };
 }
@@ -28,13 +28,13 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      subtitle={`How ClipDgvg (${DEFAULT_SITE_URL}), operated by ${COMPANY_NAME}, collects, uses, and protects your personal information.`}
+      subtitle={`How DigiClip (${DEFAULT_SITE_URL}), operated by ${COMPANY_NAME}, collects, uses, and protects your personal information.`}
       lastUpdated={LAST_UPDATED}
       activePath="/privacy"
     >
       <LegalSection title="1. Overview">
         <p>
-          Welcome to <strong>ClipDgvg</strong> (operated by <strong>{COMPANY_NAME}</strong>, available at{" "}
+          Welcome to <strong>DigiClip</strong> (operated by <strong>{COMPANY_NAME}</strong>, available at{" "}
           <a href={DEFAULT_SITE_URL} className="text-foreground underline underline-offset-4">
             {DEFAULT_SITE_URL}
           </a>
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           our website or use our AI video clipping tools, how we use it, and the choices you have.
         </p>
         <p>
-          By accessing or using ClipDgvg, you agree to the practices described in this Privacy Policy. If you do not
+          By accessing or using DigiClip, you agree to the practices described in this Privacy Policy. If you do not
           agree, please discontinue use of the site.
         </p>
       </LegalSection>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="3. How We Use Your Information">
         <ul className="list-disc space-y-2 pl-6">
-          <li>To provide, operate, maintain, and improve ClipDgvg.</li>
+          <li>To provide, operate, maintain, and improve DigiClip.</li>
           <li>To process your videos, generate captions, and return clips using your configured Gemini API key.</li>
           <li>To authenticate your account, prevent abuse, and respond to support or legal requests.</li>
           <li>To analyze site performance and understand aggregate usage trends.</li>
@@ -84,14 +84,14 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="4. Google AdSense & Third-Party Advertising Cookies" id="advertising">
         <p>
           We may use third-party advertising companies, including <strong>Google AdSense</strong>, to serve ads when
-          you visit ClipDgvg. These companies may use information about your visits to this and other websites to
+          you visit DigiClip. These companies may use information about your visits to this and other websites to
           provide advertisements about goods and services of interest to you.
         </p>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong className="text-foreground">Third-party vendors (including Google):</strong> Google uses cookies
             (including the DoubleClick / advertising cookie) to serve ads based on a user&apos;s prior visits to
-            ClipDgvg or other websites on the internet.
+            DigiClip or other websites on the internet.
           </li>
           <li>
             <strong className="text-foreground">Personalized ads opt-out:</strong> You may opt out of personalized
@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="8. Children's Information">
         <p>
-          ClipDgvg is not directed to children under the age of 13 (or 16 in certain jurisdictions). We do not
+          DigiClip is not directed to children under the age of 13 (or 16 in certain jurisdictions). We do not
           knowingly collect personally identifiable information from children. If you believe a child has provided
           personal information, please contact us so we can remove it promptly.
         </p>

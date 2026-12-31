@@ -34,17 +34,17 @@ it("reports unavailable status when the database cannot be reached", async () =>
   expect(screen.queryByText("Operational")).not.toBeInTheDocument();
 });
 
-it("lists scheduled maintenance in Zurich time above the components", async () => {
+it("lists scheduled maintenance in IST time above the components", async () => {
   findMany.mockResolvedValue([{ ...component, status: "operational", headline: "Operational", description: "Downloads are working normally." }]);
   findWindows.mockResolvedValue([{
-    id: "server-updates", title: "Server updates", description: "SupoClip will be briefly unavailable.",
+    id: "server-updates", title: "Server updates", description: "DigiClip will be briefly unavailable.",
     startsAt: new Date("2099-12-06T15:00:00Z"), endsAt: new Date("2099-12-06T16:00:00Z"),
   }]);
   render(await StatusPage());
   expect(screen.getByRole("heading", { name: "Scheduled maintenance" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Server updates" })).toBeInTheDocument();
   expect(screen.getByText("Scheduled")).toBeInTheDocument();
-  expect(screen.getByText("Sunday, December 6, 4:00 PM–5:00 PM")).toBeInTheDocument();
+  expect(screen.getByText("Sunday, December 6, 8:30 PM–9:30 PM")).toBeInTheDocument();
 });
 
 it("keeps the component status when maintenance windows cannot be read", async () => {

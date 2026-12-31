@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "SupoClip – Ubah Video Panjang Jadi Shorts & TikTok Bersubtitle",
-    "description": "Tempel tautan YouTube, Twitch, atau Kick, atau unggah video Anda. SupoClip memotong klip vertikal 9:16 yang mengikuti pembicara, subtitle kata per kata, dan tanpa watermark. Klip pertama gratis.",
+    "title": "DigiClip – Ubah Video Panjang Jadi Shorts & TikTok Bersubtitle",
+    "description": "Tempel tautan YouTube, Twitch, atau Kick, atau unggah video Anda. DigiClip memotong klip vertikal 9:16 yang mengikuti pembicara, subtitle kata per kata, dan tanpa watermark. Klip pertama gratis.",
     "openGraphDescription": "Ubah video panjang YouTube, VOD Twitch/Kick, dan file unggahan jadi klip 9:16 bersubtitle tanpa watermark. Klip pertama gratis, atau host sendiri dengan Docker.",
     "twitterDescription": "Ubah video panjang jadi Shorts dan TikTok 9:16 bersubtitle tanpa watermark. Klip pertama gratis, atau host sendiri dengan Docker.",
     "keywords": {
@@ -19,13 +19,13 @@
       "featureExports": "Ekspor YouTube Shorts, TikTok, dan Instagram Reels",
       "featureSelfHost": "Hosting mandiri gratis untuk penggunaan nonkomersial dan kreator perorangan",
       "offerCategory": "Kode sumber untuk hosting mandiri nonkomersial dan kreator perorangan",
-      "ios": "Aplikasi iOS SupoClip: ubah video panjang jadi short vertikal ber-caption dari iPhone.",
+      "ios": "Aplikasi iOS DigiClip: ubah video panjang jadi short vertikal ber-caption dari iPhone.",
       "website": "AI video clipping open source untuk konten pendek."
     }
   },
   "community": {
-    "eyebrow": "Discord SupoClip",
-    "title": "Tempat kumpul kreator SupoClip",
+    "eyebrow": "Discord DigiClip",
+    "title": "Tempat kumpul kreator DigiClip",
     "body": "Bagikan klip untuk masukan jujur, lihat gaya subtitle dan hook kreator lain, atau sampaikan langsung ke tim fitur apa yang harus kami bangun berikutnya.",
     "join": "Gabung ke Discord",
     "activities": {
@@ -46,7 +46,7 @@
       "product": "Produk"
     },
     "columnLinks": "Tautan {heading}",
-    "operator": "SupoClip dioperasikan oleh {company}."
+    "operator": "DigiClip dioperasikan oleh {company}."
   },
   "creator": {
     "codeLead": "Kode",
@@ -67,19 +67,19 @@
   "related": {
     "continueExploring": "Lanjut jelajahi",
     "keepReading": "Lanjut baca",
-    "relatedGuides": "Panduan SupoClip terkait",
+    "relatedGuides": "Panduan DigiClip terkait",
     "read": "Baca"
   },
   "links": {
     "blog_klap_alternative": {
       "eyebrow": "Podcast editing",
-      "title": "Klap vs SupoClip for interviews",
+      "title": "Klap vs DigiClip for interviews",
       "label": "Klap alternative",
       "description": "Compare framing and editing time per usable podcast clip."
     },
     "blog_vizard_alternative": {
       "eyebrow": "Webinar review",
-      "title": "Vizard vs SupoClip for webinars",
+      "title": "Vizard vs DigiClip for webinars",
       "label": "Vizard alternative",
       "description": "Keep a webinar edit ready for late corrections."
     },
@@ -91,21 +91,21 @@
     },
     "blog_tiktok_publishing_is_live": {
       "eyebrow": "Product update",
-      "title": "TikTok publishing is now live in SupoClip",
+      "title": "TikTok publishing is now live in DigiClip",
       "label": "TikTok publishing",
       "description": "Connect TikTok, publish to TikTok and YouTube together on the web, and schedule ahead on Creator."
     },
     "demo": {
       "label": "Demo",
       "eyebrow": "Demo",
-      "title": "Lihat clip sungguhan yang dibuat SupoClip dari video panjang",
+      "title": "Lihat clip sungguhan yang dibuat DigiClip dari video panjang",
       "description": "Tonton hasilnya, lalu lompat ke tiap momen di video sumber asli."
     },
     "ai_video_clipper": {
       "label": "Alat clip video AI",
       "eyebrow": "Clipping video dengan AI",
       "title": "AI video clipper untuk Shorts, Reels, dan TikTok",
-      "description": "Bagaimana SupoClip menemukan momen, menilai kandidat, membingkai wajah, dan menambahkan caption."
+      "description": "Bagaimana DigiClip menemukan momen, menilai kandidat, membingkai wajah, dan menambahkan caption."
     },
     "youtube_shorts_clipper": {
       "label": "Clipper YouTube Shorts",
@@ -119,16 +119,16 @@
       "title": "Video clipper open source yang bisa kamu kendalikan",
       "description": "Apa yang berubah saat host sendiri: kendali, penyedia model, dan infrastruktur."
     },
-    "blog_self_host_supoclip_docker": {
+    "blog_self_host_DigiClip_docker": {
       "label": "Panduan host sendiri",
       "eyebrow": "Panduan Host Sendiri",
-      "title": "Host sendiri SupoClip dengan Docker Compose",
+      "title": "Host sendiri DigiClip dengan Docker Compose",
       "description": "Kebutuhan, variabel environment, boot pertama, penyiapan yang sepenuhnya lokal, dan pemeriksaan produksi."
     },
-    "blog_supoclip_vs_opusclip_klap_vizard": {
+    "blog_DigiClip_vs_opusclip_klap_vizard": {
       "eyebrow": "Comparison",
-      "title": "SupoClip vs OpusClip vs Klap vs Vizard",
-      "label": "SupoClip vs OpusClip, Klap, Vizard",
+      "title": "DigiClip vs OpusClip vs Klap vs Vizard",
+      "label": "DigiClip vs OpusClip, Klap, Vizard",
       "description": "Free plans, price per hour or clip, exports and publishing across four AI clippers."
     },
     "blog_free_opusclip_alternatives": {
@@ -137,10 +137,10 @@
       "label": "Free OpusClip alternatives",
       "description": "What the free tiers of hosted clippers include, and open-source tools with no watermark."
     },
-    "blog_supoclip_vs_opusclip": {
-      "label": "SupoClip vs OpusClip",
+    "blog_DigiClip_vs_opusclip": {
+      "label": "DigiClip vs OpusClip",
       "eyebrow": "Perbandingan",
-      "title": "SupoClip vs OpusClip: perbandingan bersumber",
+      "title": "DigiClip vs OpusClip: perbandingan bersumber",
       "description": "Model harga, deployment, watermark, dan alur kerja, dengan setiap klaim tertaut ke sumber."
     },
     "blog_best_free_opusclip_alternative": {
@@ -149,10 +149,10 @@
       "title": "Alternatif OpusClip gratis terbaik yang di-host sendiri",
       "description": "Kapan clipper open source yang di-host sendiri lebih tepat daripada alat berbasis kredit."
     },
-    "blog_supoclip_vs_supo_live": {
-      "label": "SupoClip vs supo.live",
+    "blog_DigiClip_vs_supo_live": {
+      "label": "DigiClip vs supo.live",
       "eyebrow": "Perbandingan",
-      "title": "SupoClip vs supo.live: kendali open source",
+      "title": "DigiClip vs supo.live: kendali open source",
       "description": "Bandingkan host sendiri, AI clipping, dan alur edit sebelum memilih alat video."
     },
     "sign_up": {
@@ -249,7 +249,7 @@
       "eyebrow": "Open-source comparison",
       "title": "Open-source OpusClip alternatives",
       "label": "Open-source alternatives",
-      "description": "SupoClip, AutoClip, OpenShorts and others: setup, offline use and licenses."
+      "description": "DigiClip, AutoClip, OpenShorts and others: setup, offline use and licenses."
     },
     "faq": {
       "label": "FAQ"
@@ -282,13 +282,13 @@
     "badge": "Klip pertama gratis, tanpa kartu · Tanpa watermark · Ada di iPhone",
     "titleLine1": "Video panjang jadi",
     "titleLine2": "klip siap unggah.",
-    "body": "Tempel tautan YouTube, Twitch, atau Kick, atau unggah file sendiri. SupoClip memilih momen terbaik, memotong 9:16 mengikuti pembicara, menambahkan subtitle kata per kata, lalu memposting langsung ke YouTube Shorts dan TikTok.",
+    "body": "Tempel tautan YouTube, Twitch, atau Kick, atau unggah file sendiri. DigiClip memilih momen terbaik, memotong 9:16 mengikuti pembicara, menambahkan subtitle kata per kata, lalu memposting langsung ke YouTube Shorts dan TikTok.",
     "startClipping": "Buat klip pertama gratis",
     "useHosted": "Coba aplikasi host",
     "viewSource": "Host sendiri di GitHub",
-    "appStoreAria": "Unduh SupoClip di App Store",
+    "appStoreAria": "Unduh DigiClip di App Store",
     "appStoreAlt": "Unduh di App Store",
-    "productHuntAlt": "SupoClip - Ubah video panjang jadi klip vertikal bersubtitle | Product Hunt",
+    "productHuntAlt": "DigiClip - Ubah video panjang jadi klip vertikal bersubtitle | Product Hunt",
     "sources": {
       "upload": "File Anda sendiri",
       "label": "Mendukung"
@@ -321,7 +321,7 @@
         "description": "Masukkan video YouTube, VOD Twitch atau Kick, atau unggah rekaman Anda sendiri hingga 3 jam."
       },
       "gold": {
-        "title": "SupoClip memotong dan memberi skor tiap momen",
+        "title": "DigiClip memotong dan memberi skor tiap momen",
         "description": "Setiap kata ditranskrip, ide utuh dipotong tepat di awal dan akhir kalimat, dibingkai ke 9:16, dan diberi skor hingga 100."
       },
       "export": {
@@ -346,7 +346,7 @@
   "features": {
     "title": "Bagian paling lama saat membuat klip, beres otomatis",
     "body": "Pemotongan, framing pembicara, subtitle, dan ekspor berjalan otomatis agar Anda fokus memilih klip terbaik, bukan bolak-balik timeline.",
-    "eyebrow": "Yang dikerjakan SupoClip",
+    "eyebrow": "Yang dikerjakan DigiClip",
     "captionSample": "Subtitle pas di setiap kata yang diucapkan",
     "ownFonts": "+ Unggah font sendiri",
     "scores": {
@@ -384,14 +384,14 @@
       },
       "export": {
         "title": "Siap untuk semua platform, tanpa watermark",
-        "description": "Ekspor MP4 9:16 siap unggah untuk Shorts, TikTok, dan Reels, dengan B-roll Pexels opsional dan tanpa watermark SupoClip."
+        "description": "Ekspor MP4 9:16 siap unggah untuk Shorts, TikTok, dan Reels, dengan B-roll Pexels opsional dan tanpa watermark DigiClip."
       }
     }
   },
   "dynamicEdits": {
     "eyebrow": "Edit dinamis",
     "title": "Dari potongan podcast bersih sampai edit berenergi tinggi",
-    "body": "Pilih seberapa ramai gaya editnya: Mati, Halus, Tegas, atau Maks. SupoClip menambahkan zoom, subtitle animasi, efek suara, dan musik latar yang cocok. Ganti level di bawah saat video diputar.",
+    "body": "Pilih seberapa ramai gaya editnya: Mati, Halus, Tegas, atau Maks. DigiClip menambahkan zoom, subtitle animasi, efek suara, dan musik latar yang cocok. Ganti level di bawah saat video diputar.",
     "switcherLabel": "Intensitas edit",
     "intensity": {
       "off": {
@@ -430,7 +430,7 @@
       },
       "motion": {
         "title": "Zoom tepat di kalimat penting",
-        "description": "SupoClip menemukan baris yang paling kuat di transkrip lalu melakukan zoom, potong lebih dekat, atau kilatan pas di penyampaiannya."
+        "description": "DigiClip menemukan baris yang paling kuat di transkrip lalu melakukan zoom, potong lebih dekat, atau kilatan pas di penyampaiannya."
       },
       "sound": {
         "title": "Efek suara dan musik sesuai suasana",
@@ -441,12 +441,12 @@
         "description": "Ganti intensitas klip yang sudah jadi tanpa mengulang dari awal, atau atur zoom, subtitle, dan audio satu per satu di editor."
       }
     },
-    "source": "Kedua klip di atas dibuat oleh SupoClip dari <link>{title}</link>."
+    "source": "Kedua klip di atas dibuat oleh DigiClip dari <link>{title}</link>."
   },
   "editor": {
     "eyebrow": "Studio bawaan",
     "title": "Edit setiap klip tanpa pindah aplikasi",
-    "body": "Kebanyakan AI clipper memberi hasil setengah jadi yang tetap harus Anda rapikan di CapCut atau Premiere. Setiap hasil SupoClip terbuka di studio browser untuk membetulkan kata, potong ulang, atur framing, dan ekspor dalam hitungan detik.",
+    "body": "Kebanyakan AI clipper memberi hasil setengah jadi yang tetap harus Anda rapikan di CapCut atau Premiere. Setiap hasil DigiClip terbuka di studio browser untuk membetulkan kata, potong ulang, atur framing, dan ekspor dalam hitungan detik.",
     "tryIt": "Pratinjau interaktif. Klik tab, ganti rasio layar, atau geser slider.",
     "points": {
       "timeline": {
@@ -486,7 +486,7 @@
   "live": {
     "eyebrow": "Klip live",
     "title": "Klip stream-mu selagi masih live.",
-    "body": "Tempel tautan channel-mu di tengah stream. SupoClip menemukan momen terbaik dari yang sudah tayang, jadi klipmu siap sebelum kamu offline.",
+    "body": "Tempel tautan channel-mu di tengah stream. DigiClip menemukan momen terbaik dari yang sudah tayang, jadi klipmu siap sebelum kamu offline.",
     "points": {
       "newest": "Mengklip bagian terbaru stream: 15 menit sampai 2 jam terakhir, atau semua sejauh ini",
       "follow": "Nyalakan “Terus klip” dan batch klip baru datang setiap 30 menit sampai stream selesai",
@@ -505,7 +505,7 @@
   "publish": {
     "eyebrow": "Publikasi & penjadwalan",
     "title": "Jadwalkan klip seminggu dalam sekali duduk",
-    "body": "Hubungkan kanal YouTube dan akun TikTok Anda sekali saja. Tinjau judul dan takarir buatan AI, masukkan tiap klip ke kalender, dan SupoClip memposting tepat waktu meski laptop Anda tertutup.",
+    "body": "Hubungkan kanal YouTube dan akun TikTok Anda sekali saja. Tinjau judul dan takarir buatan AI, masukkan tiap klip ke kalender, dan DigiClip memposting tepat waktu meski laptop Anda tertutup.",
     "platforms": {
       "youtube": "YouTube Shorts",
       "tiktok": "TikTok",
@@ -522,11 +522,11 @@
       },
       "drafts": {
         "title": "Judul dan deskripsi sudah disiapkan",
-        "description": "SupoClip menyusun draf judul, takarir, dan tagar dari transkrip agar Anda tinggal menyunting, bukan mengetik dari nol."
+        "description": "DigiClip menyusun draf judul, takarir, dan tagar dari transkrip agar Anda tinggal menyunting, bukan mengetik dari nol."
       },
       "learn": {
         "title": "Belajar dari tayangan asli Anda",
-        "description": "Jumlah tayangan tersinkron dari kanal Anda sehingga SupoClip tahu hook dan topik mana yang paling ditonton audiens Anda."
+        "description": "Jumlah tayangan tersinkron dari kanal Anda sehingga DigiClip tahu hook dan topik mana yang paling ditonton audiens Anda."
       }
     },
     "plan": "Publikasi langsung ke YouTube Shorts dan TikTok sudah masuk di Pro. Penjadwalan dan kalender tersedia di Creator dan Team.",
@@ -548,7 +548,7 @@
     },
     "generationsPerMonth": "{count} generasi per bulan",
     "selfHost": {
-      "description": "Jalankan SupoClip di komputer sendiri dengan Docker. Gratis untuk pemakaian pribadi dan kreator solo.",
+      "description": "Jalankan DigiClip di komputer sendiri dengan Docker. Gratis untuk pemakaian pribadi dan kreator solo.",
       "features": {
         "crop": "Crop yang berpusat pada wajah",
         "subtitles": "Subtitle sinkron per kata",
@@ -618,7 +618,7 @@
         "answer": "Tempel tautan YouTube, VOD atau klip Twitch dan Kick, atau unggah file video sendiri (hingga 60 GB di Pro dan 90 GB di Creator atau Team). Di Creator dan Team kamu juga bisa meng-clip stream saat masih live. Cocok untuk podcast, wawancara, livestream, vlog, gameplay, dan webinar."
       },
       "selection": {
-        "question": "Bagaimana SupoClip memilih bagian yang dipotong?",
+        "question": "Bagaimana DigiClip memilih bagian yang dipotong?",
         "answer": "Audio ditranskrip kata per kata, lalu AI mencari cerita utuh dan pernyataan lengkap yang dibuka dan ditutup pada kalimat penuh, kemudian memberi skor hingga 100 untuk hook, keterlibatan, nilai, dan daya baginya. Anda tetap bisa memangkas, membagi, atau menggabungkan klip di editor."
       },
       "minutes": {
@@ -626,20 +626,20 @@
         "answer": "Tidak. Paket menghitung durasi video sumber, bukan jumlah klip yang keluar. Pro memberi {proHours} jam per bulan dan Creator {creatorHours} jam, direset tiap bulan termasuk untuk paket tahunan. Video 30 menit memakai 30 menit meski menghasilkan 3 atau 15 klip. Durasi maksimal per video adalah {proMinutes} menit di Pro dan {creatorMinutes} menit di Creator."
       },
       "publishing": {
-        "question": "Bisakah SupoClip langsung posting ke YouTube, TikTok, dan Instagram?",
+        "question": "Bisakah DigiClip langsung posting ke YouTube, TikTok, dan Instagram?",
         "answer": "Posting langsung ke YouTube Shorts dan TikTok sudah aktif di Pro, dan penjadwalan dengan kalender tersedia di Creator dan Team. Publikasi Instagram Reels segera hadir. Sementara ini, ekspor dengan preset Reels lalu unggah sendiri."
       },
       "watermark": {
-        "question": "Apakah klip saya akan diberi watermark SupoClip?",
+        "question": "Apakah klip saya akan diberi watermark DigiClip?",
         "answer": "Tidak pernah. Tidak di klip pertama gratis, tidak di Pro atau Creator, dan tidak saat self-host. Tidak ada tahap watermark di pipeline render kami."
       },
       "languages": {
-        "question": "Bahasa apa saja yang didukung SupoClip?",
-        "answer": "SupoClip mendukung 99+ bahasa lisan lewat AssemblyAI Universal-2, termasuk Bahasa Indonesia, Inggris, Spanyol, Portugis, Jerman, Prancis, Mandarin, Jepang, Hindi, dan Arab. Bahasa terdeteksi otomatis, dan klip serta subtitle mengikuti bahasa video Anda."
+        "question": "Bahasa apa saja yang didukung DigiClip?",
+        "answer": "DigiClip mendukung 99+ bahasa lisan lewat AssemblyAI Universal-2, termasuk Bahasa Indonesia, Inggris, Spanyol, Portugis, Jerman, Prancis, Mandarin, Jepang, Hindi, dan Arab. Bahasa terdeteksi otomatis, dan klip serta subtitle mengikuti bahasa video Anda."
       },
       "selfHost": {
-        "question": "Apakah self-host SupoClip benar-benar gratis?",
-        "answer": "Ya untuk penggunaan nonkomersial, fork, dan kreator perorangan yang membuat klip untuk kanal monetisasi mereka sendiri. Anda menyediakan perangkat dan API key sendiri (atau model lokal Ollama dan Whisper). Perusahaan, agensi, pekerjaan klien, dan hosting berbayar memerlukan izin tertulis terlebih dahulu dari Yves Computer Company LLC."
+        "question": "Apakah self-host DigiClip benar-benar gratis?",
+        "answer": "Ya untuk penggunaan nonkomersial, fork, dan kreator perorangan yang membuat klip untuk kanal monetisasi mereka sendiri. Anda menyediakan perangkat dan API key sendiri (atau model lokal Ollama dan Whisper). Perusahaan, agensi, pekerjaan klien, dan hosting berbayar memerlukan izin tertulis terlebih dahulu dari DIGIVIGEE."
       },
       "cancel": {
         "question": "Bisakah coba dulu sebelum bayar dan berhenti kapan saja?",
@@ -648,22 +648,22 @@
     }
   },
   "openSource": {
-    "badge": "Lisensi Kode Sumber Nonkomersial SupoClip",
+    "badge": "Lisensi Kode Sumber Nonkomersial DigiClip",
     "title": "Kode sumber lengkap, siap di-host sendiri",
-    "body": "Lebih suka pakai perangkat sendiri atau model lokal? Clone repo, tambahkan API key Anda (atau arahkan ke Ollama dan Whisper), lalu jalankan SupoClip secara lokal dengan Docker Compose. Gratis untuk pemakaian pribadi dan kreator solo.",
+    "body": "Lebih suka pakai perangkat sendiri atau model lokal? Clone repo, tambahkan API key Anda (atau arahkan ke Ollama dan Whisper), lalu jalankan DigiClip secara lokal dengan Docker Compose. Gratis untuk pemakaian pribadi dan kreator solo.",
     "commandLabel": "host sendiri",
     "comment": "# tambahkan key transkripsi + LLM (atau Ollama) ke .env",
     "facts": {
-      "license": "Gratis untuk self-host dan fork bagi penggunaan nonkomersial serta kreator perorangan untuk kanal monetisasi milik sendiri. Perusahaan, agensi, pekerjaan untuk klien, dan hosting berbayar memerlukan izin tertulis terlebih dahulu dari Yves Computer Company LLC.",
+      "license": "Gratis untuk self-host dan fork bagi penggunaan nonkomersial serta kreator perorangan untuk kanal monetisasi milik sendiri. Perusahaan, agensi, pekerjaan untuk klien, dan hosting berbayar memerlukan izin tertulis terlebih dahulu dari DIGIVIGEE.",
       "docker": "Jalan dengan satu perintah docker compose (API, worker, frontend, Postgres, dan Redis sudah termasuk)",
       "models": "Pilih stack AI sendiri: Gemini, OpenAI, Anthropic, OpenRouter, atau sepenuhnya lokal dengan Ollama"
     },
-    "ready": "SupoClip berjalan di localhost:3107"
+    "ready": "DigiClip berjalan di localhost:3107"
   },
   "guides": {
     "eyebrow": "Panduan & perbandingan",
     "title": "Panduan praktis untuk podcast, stream, dan self-hosting",
-    "body": "Panduan langsung ke inti soal memotong rekaman panjang, menjalankan SupoClip dengan Docker, dan membandingkannya dengan alat lain.",
+    "body": "Panduan langsung ke inti soal memotong rekaman panjang, menjalankan DigiClip dengan Docker, dan membandingkannya dengan alat lain.",
     "read": "Baca panduan"
   },
   "cta": {
@@ -673,7 +673,7 @@
   "faqPage": {
     "title": "Bahasa, subtitle, dan klip",
     "metaTitle": "FAQ: Bahasa yang didukung dan pemrosesan video",
-    "intro": "Temukan bahasa video Anda dan jawaban tentang transkrip, subtitle, serta cara SupoClip memproses video.",
+    "intro": "Temukan bahasa video Anda dan jawaban tentang transkrip, subtitle, serta cara DigiClip memproses video.",
     "topics": "Topik FAQ",
     "sections": {
       "languages": "Bahasa yang didukung",
@@ -681,7 +681,7 @@
       "general": "Memulai dan paket"
     },
     "languageBadge": "Lebih dari 99 bahasa lisan",
-    "languageIntro": "Aplikasi yang dihosting menggunakan AssemblyAI Universal-2 untuk transkripsi bahasa dan varian regional di bawah ini. SupoClip menggunakan transkrip untuk menemukan klip dan membuat subtitle dalam bahasa asli.",
+    "languageIntro": "Aplikasi yang dihosting menggunakan AssemblyAI Universal-2 untuk transkripsi bahasa dan varian regional di bawah ini. DigiClip menggunakan transkrip untuk menemukan klip dan membuat subtitle dalam bahasa asli.",
     "searchLabel": "Temukan bahasa Anda",
     "searchPlaceholder": "Cari dalam bahasa Anda atau bahasa Inggris…",
     "resultCount": "{count} dari {total} bahasa dan varian",
@@ -698,8 +698,8 @@
         "answer": "Tidak. Aplikasi yang dihosting mendeteksi bahasa lisan setiap video secara otomatis. Mengubah bahasa antarmuka tidak mengubah transkripsi. Ucapan yang jelas dengan sedikit kebisingan latar membantu deteksi yang tepat."
       },
       "translation": {
-        "question": "Bisakah SupoClip menerjemahkan atau mengisi suara video saya?",
-        "answer": "SupoClip membuat transkrip dan subtitle dalam bahasa yang diucapkan dalam video. Terjemahan subtitle otomatis dan sulih suara belum menjadi bagian dari alur pembuatan klip saat ini. Anda dapat memperbaiki teks subtitle di editor sebelum mengekspor."
+        "question": "Bisakah DigiClip menerjemahkan atau mengisi suara video saya?",
+        "answer": "DigiClip membuat transkrip dan subtitle dalam bahasa yang diucapkan dalam video. Terjemahan subtitle otomatis dan sulih suara belum menjadi bagian dari alur pembuatan klip saat ini. Anda dapat memperbaiki teks subtitle di editor sebelum mengekspor."
       },
       "mixed": {
         "question": "Bagaimana jika video berganti-ganti bahasa?",
@@ -730,7 +730,7 @@
   "combined": {
     "hero": {
       "title": "Ubah satu video panjang jadi <mark>klip untuk seminggu</mark>",
-      "body": "Tempel tautan YouTube, Twitch, atau Kick. SupoClip menemukan momen terbaik, memotongnya jadi vertikal, dan menambahkan subtitle.",
+      "body": "Tempel tautan YouTube, Twitch, atau Kick. DigiClip menemukan momen terbaik, memotongnya jadi vertikal, dan menambahkan subtitle.",
       "linkLabel": "Tautan video",
       "linkPlaceholder": "Tempel tautan video",
       "cta": "Buat klip gratis",
@@ -739,7 +739,7 @@
       "note": "Klip pertama gratis. Tanpa kartu, tanpa watermark."
     },
     "demo": {
-      "label": "Yang dikerjakan SupoClip pada video Anda",
+      "label": "Yang dikerjakan DigiClip pada video Anda",
       "raw": "Video Anda",
       "clipAlt": "Klip vertikal siap unggah dengan subtitle",
       "tabs": {
@@ -790,7 +790,7 @@
       }
     },
     "finished": {
-      "title": "Klip sungguhan buatan SupoClip",
+      "title": "Klip sungguhan buatan DigiClip",
       "body": "Ketuk klip mana saja untuk mendengarnya.",
       "sound": "Nyalakan suara",
       "mute": "Matikan suara",
@@ -803,7 +803,7 @@
     },
     "week": {
       "title": "Jadwalkan klip seminggu dalam sekali duduk",
-      "body": "SupoClip menulis judul dan memposting klip Anda tepat waktu, meski laptop tertutup. Penjadwalan tersedia di Creator dan Team.",
+      "body": "DigiClip menulis judul dan memposting klip Anda tepat waktu, meski laptop tertutup. Penjadwalan tersedia di Creator dan Team.",
       "cta": "Buat klip gratis"
     },
     "more": {
@@ -846,6 +846,6 @@
     "body": "Tempel tautan atau seret video ke jendela. Setelah klip siap, simpan semuanya atau seret satu klip langsung ke aplikasi lain.",
     "cta": "Unduh aplikasi",
     "systems": "Untuk Mac, Windows, dan Linux",
-    "pictureAlt": "Aplikasi desktop SupoClip dengan enam klip jadi dan satu klip terpilih"
+    "pictureAlt": "Aplikasi desktop DigiClip dengan enam klip jadi dan satu klip terpilih"
   }
 }

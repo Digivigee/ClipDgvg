@@ -9,16 +9,16 @@ const LAST_UPDATED = "December 31, 2026";
 export async function generateMetadata(): Promise<Metadata> {
   const url = `${getSiteUrl()}/cookie-policy`;
   return {
-    title: { absolute: "Cookie Policy | ClipDgvg" },
+    title: { absolute: "Cookie Policy | DigiClip" },
     description:
-      "Details on how ClipDgvg uses essential cookies, preference cookies, analytics, and Google AdSense advertising cookies, plus how to manage your cookie settings.",
+      "Details on how DigiClip uses essential cookies, preference cookies, analytics, and Google AdSense advertising cookies, plus how to manage your cookie settings.",
     alternates: pageAlternates("/cookie-policy"),
     openGraph: {
-      title: "Cookie Policy | ClipDgvg",
-      description: "Cookie Policy for ClipDgvg explaining essential and advertising cookies.",
+      title: "Cookie Policy | DigiClip",
+      description: "Cookie Policy for DigiClip explaining essential and advertising cookies.",
       type: "website",
       url,
-      siteName: "ClipDgvg",
+      siteName: "DigiClip",
     },
   };
 }
@@ -27,7 +27,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPageShell
       title="Cookie Policy"
-      subtitle={`How cookies and similar technologies are used on ClipDgvg (${DEFAULT_SITE_URL}).`}
+      subtitle={`How cookies and similar technologies are used on DigiClip (${DEFAULT_SITE_URL}).`}
       lastUpdated={LAST_UPDATED}
       activePath="/cookie-policy"
     >
@@ -42,7 +42,7 @@ export default function CookiePolicyPage() {
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong className="text-foreground">Essential cookies:</strong> Strictly necessary for login sessions,
-            CSRF protection, security, and core navigation. ClipDgvg cannot function properly without these.
+            CSRF protection, security, and core navigation. DigiClip cannot function properly without these.
           </li>
           <li>
             <strong className="text-foreground">Preference cookies:</strong> Remember your display settings such as
@@ -63,7 +63,7 @@ export default function CookiePolicyPage() {
       <LegalSection title="3. Google AdSense & DoubleClick Cookies">
         <p>
           Google, as a third-party vendor, uses cookies (including the DoubleClick / advertising cookie) to serve ads
-          on ClipDgvg based on your prior visits to this website or other websites on the internet.
+          on DigiClip based on your prior visits to this website or other websites on the internet.
         </p>
         <p>
           You can opt out of personalized advertising by visiting{" "}
@@ -92,7 +92,7 @@ export default function CookiePolicyPage() {
         <p>
           You can choose <strong>Essential only</strong> or <strong>Accept all</strong> when our cookie banner
           appears. You can also delete or block cookies at any time through your browser settings (Chrome, Firefox,
-          Safari, or Edge). Note that disabling essential cookies may prevent you from signing into ClipDgvg.
+          Safari, or Edge). Note that disabling essential cookies may prevent you from signing into DigiClip.
         </p>
       </LegalSection>
 

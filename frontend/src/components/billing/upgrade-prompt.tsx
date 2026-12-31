@@ -435,22 +435,7 @@ export function UpgradeDialog({ open, onOpenChange, reason, billing, source, ret
             </>
           )}
 
-          {!subscribed && !state?.needsPayment && !isTeamWorkspace && (
-            <div className="mt-3 rounded-lg border app:border-transparent bg-muted/30 app:bg-card app:shadow-surface px-4 py-3">
-              <div className="flex items-center gap-3">
-                <ServerIcon className="size-4 shrink-0 text-muted-foreground" />
-                <p className="flex-1 text-sm font-semibold">{text.t("selfHosted.title")}</p>
-                <span className="text-sm font-semibold">{text.common("plans.free")}</span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{text.t("selfHosted.body")}</p>
-              <Link
-                href="/blog/self-host-supoclip-docker"
-                className="mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
-              >
-                {text.t("selfHosted.guide")} <ArrowRightIcon className="size-3.5" />
-              </Link>
-            </div>
-          )}
+          {/* DigiClip runs 100% free online without self-host guides */}
 
           {target && !subscribed && !state?.needsPayment && <CreatorCodeField className="mt-4 self-start" />}
 

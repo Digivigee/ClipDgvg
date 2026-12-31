@@ -15,17 +15,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Skeleton } from "@/components/ui/skeleton";
 import { authClient, useSession } from "@/lib/auth-client";
 import { useCopyText } from "@/lib/copy-text";
-import { GITHUB_URL } from "@/lib/site";
 import { KeyClientSetup } from "@/components/mcp-setup";
 import { PAGE_NARROW, PageHeader, PageSection } from "@/components/app/page";
 import { AssistantConnect } from "@/components/assistant-connect";
 import { DesktopSessions } from "@/components/settings/desktop-sessions";
 import { apiKeyKeys, useApiKeys, type ApiKey } from "@/lib/queries/settings-api-keys";
 
-const DOCS = [
-  { labelKey: "docsMcp", href: `${GITHUB_URL}/blob/main/mcp/README.md` },
-  { labelKey: "docsRest", href: `${GITHUB_URL}/blob/main/docs/api-reference.md#authenticating-with-api-keys` },
-] as const;
+const DOCS: ReadonlyArray<{ labelKey: string; href: string }> = [];
 
 const NO_KEYS: ApiKey[] = [];
 

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "下载 SupoClip：支持 Mac、Windows 和 Linux",
-    "description": "下载适用于 Mac、Windows 或 Linux 的 SupoClip 桌面应用。粘贴链接或拖入视频，然后保存短片或拖进其他应用。"
+    "title": "下载 DigiClip：支持 Mac、Windows 和 Linux",
+    "description": "下载适用于 Mac、Windows 或 Linux 的 DigiClip 桌面应用。粘贴链接或拖入视频，然后保存短片或拖进其他应用。"
   },
   "badge": "Alpha {version}",
-  "title": "在电脑上使用 SupoClip",
+  "title": "在电脑上使用 DigiClip",
   "body": "粘贴链接，或把视频拖进窗口。播放短片，全部保存，或把其中一个直接拖进其他应用。",
   "signUp": "免费试用",
   "downloadFor": "下载 {system} 版",
   "download": "下载",
   "onComputer": "请在电脑上打开此页面下载应用，或在下方选择文件。",
   "filesTitle": "全部下载",
-  "pictureAlt": "SupoClip 桌面应用，显示六个完成的短片，其中一个已选中",
+  "pictureAlt": "DigiClip 桌面应用，显示六个完成的短片，其中一个已选中",
   "systems": {
     "mac": {
       "name": "Mac",
@@ -34,8 +34,8 @@
     "title": "首次打开",
     "body": "Windows 还不认识这个 Alpha 版，会提醒你一次。",
     "mac": {
-      "1": "打开文件，把 SupoClip 拖进“应用程序”。",
-      "2": "打开 SupoClip，并点按“打开”确认。",
+      "1": "打开文件，把 DigiClip 拖进“应用程序”。",
+      "2": "打开 DigiClip，并点按“打开”确认。",
       "3": "点击“Sign in”，其余步骤在浏览器中完成。"
     },
     "windows": {
@@ -46,14 +46,14 @@
     "linux": {
       "1": "在下载所在的文件夹中打开终端。",
       "2": "运行：",
-      "3": "从应用列表中启动 SupoClip。"
+      "3": "从应用列表中启动 DigiClip。"
     }
   },
   "alpha": {
     "title": "关于 Alpha 版",
     "web": "可以在应用中发布和定时发布片段。Clip Studio 和 AI 聊天会在浏览器中打开。",
     "updates": "应用会自动更新。新版本就绪后，重启应用即可。",
-    "server": "可以使用你在这里的账号，也可以连接你自己的 SupoClip 服务器。登录在浏览器中完成。",
+    "server": "可以使用你在这里的账号，也可以连接你自己的 DigiClip 服务器。登录在浏览器中完成。",
     "source": "应用的源代码<link>在 GitHub 上</link>。"
   }
 }

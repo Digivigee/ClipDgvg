@@ -1,42 +1,30 @@
-export const SITE_NAME = "ClipDgvg";
-export const COMPANY_NAME = "Digivigee";
-export const COMPANY_FORMER_NAME = "Digivigee";
+export const SITE_NAME = "DigiClip";
+export const COMPANY_NAME = "DIGIVIGEE";
+export const COMPANY_FORMER_NAME = "DIGIVIGEE";
 export const COMPANY_LEGAL_EMAIL = "legal@digivigee.com";
 export const SUPPORT_EMAIL = "support@digivigee.com";
 export const PRIVACY_EMAIL = "privacy@digivigee.com";
 export const DMCA_EMAIL = "dmca@digivigee.com";
 export const COMPANY_REGISTRATION_NUMBER = "";
-export const COMPANY_REGISTERED_ADDRESS = "India";
+export const COMPANY_REGISTERED_ADDRESS = "";
 export const COMPANY_PHONE = "";
 export const DEFAULT_SITE_URL = "https://clip.digivigee.com";
 export const HOSTED_APP_URL = DEFAULT_SITE_URL;
-export const GITHUB_URL = "https://github.com/Digivigee/ClipDgvg";
-export const SOURCE_LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
+export const GITHUB_URL = "";
+export const SOURCE_LICENSE_URL = "";
 export const DISCORD_COMMUNITY_URL = "";
-/** The hosted MCP server's Streamable HTTP endpoint (legacy SSE clients use `/sse`). */
-export const HOSTED_MCP_URL = "https://clip.digivigee.com/mcp";
+export const HOSTED_MCP_URL = "";
 
-/** MCP endpoint shown in setup snippets; self-hosters set NEXT_PUBLIC_MCP_URL. */
 export function getMcpUrl() {
-  const value = process.env.NEXT_PUBLIC_MCP_URL?.trim();
-  if (!value) return HOSTED_MCP_URL;
-  try {
-    return new URL(value).toString().replace(/\/$/, "");
-  } catch {
-    return HOSTED_MCP_URL;
-  }
+  return "";
 }
-export const APP_STORE_ID = "6784760040";
-export const APP_STORE_URL = `https://apps.apple.com/us/app/supoclip/id${APP_STORE_ID}`;
-export const PRODUCT_HUNT_URL =
-  "https://www.producthunt.com/products/supoclip?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-supoclip";
-/** Product Hunt's launch badge; it shows the live upvote count once the launch is up. */
-export const PRODUCT_HUNT_BADGE_URL =
-  "https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1276786&theme=dark";
+export const APP_STORE_ID = "";
+export const APP_STORE_URL = "";
+export const PRODUCT_HUNT_URL = "";
+export const PRODUCT_HUNT_BADGE_URL = "";
 
-/** Opens the App Store's offer-code redemption for a creator's custom code (the "Creator offer"). */
-export function appStoreRedeemUrl(code: string) {
-  return `https://apps.apple.com/redeem?ctx=offercodes&id=${APP_STORE_ID}&code=${encodeURIComponent(code.toUpperCase())}`;
+export function appStoreRedeemUrl(_code: string) {
+  return "";
 }
 
 export function getSiteUrl() {

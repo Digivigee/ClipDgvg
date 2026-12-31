@@ -2,7 +2,7 @@ import { DYNAMIC_EDITS_INTERVIEW } from "@/lib/dynamic-edits-demo";
 
 /**
  * `demo.mp4` holds four synced pictures of the same 12.4 seconds of `DEMO_SOURCE` (lib/demo.ts), side by
- * side: the original 16:9 picture, then real SupoClip renders of its 9:16 clip (captions, Max, Subtle).
+ * side: the original 16:9 picture, then real DigiClip renders of its 9:16 clip (captions, Max, Subtle).
  * One file, so the demo can switch between them without losing a frame.
  */
 export const DEMO_VIDEO = "/clips/hero/demo.mp4";
@@ -20,14 +20,14 @@ export const EPISODE_LENGTH = 1815;
 /** Where the good moments start in the episode. The first one is the clip that plays. */
 export const MOMENT_STARTS = [260, 520, 672, 841, 1054, 1369, 1599] as const;
 
-/** Three of them as SupoClip lists them. The scores are illustrative. */
+/** Three of them as DigiClip lists them. The scores are illustrative. */
 export const RANKED = [
   { at: 260, title: "Publishing every Monday grew listeners 10x", still: DEMO_RAW_STILL, score: 92 },
   { at: 1369, title: "10 million views, yet nobody remembered", still: "/clips/hero/moment-6.webp", score: 87 },
   { at: 841, title: "The £40,000 shopping list", still: "/clips/hero/moment-4.webp", score: 84 },
 ] as const;
 
-/** Finished clips with sound, all made by SupoClip. The Blender ones are CC BY 3.0 (public/clips/articles/sources.json). */
+/** Finished clips with sound, all made by DigiClip. The Blender ones are CC BY 3.0 (public/clips/articles/sources.json). */
 export const FINISHED = [
   { id: "monday", ...DYNAMIC_EDITS_INTERVIEW.max },
   { id: "film", src: "/clips/articles/ton-1.mp4", poster: "/clips/articles/ton-1.jpg" },

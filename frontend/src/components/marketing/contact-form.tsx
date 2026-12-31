@@ -21,7 +21,7 @@ export function ContactForm() {
       return;
     }
     const mailtoUrl =
-      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`[ClipDgvg] ${subject} — ${name.trim()}`)}` +
+      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`[DigiClip] ${subject} — ${name.trim()}`)}` +
       `&body=${encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`)}`;
     window.location.href = mailtoUrl;
     setSubmitted(true);

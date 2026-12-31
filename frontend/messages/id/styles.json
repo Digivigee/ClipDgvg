@@ -10,7 +10,7 @@
     "learnHint": "Tambahkan klip yang sudah kamu buat dan dapatkan preset yang cocok.",
     "run": {
       "adding": "Lanjutkan menambah klipmu.",
-      "learning": "SupoClip sedang melihat klipmu.",
+      "learning": "DigiClip sedang melihat klipmu.",
       "ready": "Gayamu sudah siap. Pilih yang mau disimpan.",
       "failed": "Tidak berhasil. Lihat yang bisa dilakukan.",
       "saved": "Tambahkan klip yang sudah kamu buat dan dapatkan preset yang cocok.",
@@ -179,19 +179,19 @@
   },
   "add": {
     "title": "Belajar dari klipmu",
-    "body": "Tambahkan klip jadi yang kamu suka. SupoClip menemukan gaya yang kamu pakai dan membuat preset untuk masing-masing."
+    "body": "Tambahkan klip jadi yang kamu suka. DigiClip menemukan gaya yang kamu pakai dan membuat preset untuk masing-masing."
   },
   "agent": {
     "title": "Biarkan agenmu yang mengerjakan",
     "body": "Agen mencari klipmu, bertanya apa yang ingin kamu ubah, lalu mengunggahnya.",
     "prompt": {
-      "help": "Bantu aku mengajarkan gaya editku ke SupoClip. SupoClip melihat klip yang sudah kuselesaikan dan mengubah tiap gaya menjadi preset.",
+      "help": "Bantu aku mengajarkan gaya editku ke DigiClip. DigiClip melihat klip yang sudah kuselesaikan dan mengubah tiap gaya menjadi preset.",
       "guide": "Baca {url} dulu. Di sana dijelaskan cara mengunggah klip.",
       "clips": "Tanyakan di mana klip jadiku, atau tawarkan untuk mencarinya. Cari hanya di tempat yang kusetujui.",
       "pick": "Pilih 10 sampai 20 klip, tunjukkan daftarnya, dan tunggu persetujuanku sebelum mengunggahnya. Jangan ubah atau hapus file milikku.",
       "changes": "Tanyakan apakah ada yang ingin kuubah mulai sekarang, misalnya teks lebih besar atau tanpa judul, lalu sampaikan.",
-      "only": "Jangan tanyakan hal lain. SupoClip menemukan gayanya sendiri.",
-      "finish": "Kalau sudah selesai, suruh aku menekan Mulai belajar di SupoClip.",
+      "only": "Jangan tanyakan hal lain. DigiClip menemukan gayanya sendiri.",
+      "finish": "Kalau sudah selesai, suruh aku menekan Mulai belajar di DigiClip.",
       "key": "Kunci:"
     },
     "copy": "Salin prompt",

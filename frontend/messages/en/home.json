@@ -177,7 +177,7 @@
     "startFootnote": "Cancel anytime",
     "limitTitle": "You've used all {length} of video this month",
     "limitWithPlan": "{refreshes} Or keep going with {plan}: {limit} of video a month.",
-    "limitAppStore": "{refreshes} You can change plans in the ClipDgvg iOS app.",
+    "limitAppStore": "{refreshes} You can change plans in the DigiClip iOS app.",
     "getPlan": "Get {plan}",
     "remaining": "{count, plural, one {# minute of video left this month} other {# minutes of video left this month}}",
     "nearWithPlan": "{refreshes} Need more room? {plan} gives you {limit} of video a month.",
@@ -638,7 +638,7 @@
     "readyLinkNoRuntime": "Your link is back in the box. Press Generate to clip it.",
     "readyUpload": "Add {file} again to clip all of it.",
     "pendingTitle": "Your upgrade is still going through",
-    "pendingBody": "Stripe hasn't confirmed it yet. Refresh this page in a minute.",
+    "pendingBody": "Status is still updating. Refresh this page in a minute.",
     "dismiss": "Dismiss",
     "readyLive": "Your stream link is back in the box. Choose how much of it to clip and press Generate."
   },

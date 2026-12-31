@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Unduh SupoClip untuk Mac, Windows, dan Linux",
-    "description": "Unduh aplikasi desktop SupoClip untuk Mac, Windows, atau Linux. Tempel tautan atau seret video, lalu simpan klip atau seret ke aplikasi lain."
+    "title": "Unduh DigiClip untuk Mac, Windows, dan Linux",
+    "description": "Unduh aplikasi desktop DigiClip untuk Mac, Windows, atau Linux. Tempel tautan atau seret video, lalu simpan klip atau seret ke aplikasi lain."
   },
   "badge": "Alfa {version}",
-  "title": "SupoClip di komputer Anda",
+  "title": "DigiClip di komputer Anda",
   "body": "Tempel tautan atau seret video ke jendela. Putar klip Anda, simpan semuanya, atau seret satu klip langsung ke aplikasi lain.",
   "signUp": "Coba gratis",
   "downloadFor": "Unduh untuk {system}",
   "download": "Unduh",
   "onComputer": "Buka halaman ini di komputer untuk mengunduh aplikasi, atau pilih berkas di bawah.",
   "filesTitle": "Semua unduhan",
-  "pictureAlt": "Aplikasi desktop SupoClip dengan enam klip jadi dan satu klip terpilih",
+  "pictureAlt": "Aplikasi desktop DigiClip dengan enam klip jadi dan satu klip terpilih",
   "systems": {
     "mac": {
       "name": "Mac",
@@ -34,8 +34,8 @@
     "title": "Saat pertama kali dibuka",
     "body": "Windows belum mengenal versi alfa ini dan akan memberi peringatan satu kali.",
     "mac": {
-      "1": "Buka berkas, lalu seret SupoClip ke folder Aplikasi.",
-      "2": "Buka SupoClip dan konfirmasi dengan “Buka”.",
+      "1": "Buka berkas, lalu seret DigiClip ke folder Aplikasi.",
+      "2": "Buka DigiClip dan konfirmasi dengan “Buka”.",
       "3": "Klik “Sign in”. Selebihnya berlangsung di browser."
     },
     "windows": {
@@ -46,14 +46,14 @@
     "linux": {
       "1": "Buka terminal di folder unduhan.",
       "2": "Jalankan:",
-      "3": "Buka SupoClip dari daftar aplikasi."
+      "3": "Buka DigiClip dari daftar aplikasi."
     }
   },
   "alpha": {
     "title": "Yang perlu diketahui tentang versi alfa",
     "web": "Publikasikan dan jadwalkan klip di aplikasi. Clip Studio dan chat AI terbuka di browser.",
     "updates": "Aplikasi memperbarui diri sendiri. Mulai ulang saat versi baru sudah siap.",
-    "server": "Aplikasi ini berfungsi dengan akun Anda di sini atau dengan server SupoClip Anda sendiri. Anda masuk lewat browser.",
+    "server": "Aplikasi ini berfungsi dengan akun Anda di sini atau dengan server DigiClip Anda sendiri. Anda masuk lewat browser.",
     "source": "Kode sumber aplikasi ada <link>di GitHub</link>."
   }
 }

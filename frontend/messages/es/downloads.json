@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Descarga SupoClip para Mac, Windows y Linux",
-    "description": "Descarga la app de escritorio de SupoClip para Mac, Windows o Linux. Pega un enlace o arrastra un video y guarda tus clips o llévalos a otra app."
+    "title": "Descarga DigiClip para Mac, Windows y Linux",
+    "description": "Descarga la app de escritorio de DigiClip para Mac, Windows o Linux. Pega un enlace o arrastra un video y guarda tus clips o llévalos a otra app."
   },
   "badge": "Alfa {version}",
-  "title": "SupoClip en tu ordenador",
+  "title": "DigiClip en tu ordenador",
   "body": "Pega un enlace o arrastra un video. Reproduce tus clips, guárdalos todos o arrastra uno directamente a otra app.",
   "signUp": "Probar gratis",
   "downloadFor": "Descargar para {system}",
   "download": "Descargar",
   "onComputer": "Abre esta página en tu ordenador para descargar la app, o elige un archivo abajo.",
   "filesTitle": "Todas las descargas",
-  "pictureAlt": "La app de escritorio de SupoClip con seis clips terminados y uno seleccionado",
+  "pictureAlt": "La app de escritorio de DigiClip con seis clips terminados y uno seleccionado",
   "systems": {
     "mac": {
       "name": "Mac",
@@ -34,8 +34,8 @@
     "title": "Al abrirla por primera vez",
     "body": "Windows aún no conoce la versión alfa y te avisará una vez.",
     "mac": {
-      "1": "Abre el archivo y arrastra SupoClip a Aplicaciones.",
-      "2": "Abre SupoClip y confirma con «Abrir».",
+      "1": "Abre el archivo y arrastra DigiClip a Aplicaciones.",
+      "2": "Abre DigiClip y confirma con «Abrir».",
       "3": "Pulsa «Sign in». El resto sigue en el navegador."
     },
     "windows": {
@@ -46,14 +46,14 @@
     "linux": {
       "1": "Abre una terminal en la carpeta de la descarga.",
       "2": "Ejecuta:",
-      "3": "Abre SupoClip desde tus aplicaciones."
+      "3": "Abre DigiClip desde tus aplicaciones."
     }
   },
   "alpha": {
     "title": "Lo que debes saber de la versión alfa",
     "web": "Publica y programa clips en la app. Clip Studio y el chat con IA se abren en el navegador.",
     "updates": "La app se actualiza sola. Reiníciala cuando haya una nueva versión lista.",
-    "server": "Funciona con tu cuenta de aquí o con tu propio servidor de SupoClip. Inicias sesión en el navegador.",
+    "server": "Funciona con tu cuenta de aquí o con tu propio servidor de DigiClip. Inicias sesión en el navegador.",
     "source": "El código fuente de la app está <link>en GitHub</link>."
   }
 }

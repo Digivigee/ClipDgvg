@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Baixe o SupoClip para Mac, Windows e Linux",
-    "description": "Baixe o app do SupoClip para Mac, Windows ou Linux. Cole um link ou arraste um vídeo e salve seus clipes ou leve-os para outro app."
+    "title": "Baixe o DigiClip para Mac, Windows e Linux",
+    "description": "Baixe o app do DigiClip para Mac, Windows ou Linux. Cole um link ou arraste um vídeo e salve seus clipes ou leve-os para outro app."
   },
   "badge": "Alfa {version}",
-  "title": "SupoClip no seu computador",
+  "title": "DigiClip no seu computador",
   "body": "Cole um link ou arraste um vídeo. Assista aos seus clipes, salve todos ou arraste um direto para outro app.",
   "signUp": "Testar grátis",
   "downloadFor": "Baixar para {system}",
   "download": "Baixar",
   "onComputer": "Abra esta página no computador para baixar o app ou escolha um arquivo abaixo.",
   "filesTitle": "Todos os downloads",
-  "pictureAlt": "O app do SupoClip para computador com seis clipes prontos e um selecionado",
+  "pictureAlt": "O app do DigiClip para computador com seis clipes prontos e um selecionado",
   "systems": {
     "mac": {
       "name": "Mac",
@@ -34,8 +34,8 @@
     "title": "Ao abrir pela primeira vez",
     "body": "O Windows ainda não conhece a versão alfa e avisa uma vez.",
     "mac": {
-      "1": "Abra o arquivo e arraste o SupoClip para Aplicativos.",
-      "2": "Abra o SupoClip e confirme com “Abrir”.",
+      "1": "Abra o arquivo e arraste o DigiClip para Aplicativos.",
+      "2": "Abra o DigiClip e confirme com “Abrir”.",
       "3": "Clique em “Sign in”. O resto acontece no navegador."
     },
     "windows": {
@@ -46,14 +46,14 @@
     "linux": {
       "1": "Abra um terminal na pasta do download.",
       "2": "Execute:",
-      "3": "Abra o SupoClip pelos seus aplicativos."
+      "3": "Abra o DigiClip pelos seus aplicativos."
     }
   },
   "alpha": {
     "title": "O que saber sobre a versão alfa",
     "web": "Publique e agende clipes no app. O Clip Studio e o chat com IA abrem no navegador.",
     "updates": "O app se atualiza sozinho. Reinicie-o quando uma nova versão estiver pronta.",
-    "server": "Ele funciona com a sua conta daqui ou com o seu próprio servidor SupoClip. Você entra pelo navegador.",
+    "server": "Ele funciona com a sua conta daqui ou com o seu próprio servidor DigiClip. Você entra pelo navegador.",
     "source": "O código-fonte do app está <link>no GitHub</link>."
   }
 }

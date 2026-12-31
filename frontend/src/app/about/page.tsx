@@ -7,16 +7,16 @@ import { COMPANY_NAME, DEFAULT_SITE_URL, SUPPORT_EMAIL, getSiteUrl } from "@/lib
 export async function generateMetadata(): Promise<Metadata> {
   const url = `${getSiteUrl()}/about`;
   return {
-    title: { absolute: "About Us | ClipDgvg" },
+    title: { absolute: "About Us | DigiClip" },
     description:
-      "Learn about ClipDgvg by Digivigee — a privacy-first AI video clipping platform helping creators turn long-form videos into captioned Shorts, Reels, and TikToks.",
+      "Learn about DigiClip by DIGIVIGEE — a privacy-first AI video clipping platform helping creators turn long-form videos into captioned Shorts, Reels, and TikToks.",
     alternates: pageAlternates("/about"),
     openGraph: {
-      title: "About Us | ClipDgvg",
-      description: "About ClipDgvg — AI video clipping built for modern creators.",
+      title: "About Us | DigiClip",
+      description: "About DigiClip — AI video clipping built for modern creators.",
       type: "website",
       url,
-      siteName: "ClipDgvg",
+      siteName: "DigiClip",
     },
   };
 }
@@ -30,18 +30,18 @@ export default function AboutPage() {
     >
       <LegalSection title="Who We Are">
         <p>
-          <strong>ClipDgvg</strong> is a creator-focused AI video clipping platform built and operated by{" "}
+          <strong>DigiClip</strong> is a creator-focused AI video clipping platform built and operated by{" "}
           <strong>{COMPANY_NAME}</strong>. Our goal is simple: save podcasters, educators, streamers, and video
           teams hours of manual editing by turning long recordings into engaging 9:16 vertical Shorts, Reels, and
           TikToks with word-synced captions.
         </p>
       </LegalSection>
 
-      <LegalSection title="How ClipDgvg Works">
+      <LegalSection title="How DigiClip Works">
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong className="text-foreground">Bring Your Own Gemini AI Key:</strong> Unlike platforms that lock you
-            into opaque AI credits, ClipDgvg lets every user connect their own Google Gemini API key directly in
+            into opaque AI credits, DigiClip lets every user connect their own Google Gemini API key directly in
             Settings — encrypted with AES-256-GCM and isolated per account.
           </li>
           <li>
@@ -73,7 +73,7 @@ export default function AboutPage() {
             policies so users always know how their data and keys are handled.
           </li>
           <li>
-            <strong className="text-foreground">Respect for Creators &amp; Copyright:</strong> ClipDgvg is built for
+            <strong className="text-foreground">Respect for Creators &amp; Copyright:</strong> DigiClip is built for
             creators working with content they own or have permission to repurpose. We enforce a strict{" "}
             <Link href="/dmca" className="text-foreground underline underline-offset-4">
               DMCA &amp; Copyright Policy

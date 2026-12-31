@@ -3,7 +3,7 @@
   "retryLoad": "Try again",
   "about": {
     "title": "About",
-    "credit": "Based on ClipDgvg.",
+    "credit": "Based on DigiClip.",
     "repository": "Original repository"
   },
   "title": "Settings",
@@ -83,7 +83,7 @@
       "reasonRequired": "Write a short reason to continue.",
       "characters": "{count}/{limit}",
       "offerTitle": "Before you go",
-      "offerBody": "One option that fits how you use ClipDgvg. Nothing changes unless you confirm it in Stripe.",
+      "offerBody": "One option that fits how you use DigiClip. Nothing changes unless you confirm it in Stripe.",
       "offerNote": "Reviewing opens Stripe in this tab. It doesn’t cancel anything.",
       "confirmTitle": "Confirm cancellation",
       "confirmBody": "Here’s what happens when you cancel.",
@@ -118,7 +118,7 @@
     "socialTitle": "Social accounts",
     "socialDescription": "Publish to YouTube, TikTok and Instagram",
     "creatorTitle": "Creator program",
-    "creatorDescription": "Get Pro free for making videos about ClipDgvg",
+    "creatorDescription": "Get Pro free for making videos about DigiClip",
     "teamTitle": "Team & workspaces",
     "teamDescription": "Share video hours with your editors"
   },
@@ -180,7 +180,7 @@
     "revokeFailed": "Failed to revoke API key",
     "desktop": {
       "title": "Desktop app",
-      "intro": "Computers signed in to the ClipDgvg app.",
+      "intro": "Computers signed in to the DigiClip app.",
       "computer": "Computer",
       "meta": "Signed in {created} · Last used {used}",
       "signOut": "Sign out",
@@ -209,9 +209,9 @@
       "claude": {
         "steps": {
           "1": "In Claude, open <b>Customize › Connectors</b>, select <b>Add</b>, then <b>Add custom connector</b>.",
-          "2": "Name it ClipDgvg, paste the server URL and click <b>Continue</b>.",
+          "2": "Name it DigiClip, paste the server URL and click <b>Continue</b>.",
           "3": "Keep the <b>Detected</b> sign-in settings, choose <b>Register automatically</b> if asked, and click <b>Add</b>.",
-          "4": "Click <b>Connect</b>, sign in to ClipDgvg and select <b>Allow</b>."
+          "4": "Click <b>Connect</b>, sign in to DigiClip and select <b>Allow</b>."
         },
         "availability": "Free plans get one connector. On Team and Enterprise, an Owner adds it first under Organization settings › Connectors.",
         "code": "Or in Claude Code, run:",
@@ -220,9 +220,9 @@
       "chatgpt": {
         "steps": {
           "1": "On ChatGPT on the web, open <b>Plugins</b>, select <b>+</b>, then <b>Add custom MCP server</b>.",
-          "2": "Name it ClipDgvg and paste the server URL under <b>Connection</b>.",
+          "2": "Name it DigiClip and paste the server URL under <b>Connection</b>.",
           "3": "Set authentication to <b>OAuth</b>, accept the risk warning and select <b>Create as a plugin</b>.",
-          "4": "Install the plugin, sign in to ClipDgvg and select <b>Allow</b>."
+          "4": "Install the plugin, sign in to DigiClip and select <b>Allow</b>."
         },
         "availability": "For Business (an admin adds it), Enterprise and Edu. Pro accounts only get read-only tools, so they can't make clips."
       },
@@ -230,7 +230,7 @@
         "steps": {
           "1": "On grok.com, open <b>Connectors</b>, select <b>New Connector</b>, then <b>Custom</b>.",
           "2": "Paste the server URL.",
-          "3": "Sign in to ClipDgvg and select <b>Allow</b>."
+          "3": "Sign in to DigiClip and select <b>Allow</b>."
         },
         "availability": "Sign-in is not confirmed for Grok yet. If it fails, use an API key below. On Business and Enterprise, an admin adds the connector first."
       }
@@ -238,7 +238,7 @@
   },
   "creator": {
     "title": "Creator program",
-    "intro": "Get your own code: your audience gets <em>20% off their first 3 months</em>, you get ClipDgvg Pro for free, and eligible creators and companies earn <em>{percent}% of what their audience pays for {months} months</em>.",
+    "intro": "Get your own code: your audience gets <em>20% off their first 3 months</em>, you get DigiClip Pro for free, and eligible creators and companies earn <em>{percent}% of what their audience pays for {months} months</em>.",
     "howItWorks": "How it works",
     "signIn": "Create a free account or sign in to apply to the creator program.",
     "createAccount": "Create account",
@@ -289,14 +289,14 @@
     "countryHint": "For individuals, eligibility depends on where you live. For companies, Stripe verifies the country of registration. You can still join for free Pro and an audience code if payouts are unavailable.",
     "profileLabel": "Profile link",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "A video you made about ClipDgvg",
+    "videoLabel": "A video you made about DigiClip",
     "optional": "(optional)",
     "videoPlaceholder": "https://",
-    "planLabel": "How will you promote ClipDgvg?",
+    "planLabel": "How will you promote DigiClip?",
     "termsTitle": "Program terms",
     "termCommission": "Eligible creators and companies earn {percent}% of what customers who use their code pay on the web, for their first {months} months. Commission is held for {days} days and taken back if a payment is refunded or charged back.",
     "termSponsored": "Mark sponsored posts as such (for example #ad).",
-    "termAds": "Don't run ads on the ClipDgvg name or post your code on coupon or deal sites.",
+    "termAds": "Don't run ads on the DigiClip name or post your code on coupon or deal sites.",
     "termOwn": "Don't use your own code.",
     "termTax": "Payouts go through Stripe, which verifies your identity. You're responsible for taxes on what you earn.",
     "termEnd": "We can end the program or remove a creator at any time.",

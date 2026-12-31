@@ -19,6 +19,7 @@ export function ExampleCard({ source, clip }: { source: ExampleSource; clip: Exa
   const t = useTranslations("examples");
   const templates = useTranslations("editor.captionTemplates.names");
   const [playback, setPlayback] = useState<Playback>("idle");
+  const [posterFailed, setPosterFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // `muted` is not reflected reliably as a React prop, so keep the element in sync by hand.
@@ -33,7 +34,7 @@ export function ExampleCard({ source, clip }: { source: ExampleSource; clip: Exa
   return (
     <article id={clip.id} data-testid="example-card" className="group scroll-mt-24">
       <div
-        className="relative mx-auto aspect-[9/16] w-full overflow-hidden rounded-xl bg-black shadow-lg ring-1 ring-border"
+        className="relative mx-auto aspect-[9/16] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#001847] via-[#002265] to-[#0a2d7a] shadow-lg ring-1 ring-border"
         onMouseEnter={() => {
           if (playback === "idle" && canHoverPreview()) setPlayback("preview");
         }}
@@ -41,22 +42,32 @@ export function ExampleCard({ source, clip }: { source: ExampleSource; clip: Exa
           if (playback === "preview") setPlayback("idle");
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- remote 720x1280 poster, already sized for the web */}
-        <img
-          src={clip.posterUrl}
-          alt=""
-          width={clip.width}
-          height={clip.height}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 size-full object-cover"
-        />
+        {!posterFailed ? (
+          /* eslint-disable-next-line @next/next/no-img-element -- local 540x960 poster image */
+          <img
+            src={clip.posterUrl}
+            alt={clip.title}
+            width={clip.width}
+            height={clip.height}
+            loading="eager"
+            decoding="sync"
+            onError={() => setPosterFailed(true)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
+            <span className="font-display text-xl font-bold">
+              Digi<span className="text-[#06d002]">Clip</span>
+            </span>
+            <p className="mt-2 text-xs text-white/80">{clip.title}</p>
+          </div>
+        )}
         {playback !== "idle" && (
           <video
             ref={videoRef}
             src={clip.videoUrl}
             poster={clip.posterUrl}
-            preload="none"
+            preload="metadata"
             playsInline
             autoPlay
             muted={playback === "preview"}

@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Service status",
-    "description": "Current service status and incident updates for ClipDgvg."
+    "description": "Current service status and incident updates for DigiClip."
   },
   "title": "Service status",
-  "intro": "Updates on the ClipDgvg hosted service.",
+  "intro": "Updates on the DigiClip hosted service.",
   "unavailable": "Service status is temporarily unavailable. Please check back later.",
   "states": {
     "operational": "Operational",
@@ -14,15 +14,15 @@
     "unknown": "Unknown"
   },
   "lastUpdated": "Last updated:",
-  "timezone": "(Zurich)",
-  "back": "Back to ClipDgvg",
+  "timezone": "IST (Asia/Kolkata)",
+  "back": "Back to DigiClip",
   "maintenance": {
     "heading": "Scheduled maintenance",
     "scheduled": "Scheduled",
     "inProgress": "In progress",
     "bannerLabel": "Scheduled maintenance",
-    "scheduledFor": "Scheduled maintenance: {range} (Zurich time)",
-    "activeUntil": "Maintenance in progress until {time} (Zurich time)",
+    "scheduledFor": "Scheduled maintenance: {range} (IST time)",
+    "activeUntil": "Maintenance in progress until {time} (IST time)",
     "viewStatus": "View status page"
   }
 }

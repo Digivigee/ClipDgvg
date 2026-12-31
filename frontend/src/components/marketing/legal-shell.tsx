@@ -30,10 +30,10 @@ export function LegalPageShell({
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <Image src="/logo.png" alt="ClipDgvg" width={24} height={24} className="rounded-md dark:invert" />
+            <Image src="/logo.png" alt="DigiClip" width={24} height={24} className="rounded-md dark:invert" />
             <span className="font-display text-[17px] font-bold tracking-tight">
-              <span className="text-foreground">Clip</span>
-              <span className="text-[#06d002]">Dgvg</span>
+              <span className="text-foreground">Digi</span>
+              <span className="text-[#06d002]">Clip</span>
             </span>
           </Link>
           <nav aria-label="Legal and company pages" className="hidden items-center gap-1 md:flex">

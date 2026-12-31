@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRightIcon, CalendarIcon, CheckIcon, ExternalIcon } from "@/components/icons";
+import { ArrowRightIcon, CalendarIcon, CheckIcon } from "@/components/icons";
 
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import { ClipExamples } from "@/components/marketing/clip-examples";
@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { intlLocale } from "@/i18n/config";
-import { GITHUB_URL, getSiteUrl } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site";
 import { getSeoPage, seoPages } from "@/lib/seo-pages";
 import { pageAlternates } from "@/lib/seo";
 
@@ -43,10 +43,10 @@ export async function generateMetadata({ params }: SeoLandingPageProps): Promise
     keywords: page.keywords,
     alternates: pageAlternates(`/${page.slug}`),
     openGraph: {
-      title: `${title} | SupoClip`,
+      title: `${title} | DigiClip`,
       description,
       url,
-      siteName: "SupoClip",
+      siteName: "DigiClip",
       type: "article",
       publishedTime: page.publishedAt,
       modifiedTime: page.updatedAt,
@@ -89,14 +89,14 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
       datePublished: page.publishedAt,
       dateModified: page.updatedAt,
       author: { "@type": "Organization", name: t("chrome.team"), url: siteUrl },
-      publisher: { "@type": "Organization", name: "SupoClip", url: siteUrl },
-      about: { "@type": "SoftwareApplication", name: "SupoClip", url: siteUrl },
+      publisher: { "@type": "Organization", name: "DigiClip", url: siteUrl },
+      about: { "@type": "SoftwareApplication", name: "DigiClip", url: siteUrl },
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "SupoClip", item: siteUrl },
+        { "@type": "ListItem", position: 1, name: "DigiClip", item: siteUrl },
         { "@type": "ListItem", position: 2, name: heading, item: url },
       ],
     },
@@ -124,13 +124,15 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
       <header className="border-b bg-background/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-lg dark:invert" />
-            <span className="text-lg font-bold tracking-tight">SupoClip</span>
+            <Image src="/logo.png" alt="DigiClip" width={24} height={24} className="rounded-lg dark:invert" />
+            <span className="font-display text-lg font-bold tracking-tight">
+              <span className="text-foreground">Digi</span><span className="text-[#06d002]">Clip</span>
+            </span>
           </Link>
           <nav className="flex items-center gap-2" aria-label={t("chrome.primaryNav")}>
-            <Link href="/blog"><Button variant="ghost" size="sm">{t("chrome.blog")}</Button></Link>
-            <Link href="/blog/self-host-supoclip-docker" className="hidden sm:block"><Button variant="ghost" size="sm">{t("chrome.selfHost")}</Button></Link>
-            <Link href="/sign-up"><Button size="sm">{t("chrome.startClipping")}</Button></Link>
+            <Link href="/"><Button variant="ghost" size="sm">Home</Button></Link>
+            <Link href="/examples" className="hidden sm:block"><Button variant="ghost" size="sm">Examples</Button></Link>
+            <Link href="/sign-up"><Button size="sm">Start Free</Button></Link>
           </nav>
         </div>
       </header>
@@ -139,7 +141,7 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
         <section className="border-b bg-muted/35">
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
             <nav aria-label={t("chrome.breadcrumbNav")} className="mb-6 text-sm text-muted-foreground">
-              <Link href="/" className="hover:text-foreground">SupoClip</Link>
+              <Link href="/" className="hover:text-foreground">DigiClip</Link>
               <span aria-hidden="true" className="mx-2">/</span>
               <span>{t(`${slug}.eyebrow`)}</span>
             </nav>
@@ -149,7 +151,7 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{t(`${slug}.summary`)}</p>
             <div className="mt-7 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span>{t("chrome.team")}</span>
+              <span>DigiClip Team</span>
               <span className="flex items-center gap-1.5">
                 <CalendarIcon className="h-4 w-4" />
                 {t.rich("chrome.updated", {
@@ -159,7 +161,7 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
               </span>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/sign-up"><Button size="lg">{t("chrome.trySupoclip")} <ArrowRightIcon className="h-4 w-4" /></Button></Link>
+              <Link href="/sign-up"><Button size="lg">Start Clipping Free <ArrowRightIcon className="h-4 w-4" /></Button></Link>
               <Link href="#real-clips"><Button variant="outline" size="lg">{t("proof.previewButton")}</Button></Link>
             </div>
           </div>
@@ -244,18 +246,6 @@ export default async function SeoLandingPage({ params }: SeoLandingPageProps) {
             <RelatedGuides href={`/${page.slug}`} />
           </div>
 
-          <aside className="mt-14 rounded-lg bg-muted/45 p-6 text-sm text-muted-foreground">
-            <p className="font-semibold text-foreground">{t("chrome.sourcesTitle")}</p>
-            <p className="mt-2 leading-7">
-              {t.rich("chrome.sourcesBody", {
-                source: (chunks) => (
-                  <a href={GITHUB_URL} className="font-medium text-foreground underline underline-offset-4">
-                    {chunks} <ExternalIcon className="inline h-3.5 w-3.5" />
-                  </a>
-                ),
-              })}
-            </p>
-          </aside>
         </div>
       </article>
       <SiteFooter />

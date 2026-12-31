@@ -9,7 +9,7 @@
   "progress": "{current} de {total}",
   "redesign": {
     "intro": {
-      "title": "Conoce el nuevo SupoClip",
+      "title": "Conoce el nuevo DigiClip",
       "body": "Descubre el nuevo selector de flujos de trabajo, la biblioteca y el calendario."
     },
     "watch": "Ver video",
@@ -18,7 +18,7 @@
   },
   "welcome": {
     "intro": {
-      "title": "Te damos la bienvenida a SupoClip",
+      "title": "Te damos la bienvenida a DigiClip",
       "body": "Danos un video largo y convertimos sus mejores momentos en clips verticales cortos, con subtítulos y listos para publicar. Un recorrido de dos minutos: cómo crear tus primeros clips y luego cada página que usarás."
     },
     "source": {
@@ -43,11 +43,11 @@
     },
     "social": {
       "title": "Conecta tus cuentas",
-      "body": "Vincula aquí tus redes sociales para publicar clips directamente desde SupoClip, sin descargarlos antes."
+      "body": "Vincula aquí tus redes sociales para publicar clips directamente desde DigiClip, sin descargarlos antes."
     },
     "analytics": {
       "title": "Mira qué funciona",
-      "body": "Las vistas, los me gusta y los comentarios de tus publicaciones vuelven aquí, por plataforma, gancho y duración. Tras unas cuantas publicaciones, SupoClip los usa para elegir clips más parecidos a los mejores."
+      "body": "Las vistas, los me gusta y los comentarios de tus publicaciones vuelven aquí, por plataforma, gancho y duración. Tras unas cuantas publicaciones, DigiClip los usa para elegir clips más parecidos a los mejores."
     },
     "agents": {
       "title": "Clips desde tu asistente de IA",
@@ -163,7 +163,7 @@
     },
     "framing": {
       "title": "Reencuádralo",
-      "body": "Un clip se abre con el encuadre que SupoClip eligió para cada plano. Pulsa «Reencuadrar a mano» en esta pestaña para tomar el control: vuelve el video completo y lo arrastras a su sitio o acercas el zoom."
+      "body": "Un clip se abre con el encuadre que DigiClip eligió para cada plano. Pulsa «Reencuadrar a mano» en esta pestaña para tomar el control: vuelve el video completo y lo arrastras a su sitio o acercas el zoom."
     },
     "cuts": {
       "title": "Mueve los cortes",
@@ -192,7 +192,7 @@
   "live-clipping": {
     "intro": {
       "title": "Recorta tu directo mientras ocurre",
-      "body": "Pega el enlace de tu canal de Twitch, Kick o YouTube mientras estás en directo. SupoClip recorta la parte más reciente, de los últimos 15 minutos a 2 horas, sin esperar al VOD."
+      "body": "Pega el enlace de tu canal de Twitch, Kick o YouTube mientras estás en directo. DigiClip recorta la parte más reciente, de los últimos 15 minutos a 2 horas, sin esperar al VOD."
     },
     "follow": {
       "title": "O deja que siga recortando",
@@ -236,7 +236,7 @@
   },
   "learn-from-clips": {
     "intro": {
-      "title": "SupoClip puede aprender tu estilo",
+      "title": "DigiClip puede aprender tu estilo",
       "body": "Enséñale clips que ya hiciste. Mira tus subtítulos, títulos, encuadre y cortes, y convierte cada estilo que encuentra en un preajuste para videos nuevos."
     },
     "add": {

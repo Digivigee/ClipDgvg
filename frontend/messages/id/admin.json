@@ -46,7 +46,7 @@
     "statusApproved": "Disetujui",
     "applied": "{email} · mendaftar {date}",
     "followers": "{count} pengikut",
-    "video": "Video SupoClip",
+    "video": "Video DigiClip",
     "updateFailed": "Gagal memperbarui pendaftaran",
     "declineReason": "Alasan, dikirim ke pendaftar (opsional)",
     "revokeNote": "Catatan internal (opsional)",
@@ -329,7 +329,7 @@
       "deleteTitle": "Hapus {name}?",
       "deleteBody": "Log pengirimannya juga dihapus. Masukan yang sudah diterima tetap ada di kotak masukan.",
       "secretTitle": "Secret tanda tangan untuk {name}",
-      "secretHint": "Salin sekarang: secret ini tidak akan ditampilkan lagi. Gunakan untuk memverifikasi header X-SupoClip-Signature.",
+      "secretHint": "Salin sekarang: secret ini tidak akan ditampilkan lagi. Gunakan untuk memverifikasi header X-DigiClip-Signature.",
       "copySecret": "Salin",
       "secretDone": "Selesai",
       "noDeliveries": "Belum ada pengiriman.",
@@ -383,7 +383,7 @@
     "descriptionLabel": "Yang perlu diketahui pengguna",
     "startsAt": "Mulai",
     "endsAt": "Selesai",
-    "timeHint": "Waktu lokal Anda. Pengguna melihat waktu Zurich.",
+    "timeHint": "Waktu lokal Anda. Pengguna melihat waktu IST.",
     "publishOnSite": "Tampilkan di aplikasi dan halaman status",
     "hostedOnly": "Hanya layanan hosting (disembunyikan pada instalasi mandiri)",
     "hostedOnlyBadge": "Hanya hosting",
@@ -397,7 +397,7 @@
     "publish": "Publikasikan",
     "delete": "Hapus",
     "confirmDelete": "Hapus permanen",
-    "zurich": "(Zurich)"
+    "zurich": "(IST)"
   },
   "grant": {
     "title": "Akses sementara",

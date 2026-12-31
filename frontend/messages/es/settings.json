@@ -3,7 +3,7 @@
   "retryLoad": "Volver a intentar",
   "about": {
     "title": "Acerca de",
-    "credit": "Basado en SupoClip.",
+    "credit": "Basado en DigiClip.",
     "repository": "Repositorio original"
   },
   "title": "Ajustes",
@@ -83,7 +83,7 @@
       "reasonRequired": "Escribe un motivo breve para continuar.",
       "characters": "{count}/{limit}",
       "offerTitle": "Antes de irte",
-      "offerBody": "Una opción que se ajusta a cómo usas SupoClip. No cambia nada a menos que la confirmes en Stripe.",
+      "offerBody": "Una opción que se ajusta a cómo usas DigiClip. No cambia nada a menos que la confirmes en Stripe.",
       "offerNote": "Revisar abre Stripe en esta pestaña. No cancela nada.",
       "confirmTitle": "Confirmar cancelación",
       "confirmBody": "Esto es lo que pasa al cancelar.",
@@ -118,7 +118,7 @@
     "socialTitle": "Cuentas sociales",
     "socialDescription": "Publica en YouTube, TikTok e Instagram",
     "creatorTitle": "Programa de creadores",
-    "creatorDescription": "Pro gratis por hacer videos sobre SupoClip",
+    "creatorDescription": "Pro gratis por hacer videos sobre DigiClip",
     "teamTitle": "Equipo y espacios de trabajo",
     "teamDescription": "Comparte horas de video con tus editores"
   },
@@ -180,7 +180,7 @@
     "revokeFailed": "No se pudo revocar la clave de API",
     "desktop": {
       "title": "App de escritorio",
-      "intro": "Ordenadores con sesión iniciada en la app de SupoClip.",
+      "intro": "Ordenadores con sesión iniciada en la app de DigiClip.",
       "computer": "Ordenador",
       "meta": "Sesión iniciada {created} · Último uso {used}",
       "signOut": "Cerrar sesión",
@@ -209,9 +209,9 @@
       "claude": {
         "steps": {
           "1": "En Claude, abre <b>Customize › Connectors</b>, selecciona <b>Add</b> y luego <b>Add custom connector</b>.",
-          "2": "Llámalo SupoClip, pega la URL del servidor y haz clic en <b>Continue</b>.",
+          "2": "Llámalo DigiClip, pega la URL del servidor y haz clic en <b>Continue</b>.",
           "3": "Mantén los ajustes marcados como <b>Detected</b>, elige <b>Register automatically</b> si lo pregunta y haz clic en <b>Add</b>.",
-          "4": "Haz clic en <b>Connect</b>, inicia sesión en SupoClip y selecciona <b>Allow</b>."
+          "4": "Haz clic en <b>Connect</b>, inicia sesión en DigiClip y selecciona <b>Allow</b>."
         },
         "availability": "Free permite un conector. En Team y Enterprise, un Owner lo añade antes en Organization settings › Connectors.",
         "code": "O en Claude Code, ejecuta:",
@@ -220,9 +220,9 @@
       "chatgpt": {
         "steps": {
           "1": "En ChatGPT web, abre <b>Plugins</b>, selecciona <b>+</b> y luego <b>Add custom MCP server</b>.",
-          "2": "Llámalo SupoClip y pega la URL del servidor en <b>Connection</b>.",
+          "2": "Llámalo DigiClip y pega la URL del servidor en <b>Connection</b>.",
           "3": "Elige <b>OAuth</b> como autenticación, acepta el aviso de riesgo y selecciona <b>Create as a plugin</b>.",
-          "4": "Instala el plugin, inicia sesión en SupoClip y selecciona <b>Allow</b>."
+          "4": "Instala el plugin, inicia sesión en DigiClip y selecciona <b>Allow</b>."
         },
         "availability": "Para Business (lo añade un administrador), Enterprise y Edu. Las cuentas Pro son de solo lectura y no pueden crear clips."
       },
@@ -230,7 +230,7 @@
         "steps": {
           "1": "En grok.com, abre <b>Connectors</b>, selecciona <b>New Connector</b> y luego <b>Custom</b>.",
           "2": "Pega la URL del servidor.",
-          "3": "Inicia sesión en SupoClip y selecciona <b>Allow</b>."
+          "3": "Inicia sesión en DigiClip y selecciona <b>Allow</b>."
         },
         "availability": "El inicio de sesión aún no está confirmado para Grok. Si falla, usa una clave de API abajo. En Business y Enterprise, un administrador añade antes el conector."
       }
@@ -238,7 +238,7 @@
   },
   "creator": {
     "title": "Programa de creadores",
-    "intro": "Consigue tu propio código: tu audiencia obtiene <em>un 20 % de descuento en sus primeros 3 meses</em>, tú recibes SupoClip Pro gratis, y los creadores y empresas elegibles ganan <em>el {percent} % de lo que paga su audiencia durante {months} meses</em>.",
+    "intro": "Consigue tu propio código: tu audiencia obtiene <em>un 20 % de descuento en sus primeros 3 meses</em>, tú recibes DigiClip Pro gratis, y los creadores y empresas elegibles ganan <em>el {percent} % de lo que paga su audiencia durante {months} meses</em>.",
     "howItWorks": "Cómo funciona",
     "signIn": "Crea una cuenta gratis o inicia sesión para postularte al programa de creadores.",
     "createAccount": "Crear cuenta",
@@ -289,14 +289,14 @@
     "countryHint": "Para particulares cuenta el país de residencia. Para empresas, Stripe verifica el país de registro. Sin pagos también puedes participar con Pro gratis y un código para tu audiencia.",
     "profileLabel": "Enlace del perfil",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "Un video que hiciste sobre SupoClip",
+    "videoLabel": "Un video que hiciste sobre DigiClip",
     "optional": "(opcional)",
     "videoPlaceholder": "https://",
-    "planLabel": "¿Cómo vas a promover SupoClip?",
+    "planLabel": "¿Cómo vas a promover DigiClip?",
     "termsTitle": "Términos del programa",
     "termCommission": "Los creadores y empresas elegibles ganan el {percent} % de lo que pagan en la web los clientes que usan su código, durante sus primeros {months} meses. La comisión se retiene {days} días y se descuenta si un pago se reembolsa o tiene contracargo.",
     "termSponsored": "Marca las publicaciones patrocinadas (por ejemplo #ad).",
-    "termAds": "No hagas anuncios con el nombre SupoClip ni publiques tu código en sitios de cupones u ofertas.",
+    "termAds": "No hagas anuncios con el nombre DigiClip ni publiques tu código en sitios de cupones u ofertas.",
     "termOwn": "No uses tu propio código.",
     "termTax": "Los pagos se hacen con Stripe, que verifica tu identidad. Tú eres responsable de los impuestos sobre lo que ganes.",
     "termEnd": "Podemos terminar el programa o dar de baja a un creador en cualquier momento.",

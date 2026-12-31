@@ -9,7 +9,7 @@
   "progress": "{current} von {total}",
   "redesign": {
     "intro": {
-      "title": "Das neue SupoClip ist da",
+      "title": "Das neue DigiClip ist da",
       "body": "Entdecke die neue Workflow-Auswahl, die Mediathek und den Kalender."
     },
     "watch": "Video ansehen",
@@ -18,7 +18,7 @@
   },
   "welcome": {
     "intro": {
-      "title": "Willkommen bei SupoClip",
+      "title": "Willkommen bei DigiClip",
       "body": "Gib uns ein langes Video, und wir machen aus seinen besten Momenten kurze Hochformat-Clips, mit Untertiteln und bereit zum Posten. Eine Tour von zwei Minuten: wie du deine ersten Clips erstellst, dann jede Seite, die du nutzen wirst."
     },
     "source": {
@@ -43,11 +43,11 @@
     },
     "social": {
       "title": "Verbinde deine Konten",
-      "body": "Verknüpfe hier deine Social-Media-Konten, um Clips direkt aus SupoClip zu posten, ohne sie vorher herunterzuladen."
+      "body": "Verknüpfe hier deine Social-Media-Konten, um Clips direkt aus DigiClip zu posten, ohne sie vorher herunterzuladen."
     },
     "analytics": {
       "title": "Sieh, was funktioniert",
-      "body": "Aufrufe, Likes und Kommentare deiner Posts kommen hierher zurück, nach Plattform, Hook und Länge. Nach ein paar Posts wählt SupoClip damit Clips, die deinen besten ähneln."
+      "body": "Aufrufe, Likes und Kommentare deiner Posts kommen hierher zurück, nach Plattform, Hook und Länge. Nach ein paar Posts wählt DigiClip damit Clips, die deinen besten ähneln."
     },
     "agents": {
       "title": "Clips aus deinem KI-Assistenten",
@@ -163,7 +163,7 @@
     },
     "framing": {
       "title": "Den Ausschnitt ändern",
-      "body": "Ein Clip öffnet sich mit dem Bildausschnitt, den SupoClip für jede Einstellung gewählt hat. Drück in diesem Tab auf „Ausschnitt selbst wählen“: Das ganze Video ist wieder da, und du ziehst es an die richtige Stelle oder zoomst."
+      "body": "Ein Clip öffnet sich mit dem Bildausschnitt, den DigiClip für jede Einstellung gewählt hat. Drück in diesem Tab auf „Ausschnitt selbst wählen“: Das ganze Video ist wieder da, und du ziehst es an die richtige Stelle oder zoomst."
     },
     "cuts": {
       "title": "Die Schnitte verschieben",
@@ -192,7 +192,7 @@
   "live-clipping": {
     "intro": {
       "title": "Schneide deinen Stream, während er läuft",
-      "body": "Füge während des Streams den Link deines Twitch-, Kick- oder YouTube-Kanals ein. SupoClip schneidet den neuesten Teil, die letzten 15 Minuten bis 2 Stunden, ohne aufs VOD zu warten."
+      "body": "Füge während des Streams den Link deines Twitch-, Kick- oder YouTube-Kanals ein. DigiClip schneidet den neuesten Teil, die letzten 15 Minuten bis 2 Stunden, ohne aufs VOD zu warten."
     },
     "follow": {
       "title": "Oder lass es weiterschneiden",
@@ -236,7 +236,7 @@
   },
   "learn-from-clips": {
     "intro": {
-      "title": "SupoClip kann deinen Stil lernen",
+      "title": "DigiClip kann deinen Stil lernen",
       "body": "Zeig ihm Clips, die du schon gemacht hast. Es sieht sich Untertitel, Titel, Bildausschnitt und Schnitte an und macht aus jedem Stil eine Vorlage für neue Videos."
     },
     "add": {

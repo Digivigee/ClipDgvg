@@ -1,5 +1,5 @@
 {
-  "brand": "ClipDgvg",
+  "brand": "DigiClip",
   "makeYourOwn": "Make your own",
   "unavailableTitle": "This link isn't available",
   "unavailable": "This share link is unavailable",
@@ -8,8 +8,8 @@
   "summary": "{count, plural, one {# clip} other {# clips}} · {duration} of highlights",
   "topVirality": "top virality score",
   "ctaTitle": "Turn your long videos into clips like these.",
-  "ctaBody": "ClipDgvg finds the best moments, frames the speaker and writes the captions. Free to self-host for noncommercial use and for individual creators.",
-  "try": "Try ClipDgvg",
+  "ctaBody": "DigiClip finds the best moments, frames the speaker, and writes synced captions. 100% free and 100% online in your browser.",
+  "try": "Try DigiClip",
   "workflowBadge": {
     "series": "Series · {count, plural, one {# part} other {# parts}}",
     "topic": "Topic: {topic}",

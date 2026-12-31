@@ -46,7 +46,7 @@
     "statusApproved": "Approved",
     "applied": "{email} · applied {date}",
     "followers": "{count} followers",
-    "video": "ClipDgvg video",
+    "video": "DigiClip video",
     "updateFailed": "Failed to update application",
     "declineReason": "Reason, sent to the applicant (optional)",
     "revokeNote": "Internal note (optional)",
@@ -383,7 +383,7 @@
     "descriptionLabel": "What users should know",
     "startsAt": "Starts",
     "endsAt": "Ends",
-    "timeHint": "Your local time. Users see the window in Zurich time.",
+    "timeHint": "Your local time. Users see the window in IST time.",
     "publishOnSite": "Show in the app and on the status page",
     "hostedOnly": "Hosted service only (hidden on self-hosted installs)",
     "hostedOnlyBadge": "Hosted only",
@@ -397,7 +397,7 @@
     "publish": "Publish",
     "delete": "Delete",
     "confirmDelete": "Delete permanently",
-    "zurich": "(Zurich)"
+    "zurich": "(IST)"
   },
   "grant": {
     "title": "Temporary access",

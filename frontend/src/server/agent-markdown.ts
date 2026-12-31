@@ -1,4 +1,3 @@
-import { blogPosts } from "@/lib/blog-posts";
 import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { MARKDOWN_STATIC_PATHS } from "@/lib/markdown-paths";
 import { getSiteUrl } from "@/lib/site";
@@ -12,7 +11,7 @@ const cache = new Map<string, { expires: number; markdown: Promise<string> }>();
 
 /** Every page with a Markdown copy, and the only paths this server will render for one. */
 export function listMarkdownPages(): string[] {
-  return [...MARKDOWN_STATIC_PATHS, ...blogPosts.map((post) => `/blog/${post.slug}`)];
+  return [...MARKDOWN_STATIC_PATHS];
 }
 
 async function render(path: string): Promise<string> {

@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 const CANVAS_W = 1280;
 const CANVAS_H = 800;
 const SOURCE_URL = "https://youtu.be/OpANpfEjNw8";
-const ACCOUNT_EMAIL = "you@example.com";
+const ACCOUNT_EMAIL = "demo@digivigee.com";
 
 const T = {
   typeStart: 1.2,
@@ -145,7 +145,7 @@ function Sidebar({ active }: { active: "create" | "library" }) {
     <aside className="flex h-full w-60 shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-3">
       <div className="flex h-14 items-center gap-2 px-2 font-display text-lg font-bold tracking-tight">
         <Image src="/logo.png" alt="" width={24} height={24} className="size-6 dark:invert" />
-        SupoClip
+        <span className="text-foreground">Digi</span><span className="text-[#06d002]">Clip</span>
       </div>
       <div className="mb-4 mt-1 flex h-9 w-full items-center gap-2.5 rounded-lg bg-foreground px-2.5 text-sm font-medium text-background">
         <PlusIcon className="size-4" />
@@ -175,7 +175,7 @@ function Sidebar({ active }: { active: "create" | "library" }) {
         <div className="flex items-center gap-2 rounded-lg px-1.5 py-1">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-amber-400 text-xs font-semibold text-white">Y</span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-sm font-medium">{t("user.creator")}</p>
+            <p className="truncate text-sm font-medium">DigiClip Demo</p>
             <p className="truncate text-xs text-muted-foreground">{ACCOUNT_EMAIL}</p>
           </div>
           <span className="rounded-md p-1.5 text-muted-foreground"><LogOutIcon className="size-4" /></span>

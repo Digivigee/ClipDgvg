@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "SupoClip – Lange Videos in fertige Shorts & TikToks schneiden",
-    "description": "YouTube-, Twitch- oder Kick-Link einfügen oder Video hochladen. SupoClip schneidet 9:16-Clips mit Sprecher-Tracking, Wort-für-Wort-Untertiteln und ohne Wasserzeichen. Erster Clip kostenlos.",
+    "title": "DigiClip – Lange Videos in fertige Shorts & TikToks schneiden",
+    "description": "YouTube-, Twitch- oder Kick-Link einfügen oder Video hochladen. DigiClip schneidet 9:16-Clips mit Sprecher-Tracking, Wort-für-Wort-Untertiteln und ohne Wasserzeichen. Erster Clip kostenlos.",
     "openGraphDescription": "Mach aus langen YouTube-Videos, Twitch-/Kick-VODs und Uploads fertige 9:16-Clips ohne Wasserzeichen. Erster Clip kostenlos oder selbst mit Docker hosten.",
     "twitterDescription": "Lange Videos in 9:16-Shorts und TikToks mit Untertiteln und ohne Wasserzeichen. Erster Clip kostenlos oder per Docker selbst hosten.",
     "keywords": {
@@ -19,13 +19,13 @@
       "featureExports": "Exporte für YouTube Shorts, TikTok und Instagram Reels",
       "featureSelfHost": "Kostenlos selbst hosten für nichtkommerzielle Zwecke und einzelne Creator",
       "offerCategory": "Quellcode für Self-Hosting: nichtkommerziell und für einzelne Creator",
-      "ios": "Die SupoClip-App für iOS: Mach aus langen Videos untertitelte Hochformat-Shorts auf deinem iPhone.",
+      "ios": "Die DigiClip-App für iOS: Mach aus langen Videos untertitelte Hochformat-Shorts auf deinem iPhone.",
       "website": "Open-Source-KI-Videoclipping für Kurzform-Content."
     }
   },
   "community": {
-    "eyebrow": "SupoClip Discord",
-    "title": "Hier tauschen sich SupoClip-Creator aus",
+    "eyebrow": "DigiClip Discord",
+    "title": "Hier tauschen sich DigiClip-Creator aus",
     "body": "Hol dir ehrliches Feedback zu einem Clip, schau dir Untertitel-Stile anderer Creator ab oder sag dem Team direkt, was wir als Nächstes bauen sollen.",
     "join": "Auf Discord beitreten",
     "activities": {
@@ -46,7 +46,7 @@
       "product": "Produkt"
     },
     "columnLinks": "{heading}-Links",
-    "operator": "SupoClip wird betrieben von {company}."
+    "operator": "DigiClip wird betrieben von {company}."
   },
   "creator": {
     "codeLead": "Code",
@@ -67,19 +67,19 @@
   "related": {
     "continueExploring": "Weiter stöbern",
     "keepReading": "Weiterlesen",
-    "relatedGuides": "Ähnliche SupoClip-Guides",
+    "relatedGuides": "Ähnliche DigiClip-Guides",
     "read": "Lesen"
   },
   "links": {
     "blog_klap_alternative": {
       "eyebrow": "Podcast editing",
-      "title": "Klap vs SupoClip for interviews",
+      "title": "Klap vs DigiClip for interviews",
       "label": "Klap alternative",
       "description": "Compare framing and editing time per usable podcast clip."
     },
     "blog_vizard_alternative": {
       "eyebrow": "Webinar review",
-      "title": "Vizard vs SupoClip for webinars",
+      "title": "Vizard vs DigiClip for webinars",
       "label": "Vizard alternative",
       "description": "Keep a webinar edit ready for late corrections."
     },
@@ -91,21 +91,21 @@
     },
     "blog_tiktok_publishing_is_live": {
       "eyebrow": "Product update",
-      "title": "TikTok publishing is now live in SupoClip",
+      "title": "TikTok publishing is now live in DigiClip",
       "label": "TikTok publishing",
       "description": "Connect TikTok, publish to TikTok and YouTube together on the web, and schedule ahead on Creator."
     },
     "demo": {
       "label": "Demo",
       "eyebrow": "Demo",
-      "title": "Sieh echte Clips, die SupoClip aus einem langen Video gemacht hat",
+      "title": "Sieh echte Clips, die DigiClip aus einem langen Video gemacht hat",
       "description": "Schau dir das Ergebnis an und spring dann zu jedem Moment im Originalvideo."
     },
     "ai_video_clipper": {
       "label": "KI-Videoclipper",
       "eyebrow": "KI-Videoclipping",
       "title": "KI-Videoclipper für Shorts, Reels und TikTok",
-      "description": "Wie SupoClip Momente findet, Kandidaten bewertet, Gesichter neu rahmt und Untertitel setzt."
+      "description": "Wie DigiClip Momente findet, Kandidaten bewertet, Gesichter neu rahmt und Untertitel setzt."
     },
     "youtube_shorts_clipper": {
       "label": "YouTube-Shorts-Clipper",
@@ -119,16 +119,16 @@
       "title": "Ein Open-Source-Videoclipper, den du selbst steuerst",
       "description": "Was Self-Hosting an Kontrolle, Modellanbietern und Infrastruktur ändert."
     },
-    "blog_self_host_supoclip_docker": {
+    "blog_self_host_DigiClip_docker": {
       "label": "Self-Hosting-Guide",
       "eyebrow": "Self-Hosting-Guide",
-      "title": "SupoClip mit Docker Compose selbst hosten",
+      "title": "DigiClip mit Docker Compose selbst hosten",
       "description": "Voraussetzungen, Umgebungsvariablen, erster Start, ein komplett lokales Setup und Produktionschecks."
     },
-    "blog_supoclip_vs_opusclip_klap_vizard": {
+    "blog_DigiClip_vs_opusclip_klap_vizard": {
       "eyebrow": "Comparison",
-      "title": "SupoClip vs OpusClip vs Klap vs Vizard",
-      "label": "SupoClip vs OpusClip, Klap, Vizard",
+      "title": "DigiClip vs OpusClip vs Klap vs Vizard",
+      "label": "DigiClip vs OpusClip, Klap, Vizard",
       "description": "Free plans, price per hour or clip, exports and publishing across four AI clippers."
     },
     "blog_free_opusclip_alternatives": {
@@ -137,10 +137,10 @@
       "label": "Free OpusClip alternatives",
       "description": "What the free tiers of hosted clippers include, and open-source tools with no watermark."
     },
-    "blog_supoclip_vs_opusclip": {
-      "label": "SupoClip vs OpusClip",
+    "blog_DigiClip_vs_opusclip": {
+      "label": "DigiClip vs OpusClip",
       "eyebrow": "Vergleich",
-      "title": "SupoClip vs OpusClip: ein Vergleich mit Quellen",
+      "title": "DigiClip vs OpusClip: ein Vergleich mit Quellen",
       "description": "Preismodell, Betrieb, Wasserzeichen und Ablauf, jede Aussage mit einer Quelle verlinkt."
     },
     "blog_best_free_opusclip_alternative": {
@@ -149,10 +149,10 @@
       "title": "Die beste kostenlose, selbst gehostete OpusClip-Alternative",
       "description": "Wann ein selbst gehosteter Open-Source-Clipper die bessere Wahl ist als ein Credit-Tool."
     },
-    "blog_supoclip_vs_supo_live": {
-      "label": "SupoClip vs supo.live",
+    "blog_DigiClip_vs_supo_live": {
+      "label": "DigiClip vs supo.live",
       "eyebrow": "Vergleich",
-      "title": "SupoClip vs supo.live: Open-Source-Kontrolle",
+      "title": "DigiClip vs supo.live: Open-Source-Kontrolle",
       "description": "Vergleich Self-Hosting, KI-Clipping und Schnittabläufe, bevor du ein Videotool wählst."
     },
     "sign_up": {
@@ -249,7 +249,7 @@
       "eyebrow": "Open-source comparison",
       "title": "Open-source OpusClip alternatives",
       "label": "Open-source alternatives",
-      "description": "SupoClip, AutoClip, OpenShorts and others: setup, offline use and licenses."
+      "description": "DigiClip, AutoClip, OpenShorts and others: setup, offline use and licenses."
     },
     "faq": {
       "label": "FAQ"
@@ -282,13 +282,13 @@
     "badge": "Erster Clip kostenlos, ohne Karte · Nie mit Wasserzeichen · Auch fürs iPhone",
     "titleLine1": "Lange Videos in",
     "titleLine2": "fertige Clips.",
-    "body": "Füge einen YouTube-, Twitch- oder Kick-Link ein oder lade deine eigene Datei hoch. SupoClip findet die stärksten Stellen, schneidet auf den Sprecher in 9:16 zu, setzt Wort-für-Wort-Untertitel und postet direkt auf YouTube Shorts und TikTok.",
+    "body": "Füge einen YouTube-, Twitch- oder Kick-Link ein oder lade deine eigene Datei hoch. DigiClip findet die stärksten Stellen, schneidet auf den Sprecher in 9:16 zu, setzt Wort-für-Wort-Untertitel und postet direkt auf YouTube Shorts und TikTok.",
     "startClipping": "Ersten Clip kostenlos erstellen",
     "useHosted": "Gehostete App testen",
     "viewSource": "Auf GitHub selbst hosten",
-    "appStoreAria": "SupoClip im App Store laden",
+    "appStoreAria": "DigiClip im App Store laden",
     "appStoreAlt": "Im App Store laden",
-    "productHuntAlt": "SupoClip - Lange Videos in vertikale Clips mit Untertiteln schneiden | Product Hunt",
+    "productHuntAlt": "DigiClip - Lange Videos in vertikale Clips mit Untertiteln schneiden | Product Hunt",
     "sources": {
       "upload": "Deine eigenen Dateien",
       "label": "Funktioniert mit"
@@ -321,7 +321,7 @@
         "description": "Füge ein YouTube-Video oder ein Twitch- bzw. Kick-VOD ein, oder lade deine eigene Aufnahme bis zu 3 Stunden Länge hoch."
       },
       "gold": {
-        "title": "SupoClip schneidet und bewertet jeden Moment",
+        "title": "DigiClip schneidet und bewertet jeden Moment",
         "description": "Jedes Wort wird transkribiert, vollständige Aussagen sauber am Satzanfang und -ende geschnitten, in 9:16 zugeschnitten und bis 100 bewertet."
       },
       "export": {
@@ -346,7 +346,7 @@
   "features": {
     "title": "Die mühsame Schnittarbeit, endlich sauber gelöst",
     "body": "Schnitte, Sprecher-Framing, Untertitel und Exporte laufen automatisch, damit du deine Zeit für die besten Clips nutzt statt durch Timelines zu scrollen.",
-    "eyebrow": "Was SupoClip übernimmt",
+    "eyebrow": "Was DigiClip übernimmt",
     "captionSample": "Untertitel auf jedes gesprochene Wort",
     "ownFonts": "+ Eigene Schrift hochladen",
     "scores": {
@@ -384,14 +384,14 @@
       },
       "export": {
         "title": "Bereit für jede Plattform, ohne Wasserzeichen",
-        "description": "Exportiere fertige 9:16-MP4s für Shorts, TikTok und Reels, optional mit Pexels-B-Roll und garantiert ohne SupoClip-Wasserzeichen."
+        "description": "Exportiere fertige 9:16-MP4s für Shorts, TikTok und Reels, optional mit Pexels-B-Roll und garantiert ohne DigiClip-Wasserzeichen."
       }
     }
   },
   "dynamicEdits": {
     "eyebrow": "Dynamische Edits",
     "title": "Vom ruhigen Podcast-Schnitt bis zum High-Energy-Edit",
-    "body": "Wähle, wie stark deine Clips bearbeitet werden: Aus, Dezent, Kräftig oder Max. SupoClip ergänzt Zooms, animierte Untertitel, Soundeffekte und passende Musik. Schalte unten live um.",
+    "body": "Wähle, wie stark deine Clips bearbeitet werden: Aus, Dezent, Kräftig oder Max. DigiClip ergänzt Zooms, animierte Untertitel, Soundeffekte und passende Musik. Schalte unten live um.",
     "switcherLabel": "Edit-Intensität",
     "intensity": {
       "off": {
@@ -430,7 +430,7 @@
       },
       "motion": {
         "title": "Punch-ins auf die starken Zeilen",
-        "description": "SupoClip erkennt die wichtigsten Sätze im Transkript und zoomt, schneidet näher ran oder setzt genau dort einen Akzent."
+        "description": "DigiClip erkennt die wichtigsten Sätze im Transkript und zoomt, schneidet näher ran oder setzt genau dort einen Akzent."
       },
       "sound": {
         "title": "Soundeffekte und passende Musik",
@@ -441,12 +441,12 @@
         "description": "Wechsle die Intensität bei jedem fertigen Clip ohne Neustart oder passe einzelne Zooms, Untertitel und Audio im Editor an."
       }
     },
-    "source": "Beide Clips oben wurden mit SupoClip aus <link>{title}</link> erstellt."
+    "source": "Beide Clips oben wurden mit DigiClip aus <link>{title}</link> erstellt."
   },
   "editor": {
     "eyebrow": "Integriertes Studio",
     "title": "Jeden Clip bearbeiten, ohne die App zu wechseln",
-    "body": "Die meisten KI-Clipper liefern fast fertige Clips, die du doch noch in CapCut oder Premiere nachbessern musst. Bei SupoClip öffnet sich jeder Clip im Browser-Studio für Korrekturen an Schnitt, Text und Bildausschnitt in Sekunden.",
+    "body": "Die meisten KI-Clipper liefern fast fertige Clips, die du doch noch in CapCut oder Premiere nachbessern musst. Bei DigiClip öffnet sich jeder Clip im Browser-Studio für Korrekturen an Schnitt, Text und Bildausschnitt in Sekunden.",
     "tryIt": "Interaktive Vorschau. Klicke durch die Tabs, wechsle das Seitenverhältnis oder ziehe an den Reglern.",
     "points": {
       "timeline": {
@@ -486,7 +486,7 @@
   "live": {
     "eyebrow": "Live-Schnitt",
     "title": "Schneide deinen Stream, solange er noch läuft.",
-    "body": "Füge mitten im Stream deinen Kanal-Link ein. SupoClip findet die besten Momente im bisher Gesendeten, damit deine Clips fertig sind, bevor du offline gehst.",
+    "body": "Füge mitten im Stream deinen Kanal-Link ein. DigiClip findet die besten Momente im bisher Gesendeten, damit deine Clips fertig sind, bevor du offline gehst.",
     "points": {
       "newest": "Schneidet den neuesten Teil des Streams: die letzten 15 Minuten bis 2 Stunden oder alles bisher",
       "follow": "Mit „Weiter schneiden“ kommen alle 30 Minuten neue Clips, bis der Stream endet",
@@ -505,7 +505,7 @@
   "publish": {
     "eyebrow": "Veröffentlichen & Planen",
     "title": "Eine ganze Woche Clips in einer Sitzung planen",
-    "body": "Verbinde deinen YouTube-Kanal und dein TikTok-Konto einmalig. Prüfe den KI-Entwurf für Titel und Beschreibung, lege jeden Clip in den Kalender und SupoClip postet pünktlich, auch wenn dein Laptop zu ist.",
+    "body": "Verbinde deinen YouTube-Kanal und dein TikTok-Konto einmalig. Prüfe den KI-Entwurf für Titel und Beschreibung, lege jeden Clip in den Kalender und DigiClip postet pünktlich, auch wenn dein Laptop zu ist.",
     "platforms": {
       "youtube": "YouTube Shorts",
       "tiktok": "TikTok",
@@ -522,11 +522,11 @@
       },
       "drafts": {
         "title": "Titel und Beschreibungen vorgeschrieben",
-        "description": "SupoClip erstellt Titel, Beschreibung und Hashtags aus dem Transkript, damit du einen Entwurf feinschleifst statt bei null anzufangen."
+        "description": "DigiClip erstellt Titel, Beschreibung und Hashtags aus dem Transkript, damit du einen Entwurf feinschleifst statt bei null anzufangen."
       },
       "learn": {
         "title": "Lernt aus deinen echten Aufrufen",
-        "description": "Aufrufzahlen fließen von deinem Kanal zurück, damit SupoClip erkennt, welche Hooks und Themen bei deinem Publikum wirklich laufen."
+        "description": "Aufrufzahlen fließen von deinem Kanal zurück, damit DigiClip erkennt, welche Hooks und Themen bei deinem Publikum wirklich laufen."
       }
     },
     "plan": "Direktes Veröffentlichen auf YouTube Shorts und TikTok ist in Pro enthalten. Zeitplanung und Kalender gibt es mit Creator und Team.",
@@ -548,7 +548,7 @@
     },
     "generationsPerMonth": "{count} Generierungen pro Monat",
     "selfHost": {
-      "description": "Starte SupoClip auf deinem eigenen Rechner mit Docker. Kostenlos für private Nutzung und Solo-Creator.",
+      "description": "Starte DigiClip auf deinem eigenen Rechner mit Docker. Kostenlos für private Nutzung und Solo-Creator.",
       "features": {
         "crop": "Gesichtszentrierter Zuschnitt",
         "subtitles": "Wortgenaue Untertitel",
@@ -576,7 +576,7 @@
       "priority": "Bevorzugte Verarbeitung",
       "earlyAccess": "Früher Zugriff auf neue Funktionen"
     },
-    "clipsNote": "Ein 1-Stunden-Video zählt als 1 Stunde deines Monatskontingents, egal ob SupoClip 4 oder 15 Clips findet. Immer ohne Wasserzeichen.",
+    "clipsNote": "Ein 1-Stunden-Video zählt als 1 Stunde deines Monatskontingents, egal ob DigiClip 4 oder 15 Clips findet. Immer ohne Wasserzeichen.",
     "selfHostNote": "Lieber auf deinem eigenen Server oder Laptop betreiben?",
     "selfHostGuide": "Docker-Anleitung zum Self-Hosting lesen",
     "billedYearly": "${price}/Monat, jährlich abgerechnet",
@@ -618,7 +618,7 @@
         "answer": "Füge jeden YouTube-Link oder Twitch- bzw. Kick-VOD oder Clip ein, oder lade deine eigene Videodatei hoch (bis zu 60 GB in Pro und 90 GB in Creator oder Team). In Creator und Team clippst du Streams auch, während sie noch live sind. Funktioniert mit Podcasts, Interviews, Livestreams, Vlogs, Gameplay und Webinaren."
       },
       "selection": {
-        "question": "Wie entscheidet SupoClip, wo geschnitten wird?",
+        "question": "Wie entscheidet DigiClip, wo geschnitten wird?",
         "answer": "Das Audio wird Wort für Wort transkribiert. Danach sucht die KI vollständige Geschichten und eigenständige Aussagen, die sauber an ganzen Sätzen beginnen und enden, und bewertet jeden Clip bis 100 nach Hook, Engagement, Mehrwert und Teilbarkeit. Im Editor kannst du jeden Clip weiter trimmen, teilen oder zusammenfügen."
       },
       "minutes": {
@@ -626,20 +626,20 @@
         "answer": "Nein. Tarife zählen Minuten des Quellvideos, nie die Anzahl erzeugter Clips. Pro enthält {proHours} Stunden pro Monat und Creator {creatorHours} Stunden, mit monatlichem Reset auch im Jahrestarif. Ein 30-Minuten-Video verbraucht 30 Minuten, egal ob 3 oder 15 Clips entstehen. Einzelne Videos dürfen in Pro bis zu {proMinutes} Minuten und in Creator bis zu {creatorMinutes} Minuten lang sein."
       },
       "publishing": {
-        "question": "Kann SupoClip direkt auf YouTube, TikTok und Instagram posten?",
+        "question": "Kann DigiClip direkt auf YouTube, TikTok und Instagram posten?",
         "answer": "Direktes Posten auf YouTube Shorts und TikTok ist in Pro live, und Zeitplanung mit Kalender ist in Creator und Team enthalten. Instagram Reels folgt bald. Bis dahin exportierst du mit der Reels-Vorlage und lädst den Clip selbst hoch."
       },
       "watermark": {
-        "question": "Haben meine Clips ein SupoClip-Wasserzeichen?",
+        "question": "Haben meine Clips ein DigiClip-Wasserzeichen?",
         "answer": "Niemals. Weder beim kostenlosen ersten Clip noch in Pro oder Creator noch beim Self-Hosting. In unserer Render-Pipeline gibt es gar keinen Wasserzeichen-Schritt."
       },
       "languages": {
-        "question": "Welche Sprachen unterstützt SupoClip?",
-        "answer": "SupoClip unterstützt über 99 gesprochene Sprachen über AssemblyAI Universal-2, darunter Deutsch, Englisch, Spanisch, Portugiesisch, Französisch, Chinesisch, Japanisch, Hindi, Arabisch und Indonesisch. Die Sprache wird automatisch erkannt, und Clips sowie Untertitel bleiben in der Sprache deines Videos."
+        "question": "Welche Sprachen unterstützt DigiClip?",
+        "answer": "DigiClip unterstützt über 99 gesprochene Sprachen über AssemblyAI Universal-2, darunter Deutsch, Englisch, Spanisch, Portugiesisch, Französisch, Chinesisch, Japanisch, Hindi, Arabisch und Indonesisch. Die Sprache wird automatisch erkannt, und Clips sowie Untertitel bleiben in der Sprache deines Videos."
       },
       "selfHost": {
-        "question": "Kann ich SupoClip wirklich kostenlos selbst hosten?",
-        "answer": "Ja, für nichtkommerzielle Zwecke, Forks und einzelne Creator, die Clips für ihre eigenen monetarisierten Kanäle erstellen. Du bringst deine eigene Hardware und API-Keys mit (oder lokales Ollama und Whisper). Unternehmen, Agenturen, Kundenaufträge und bezahltes Hosting erfordern die vorherige schriftliche Genehmigung von Yves Computer Company LLC."
+        "question": "Kann ich DigiClip wirklich kostenlos selbst hosten?",
+        "answer": "Ja, für nichtkommerzielle Zwecke, Forks und einzelne Creator, die Clips für ihre eigenen monetarisierten Kanäle erstellen. Du bringst deine eigene Hardware und API-Keys mit (oder lokales Ollama und Whisper). Unternehmen, Agenturen, Kundenaufträge und bezahltes Hosting erfordern die vorherige schriftliche Genehmigung von DIGIVIGEE."
       },
       "cancel": {
         "question": "Kann ich vor dem Zahlen testen und jederzeit kündigen?",
@@ -648,17 +648,17 @@
     }
   },
   "openSource": {
-    "badge": "Nichtkommerzielle SupoClip-Quellcodelizenz",
+    "badge": "Nichtkommerzielle DigiClip-Quellcodelizenz",
     "title": "Offener Quellcode, bereit fürs Self-Hosting",
-    "body": "Lieber eigene Hardware oder lokale Modelle? Klone das Repo, trage deine API-Keys ein (oder nutze Ollama und Whisper) und starte SupoClip lokal mit Docker Compose. Kostenlos für private Nutzung und Solo-Creator.",
+    "body": "Lieber eigene Hardware oder lokale Modelle? Klone das Repo, trage deine API-Keys ein (oder nutze Ollama und Whisper) und starte DigiClip lokal mit Docker Compose. Kostenlos für private Nutzung und Solo-Creator.",
     "commandLabel": "selbst hosten",
     "comment": "# Transkriptions- + LLM-Keys (oder Ollama) in .env eintragen",
     "facts": {
-      "license": "Kostenlos selbst hosten und forken für nichtkommerzielle Zwecke sowie für einzelne Creator mit eigenen monetarisierten Kanälen. Unternehmen, Agenturen, Kundenaufträge und bezahltes Hosting erfordern die vorherige schriftliche Genehmigung von Yves Computer Company LLC.",
+      "license": "Kostenlos selbst hosten und forken für nichtkommerzielle Zwecke sowie für einzelne Creator mit eigenen monetarisierten Kanälen. Unternehmen, Agenturen, Kundenaufträge und bezahltes Hosting erfordern die vorherige schriftliche Genehmigung von DIGIVIGEE.",
       "docker": "Startet mit einem docker-compose-Befehl (API, Worker, Frontend, Postgres und Redis inklusive)",
       "models": "Eigener KI-Stack nach Wahl: Gemini, OpenAI, Anthropic, OpenRouter oder komplett lokal mit Ollama"
     },
-    "ready": "SupoClip läuft auf localhost:3107"
+    "ready": "DigiClip läuft auf localhost:3107"
   },
   "guides": {
     "eyebrow": "Anleitungen & Vergleiche",
@@ -673,7 +673,7 @@
   "faqPage": {
     "title": "Sprachen, Untertitel und Clips",
     "metaTitle": "FAQ: Unterstützte Sprachen und Videoverarbeitung",
-    "intro": "Finde die Sprache deines Videos und Antworten zu Transkripten, Untertiteln und der Videoverarbeitung mit SupoClip.",
+    "intro": "Finde die Sprache deines Videos und Antworten zu Transkripten, Untertiteln und der Videoverarbeitung mit DigiClip.",
     "topics": "FAQ-Themen",
     "sections": {
       "languages": "Unterstützte Sprachen",
@@ -681,7 +681,7 @@
       "general": "Einstieg und Tarife"
     },
     "languageBadge": "Über 99 gesprochene Sprachen",
-    "languageIntro": "Die gehostete App nutzt AssemblyAI Universal-2 für die Transkription der unten aufgeführten Sprachen und regionalen Varianten. SupoClip nutzt das Transkript, um Clips zu finden und Untertitel in der Originalsprache zu erstellen.",
+    "languageIntro": "Die gehostete App nutzt AssemblyAI Universal-2 für die Transkription der unten aufgeführten Sprachen und regionalen Varianten. DigiClip nutzt das Transkript, um Clips zu finden und Untertitel in der Originalsprache zu erstellen.",
     "searchLabel": "Finde deine Sprache",
     "searchPlaceholder": "In deiner Sprache oder auf Englisch suchen…",
     "resultCount": "{count} von {total} Sprachen und Varianten",
@@ -698,8 +698,8 @@
         "answer": "Nein. Die gehostete App erkennt die gesprochene Sprache für jedes Video automatisch. Die Sprache der Oberfläche ändert die Transkription nicht. Klare Sprache mit wenig Hintergrundgeräuschen erleichtert die richtige Erkennung."
       },
       "translation": {
-        "question": "Kann SupoClip mein Video übersetzen oder synchronisieren?",
-        "answer": "SupoClip erstellt Transkripte und Untertitel in der gesprochenen Sprache des Videos. Automatische Untertitelübersetzung und Synchronisation gehören derzeit nicht zum Clip-Workflow. Du kannst den Untertiteltext vor dem Export im Editor korrigieren."
+        "question": "Kann DigiClip mein Video übersetzen oder synchronisieren?",
+        "answer": "DigiClip erstellt Transkripte und Untertitel in der gesprochenen Sprache des Videos. Automatische Untertitelübersetzung und Synchronisation gehören derzeit nicht zum Clip-Workflow. Du kannst den Untertiteltext vor dem Export im Editor korrigieren."
       },
       "mixed": {
         "question": "Was passiert, wenn ein Video zwischen Sprachen wechselt?",
@@ -730,7 +730,7 @@
   "combined": {
     "hero": {
       "title": "Mach aus einem langen Video <mark>eine Woche Clips</mark>",
-      "body": "Füge einen YouTube-, Twitch- oder Kick-Link ein. SupoClip findet die besten Momente, schneidet sie hochkant und setzt Untertitel.",
+      "body": "Füge einen YouTube-, Twitch- oder Kick-Link ein. DigiClip findet die besten Momente, schneidet sie hochkant und setzt Untertitel.",
       "linkLabel": "Videolink",
       "linkPlaceholder": "Videolink einfügen",
       "cta": "Kostenlos starten",
@@ -739,7 +739,7 @@
       "note": "Erster Clip kostenlos. Ohne Karte, ohne Wasserzeichen."
     },
     "demo": {
-      "label": "Was SupoClip aus deinem Video macht",
+      "label": "Was DigiClip aus deinem Video macht",
       "raw": "Dein Video",
       "clipAlt": "Der fertige Hochformat-Clip mit Untertiteln",
       "tabs": {
@@ -790,7 +790,7 @@
       }
     },
     "finished": {
-      "title": "Echte Clips aus SupoClip",
+      "title": "Echte Clips aus DigiClip",
       "body": "Tippe einen Clip an, um ihn zu hören.",
       "sound": "Ton einschalten",
       "mute": "Ton ausschalten",
@@ -803,7 +803,7 @@
     },
     "week": {
       "title": "Eine ganze Woche in einer Sitzung planen",
-      "body": "SupoClip schreibt die Titel und postet deine Clips pünktlich, auch wenn dein Laptop zu ist. Zeitplanung gibt es in Creator und Team.",
+      "body": "DigiClip schreibt die Titel und postet deine Clips pünktlich, auch wenn dein Laptop zu ist. Zeitplanung gibt es in Creator und Team.",
       "cta": "Kostenlos starten"
     },
     "more": {
@@ -846,6 +846,6 @@
     "body": "Füge einen Link ein oder zieh ein Video ins Fenster. Sind deine Clips fertig, speicherst du alle auf einmal oder ziehst einen direkt in eine andere App.",
     "cta": "App herunterladen",
     "systems": "Für Mac, Windows und Linux",
-    "pictureAlt": "Die SupoClip-Desktop-App mit sechs fertigen Clips, einer davon ausgewählt"
+    "pictureAlt": "Die DigiClip-Desktop-App mit sechs fertigen Clips, einer davon ausgewählt"
   }
 }

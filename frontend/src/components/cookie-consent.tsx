@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-const STORAGE_KEY = "clipdgvg_cookie_consent_v1";
+const STORAGE_KEY = "digiclip_cookie_consent_v1";
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);

@@ -3,7 +3,7 @@
   "retryLoad": "Coba lagi",
   "about": {
     "title": "Tentang",
-    "credit": "Berdasarkan SupoClip.",
+    "credit": "Berdasarkan DigiClip.",
     "repository": "Repositori asli"
   },
   "title": "Pengaturan",
@@ -83,7 +83,7 @@
       "reasonRequired": "Tulis alasan singkat untuk melanjutkan.",
       "characters": "{count}/{limit}",
       "offerTitle": "Sebelum Anda pergi",
-      "offerBody": "Satu pilihan yang sesuai dengan cara Anda memakai SupoClip. Tidak ada yang berubah kecuali Anda mengonfirmasinya di Stripe.",
+      "offerBody": "Satu pilihan yang sesuai dengan cara Anda memakai DigiClip. Tidak ada yang berubah kecuali Anda mengonfirmasinya di Stripe.",
       "offerNote": "Meninjau akan membuka Stripe di tab ini. Tidak ada yang dibatalkan.",
       "confirmTitle": "Konfirmasi pembatalan",
       "confirmBody": "Inilah yang terjadi saat Anda membatalkan.",
@@ -118,7 +118,7 @@
     "socialTitle": "Akun sosial",
     "socialDescription": "Publikasikan ke YouTube, TikTok, dan Instagram",
     "creatorTitle": "Program kreator",
-    "creatorDescription": "Pro gratis untuk membuat video tentang SupoClip",
+    "creatorDescription": "Pro gratis untuk membuat video tentang DigiClip",
     "teamTitle": "Tim & ruang kerja",
     "teamDescription": "Bagikan jam video dengan editormu"
   },
@@ -180,7 +180,7 @@
     "revokeFailed": "Gagal mencabut kunci API",
     "desktop": {
       "title": "Aplikasi desktop",
-      "intro": "Komputer yang masuk ke aplikasi SupoClip.",
+      "intro": "Komputer yang masuk ke aplikasi DigiClip.",
       "computer": "Komputer",
       "meta": "Masuk {created} · Terakhir dipakai {used}",
       "signOut": "Keluarkan",
@@ -209,9 +209,9 @@
       "claude": {
         "steps": {
           "1": "Di Claude, buka <b>Customize › Connectors</b>, pilih <b>Add</b>, lalu <b>Add custom connector</b>.",
-          "2": "Beri nama SupoClip, tempel URL server, lalu klik <b>Continue</b>.",
+          "2": "Beri nama DigiClip, tempel URL server, lalu klik <b>Continue</b>.",
           "3": "Biarkan pengaturan yang ditandai <b>Detected</b>, pilih <b>Register automatically</b> jika ditanya, lalu klik <b>Add</b>.",
-          "4": "Klik <b>Connect</b>, masuk ke SupoClip, lalu pilih <b>Allow</b>."
+          "4": "Klik <b>Connect</b>, masuk ke DigiClip, lalu pilih <b>Allow</b>."
         },
         "availability": "Free mendapat satu konektor. Di Team dan Enterprise, Owner menambahkannya dulu di Organization settings › Connectors.",
         "code": "Atau di Claude Code, jalankan:",
@@ -220,9 +220,9 @@
       "chatgpt": {
         "steps": {
           "1": "Di ChatGPT versi web, buka <b>Plugins</b>, pilih <b>+</b>, lalu <b>Add custom MCP server</b>.",
-          "2": "Beri nama SupoClip dan tempel URL server di <b>Connection</b>.",
+          "2": "Beri nama DigiClip dan tempel URL server di <b>Connection</b>.",
           "3": "Atur autentikasi ke <b>OAuth</b>, terima peringatan risiko, lalu pilih <b>Create as a plugin</b>.",
-          "4": "Instal plugin, masuk ke SupoClip, lalu pilih <b>Allow</b>."
+          "4": "Instal plugin, masuk ke DigiClip, lalu pilih <b>Allow</b>."
         },
         "availability": "Untuk Business (ditambahkan admin), Enterprise, dan Edu. Akun Pro hanya bisa membaca, jadi tidak bisa membuat clip."
       },
@@ -230,7 +230,7 @@
         "steps": {
           "1": "Di grok.com, buka <b>Connectors</b>, pilih <b>New Connector</b>, lalu <b>Custom</b>.",
           "2": "Tempel URL server.",
-          "3": "Masuk ke SupoClip, lalu pilih <b>Allow</b>."
+          "3": "Masuk ke DigiClip, lalu pilih <b>Allow</b>."
         },
         "availability": "Proses masuk belum terkonfirmasi untuk Grok. Jika gagal, pakai kunci API di bawah. Di Business dan Enterprise, admin menambahkan konektor dulu."
       }
@@ -238,7 +238,7 @@
   },
   "creator": {
     "title": "Program kreator",
-    "intro": "Dapatkan kodemu sendiri: penontonmu dapat <em>diskon 20% untuk 3 bulan pertama</em>, kamu dapat SupoClip Pro gratis, dan kreator dan perusahaan yang memenuhi syarat dapat <em>{percent}% dari yang dibayar penontonnya selama {months} bulan</em>.",
+    "intro": "Dapatkan kodemu sendiri: penontonmu dapat <em>diskon 20% untuk 3 bulan pertama</em>, kamu dapat DigiClip Pro gratis, dan kreator dan perusahaan yang memenuhi syarat dapat <em>{percent}% dari yang dibayar penontonnya selama {months} bulan</em>.",
     "howItWorks": "Cara kerjanya",
     "signIn": "Buat akun gratis atau masuk untuk mendaftar program kreator.",
     "createAccount": "Buat akun",
@@ -289,14 +289,14 @@
     "countryHint": "Untuk perorangan, kelayakan bergantung pada negara tempat tinggal. Untuk perusahaan, Stripe memverifikasi negara pendaftaran. Jika pembayaran tidak tersedia, Anda masih bisa bergabung untuk mendapatkan Pro gratis dan kode audiens.",
     "profileLabel": "Tautan profil",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "Video yang kamu buat tentang SupoClip",
+    "videoLabel": "Video yang kamu buat tentang DigiClip",
     "optional": "(opsional)",
     "videoPlaceholder": "https://",
-    "planLabel": "Bagaimana kamu akan mempromosikan SupoClip?",
+    "planLabel": "Bagaimana kamu akan mempromosikan DigiClip?",
     "termsTitle": "Ketentuan program",
     "termCommission": "Kreator dan perusahaan yang memenuhi syarat dapat {percent}% dari yang dibayar di web oleh pelanggan yang memakai kode mereka, di {months} bulan pertama. Komisi ditahan {days} hari dan dipotong kalau pembayaran di-refund atau di-chargeback.",
     "termSponsored": "Tandai postingan bersponsor sebagaimana mestinya (misalnya #ad).",
-    "termAds": "Jangan pasang iklan atas nama SupoClip atau posting kodemu di situs kupon atau diskon.",
+    "termAds": "Jangan pasang iklan atas nama DigiClip atau posting kodemu di situs kupon atau diskon.",
     "termOwn": "Jangan pakai kodemu sendiri.",
     "termTax": "Pembayaran lewat Stripe, yang memverifikasi identitasmu. Kamu bertanggung jawab atas pajak dari penghasilanmu.",
     "termEnd": "Kami bisa mengakhiri program atau mengeluarkan kreator kapan saja.",

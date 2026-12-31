@@ -10,7 +10,7 @@
     "learnHint": "Add clips you've already made and get presets that match them.",
     "run": {
       "adding": "Go on adding your clips.",
-      "learning": "ClipDgvg is looking at your clips.",
+      "learning": "DigiClip is looking at your clips.",
       "ready": "Your styles are ready. Pick the ones to keep.",
       "failed": "That didn't work. See what you can do.",
       "saved": "Add clips you've already made and get presets that match them.",
@@ -179,19 +179,19 @@
   },
   "add": {
     "title": "Learn from your clips",
-    "body": "Add finished clips you like. ClipDgvg finds the styles you use and makes a preset for each one."
+    "body": "Add finished clips you like. DigiClip finds the styles you use and makes a preset for each one."
   },
   "agent": {
     "title": "Let your agent do it",
     "body": "It finds your clips, asks what you'd change and uploads them.",
     "prompt": {
-      "help": "Help me teach ClipDgvg my editing style. It looks at clips I've already finished and turns each style into a preset.",
+      "help": "Help me teach DigiClip my editing style. It looks at clips I've already finished and turns each style into a preset.",
       "guide": "Read {url} first. It explains how to upload clips.",
       "clips": "Ask me where my finished clips are, or offer to look for them. Only search where I say yes.",
       "pick": "Pick 10 to 20 clips, show me the list and wait for my OK before you upload them. Don't change or delete any of my files.",
       "changes": "Ask me if I'd like anything to be different from now on, like bigger captions or no title, and pass that on.",
-      "only": "Don't ask me anything else. ClipDgvg works out the styles by itself.",
-      "finish": "When you're done, tell me to press Start learning in ClipDgvg.",
+      "only": "Don't ask me anything else. DigiClip works out the styles by itself.",
+      "finish": "When you're done, tell me to press Start learning in DigiClip.",
       "key": "Key:"
     },
     "copy": "Copy prompt",

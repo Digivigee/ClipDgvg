@@ -1,3 +1,3 @@
-# Google AdSense ads.txt for ClipDgvg (https://clip.digivigee.com)
+# Google AdSense ads.txt for DigiClip (https://clip.digivigee.com)
 # Replace pub-XXXXXXXXXXXXXXXX below with your real AdSense Publisher ID once approved:
 # google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

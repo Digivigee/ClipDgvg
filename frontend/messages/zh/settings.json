@@ -3,7 +3,7 @@
   "retryLoad": "重试",
   "about": {
     "title": "关于",
-    "credit": "基于 SupoClip。",
+    "credit": "基于 DigiClip。",
     "repository": "原始代码仓库"
   },
   "title": "设置",
@@ -83,7 +83,7 @@
       "reasonRequired": "请简单写下原因后继续。",
       "characters": "{count}/{limit}",
       "offerTitle": "离开之前",
-      "offerBody": "一个适合你使用 SupoClip 方式的选项。除非你在 Stripe 中确认，否则不会有任何变化。",
+      "offerBody": "一个适合你使用 DigiClip 方式的选项。除非你在 Stripe 中确认，否则不会有任何变化。",
       "offerNote": "查看会在当前标签页打开 Stripe，不会取消任何内容。",
       "confirmTitle": "确认取消",
       "confirmBody": "取消后会发生以下情况。",
@@ -118,7 +118,7 @@
     "socialTitle": "社交账号",
     "socialDescription": "发布到 YouTube、TikTok 和 Instagram",
     "creatorTitle": "创作者计划",
-    "creatorDescription": "制作关于 SupoClip 的视频，免费使用 Pro",
+    "creatorDescription": "制作关于 DigiClip 的视频，免费使用 Pro",
     "teamTitle": "团队与工作区",
     "teamDescription": "与剪辑师共享视频时长"
   },
@@ -180,7 +180,7 @@
     "revokeFailed": "无法撤销 API 密钥",
     "desktop": {
       "title": "桌面应用",
-      "intro": "已登录 SupoClip 应用的电脑。",
+      "intro": "已登录 DigiClip 应用的电脑。",
       "computer": "电脑",
       "meta": "登录于 {created} · 上次使用 {used}",
       "signOut": "退出登录",
@@ -209,9 +209,9 @@
       "claude": {
         "steps": {
           "1": "在 Claude 中打开 <b>Customize › Connectors</b>，选择 <b>Add</b>，再选择 <b>Add custom connector</b>。",
-          "2": "命名为 SupoClip，粘贴服务器 URL，然后点击 <b>Continue</b>。",
+          "2": "命名为 DigiClip，粘贴服务器 URL，然后点击 <b>Continue</b>。",
           "3": "保留标记为 <b>Detected</b> 的登录设置，如有询问请选择 <b>Register automatically</b>，然后点击 <b>Add</b>。",
-          "4": "点击 <b>Connect</b>，登录 SupoClip 并选择 <b>Allow</b>。"
+          "4": "点击 <b>Connect</b>，登录 DigiClip 并选择 <b>Allow</b>。"
         },
         "availability": "Free 套餐可用一个连接器。在 Team 和 Enterprise 中，需由 Owner 先在 Organization settings › Connectors 中添加。",
         "code": "或在 Claude Code 中运行：",
@@ -220,9 +220,9 @@
       "chatgpt": {
         "steps": {
           "1": "在网页版 ChatGPT 中打开 <b>Plugins</b>，选择 <b>+</b>，再选择 <b>Add custom MCP server</b>。",
-          "2": "命名为 SupoClip，并在 <b>Connection</b> 下粘贴服务器 URL。",
+          "2": "命名为 DigiClip，并在 <b>Connection</b> 下粘贴服务器 URL。",
           "3": "将身份验证设为 <b>OAuth</b>，接受风险提示，然后选择 <b>Create as a plugin</b>。",
-          "4": "安装插件，登录 SupoClip 并选择 <b>Allow</b>。"
+          "4": "安装插件，登录 DigiClip 并选择 <b>Allow</b>。"
         },
         "availability": "适用于 Business（由管理员添加）、Enterprise 和 Edu。Pro 账户只有只读工具，无法制作短片。"
       },
@@ -230,7 +230,7 @@
         "steps": {
           "1": "在 grok.com 打开 <b>Connectors</b>，选择 <b>New Connector</b>，再选择 <b>Custom</b>。",
           "2": "粘贴服务器 URL。",
-          "3": "登录 SupoClip 并选择 <b>Allow</b>。"
+          "3": "登录 DigiClip 并选择 <b>Allow</b>。"
         },
         "availability": "Grok 的登录流程尚未确认。如果失败，请使用下方的 API 密钥。在 Business 和 Enterprise 中，需由管理员先添加连接器。"
       }
@@ -238,7 +238,7 @@
   },
   "creator": {
     "title": "创作者计划",
-    "intro": "获取你自己的代码：你的观众<em>前 3 个月享 8 折</em>，你免费使用 SupoClip Pro，符合条件的创作者和企业还能获得<em>观众 {months} 个月内付款的 {percent}%</em>。",
+    "intro": "获取你自己的代码：你的观众<em>前 3 个月享 8 折</em>，你免费使用 DigiClip Pro，符合条件的创作者和企业还能获得<em>观众 {months} 个月内付款的 {percent}%</em>。",
     "howItWorks": "如何运作",
     "signIn": "创建免费账号或登录，申请加入创作者计划。",
     "createAccount": "创建账号",
@@ -289,14 +289,14 @@
     "countryHint": "个人资格取决于居住地。对于企业，Stripe 会核实注册地。 即使无法收款，你也可以加入并获得免费 Pro 和观众折扣码。",
     "profileLabel": "主页链接",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "你做过的一条关于 SupoClip 的视频",
+    "videoLabel": "你做过的一条关于 DigiClip 的视频",
     "optional": "（可选）",
     "videoPlaceholder": "https://",
-    "planLabel": "你打算怎么推广 SupoClip？",
+    "planLabel": "你打算怎么推广 DigiClip？",
     "termsTitle": "计划条款",
     "termCommission": "符合条件的创作者和企业，可获得使用其代码的客户在网页上前 {months} 个月付款的 {percent}%。佣金会保留 {days} 天，如果付款被退款或拒付会被扣回。",
     "termSponsored": "赞助内容请标明（例如 #ad）。",
-    "termAds": "不要用 SupoClip 这个名字投放广告，也不要把代码发到优惠券或折扣网站。",
+    "termAds": "不要用 DigiClip 这个名字投放广告，也不要把代码发到优惠券或折扣网站。",
     "termOwn": "不要使用你自己的代码。",
     "termTax": "付款通过 Stripe 进行，Stripe 会验证你的身份。你需要自行承担收入相关的税费。",
     "termEnd": "我们可以随时结束计划或移除创作者。",

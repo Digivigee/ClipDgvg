@@ -779,7 +779,7 @@ export default function SettingsPage() {
         <section aria-labelledby="about-title">
           <h2 id="about-title" className="sr-only">{t("about.title")}</h2>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span>ClipDgvg · Powered by your Google Gemini API key</span>
+            <span>DigiClip · Powered by your Google Gemini API key</span>
           </p>
         </section>
       </div>

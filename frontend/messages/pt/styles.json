@@ -10,7 +10,7 @@
     "learnHint": "Adicione clipes que você já fez e receba predefinições que combinam com eles.",
     "run": {
       "adding": "Continue adicionando seus clipes.",
-      "learning": "O SupoClip está vendo seus clipes.",
+      "learning": "O DigiClip está vendo seus clipes.",
       "ready": "Seus estilos estão prontos. Escolha quais manter.",
       "failed": "Não deu certo. Veja o que fazer.",
       "saved": "Adicione clipes que você já fez e receba predefinições que combinam com eles.",
@@ -179,19 +179,19 @@
   },
   "add": {
     "title": "Aprender com seus clipes",
-    "body": "Adicione clipes prontos de que você gosta. O SupoClip encontra os estilos que você usa e cria uma predefinição para cada um."
+    "body": "Adicione clipes prontos de que você gosta. O DigiClip encontra os estilos que você usa e cria uma predefinição para cada um."
   },
   "agent": {
     "title": "Deixe seu agente fazer isso",
     "body": "Ele encontra seus clipes, pergunta o que você mudaria e envia tudo.",
     "prompt": {
-      "help": "Me ajude a ensinar meu estilo de edição ao SupoClip. Ele olha clipes que já terminei e transforma cada estilo em uma predefinição.",
+      "help": "Me ajude a ensinar meu estilo de edição ao DigiClip. Ele olha clipes que já terminei e transforma cada estilo em uma predefinição.",
       "guide": "Leia {url} primeiro. Lá está como enviar clipes.",
       "clips": "Me pergunte onde estão meus clipes prontos ou ofereça-se para procurar. Procure só onde eu disser que sim.",
       "pick": "Escolha de 10 a 20 clipes, me mostre a lista e espere meu OK antes de enviar. Não altere nem apague nenhum dos meus arquivos.",
       "changes": "Me pergunte se quero algo diferente a partir de agora, como legendas maiores ou sem título, e repasse isso.",
-      "only": "Não me pergunte mais nada. O SupoClip descobre os estilos sozinho.",
-      "finish": "Quando terminar, me avise para tocar em Começar a aprender no SupoClip.",
+      "only": "Não me pergunte mais nada. O DigiClip descobre os estilos sozinho.",
+      "finish": "Quando terminar, me avise para tocar em Começar a aprender no DigiClip.",
       "key": "Chave:"
     },
     "copy": "Copiar mensagem",

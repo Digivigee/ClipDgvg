@@ -8,7 +8,7 @@ import { ExamplesCatalog } from "@/components/marketing/examples-catalog";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { exampleClips, examplesMediaOrigin, getExamplesCatalog } from "@/lib/examples";
+import { exampleClips, getExamplesCatalog } from "@/lib/examples";
 import { getSiteUrl } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: "SupoClip",
+      siteName: "DigiClip",
       type: "website",
       images: [{ url: clip.posterUrl, width: clip.width, height: clip.height, alt: clip.title }],
     },
@@ -49,7 +49,7 @@ export default async function ExamplesPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "SupoClip", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: "DigiClip", item: siteUrl },
           { "@type": "ListItem", position: 2, name: t("badge"), item: `${siteUrl}/examples` },
         ],
       },
@@ -63,8 +63,8 @@ export default async function ExamplesPage() {
             "@type": "VideoObject",
             name: clip.title,
             description: t("videoDescription", { title: source.title, channel: source.channel }),
-            thumbnailUrl: clip.posterUrl,
-            contentUrl: clip.videoUrl,
+            thumbnailUrl: clip.posterUrl.startsWith("http") ? clip.posterUrl : `${siteUrl}${clip.posterUrl}`,
+            contentUrl: clip.videoUrl.startsWith("http") ? clip.videoUrl : `${siteUrl}${clip.videoUrl}`,
             uploadDate: catalog.generatedAt,
             duration: `PT${Math.round(clip.durationSeconds)}S`,
             isBasedOn: source.url,
@@ -76,17 +76,18 @@ export default async function ExamplesPage() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <link rel="preconnect" href={examplesMediaOrigin(catalog)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <header className="border-b bg-background/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-lg dark:invert" />
-            <span className="text-lg font-bold tracking-tight">SupoClip</span>
+            <Image src="/logo.png" alt="DigiClip" width={24} height={24} className="rounded-lg dark:invert" />
+            <span className="font-display text-lg font-bold tracking-tight">
+              <span className="text-foreground">Digi</span><span className="text-[#06d002]">Clip</span>
+            </span>
           </Link>
           <nav className="flex items-center gap-2" aria-label={t("primaryNav")}>
-            <Link href="/#pricing"><Button variant="ghost" size="sm">{t("cta.pricing")}</Button></Link>
-            <Link href="/sign-up"><Button size="sm">{t("cta.signUp")}</Button></Link>
+            <Link href="/"><Button variant="ghost" size="sm">Home</Button></Link>
+            <Link href="/sign-up"><Button size="sm">Try Free Online</Button></Link>
           </nav>
         </div>
       </header>
@@ -109,16 +110,11 @@ export default async function ExamplesPage() {
           <p>{t("note")}</p>
         </aside>
 
-        <section className="mt-16 rounded-2xl border bg-foreground p-6 text-background md:p-8">
+        <section className="mt-16 rounded-2xl border bg-primary p-6 text-primary-foreground md:p-8">
           <h2 className="text-2xl font-bold tracking-tight">{t("cta.title")}</h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-background/70">{t("cta.body")}</p>
+          <p className="mt-2 max-w-xl text-sm leading-6 opacity-80">{t("cta.body")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/sign-up"><Button variant="secondary">{t("cta.signUp")} <ArrowRightIcon className="size-4" /></Button></Link>
-            <Link href="/#pricing">
-              <Button variant="outline" className="border-background/30 bg-transparent text-background hover:bg-background hover:text-foreground">
-                {t("cta.pricing")}
-              </Button>
-            </Link>
+            <Link href="/sign-up"><Button variant="secondary">Start Clipping Free <ArrowRightIcon className="size-4" /></Button></Link>
           </div>
         </section>
       </div>

@@ -5,7 +5,7 @@ export const SECTION = "px-5 py-16 sm:px-8 md:py-24";
 /** Every button that starts a clip. */
 export const CTA = "bg-primary text-primary-foreground transition-colors hover:bg-[#00308c] shadow-sm";
 
-/** Keep the ClipDgvg navy & green palette active across shared landing parts. */
+/** Keep the DigiClip navy & green palette active across shared landing parts. */
 export const MONO = "[--brand:#06d002] [--brand-foreground:#002265] [--brand-soft:#e6fbe6]";
 
 /** For the editor and the calendar, where the accent stands apart from navy. */

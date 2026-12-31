@@ -6,7 +6,7 @@ import { HomeRouter } from "@/components/home-router";
 import { IntlScope } from "@/components/intl-scope";
 import { assignLanding, LANDING_COOKIE } from "@/lib/landing-experiment";
 import { getLandingFaqs } from "@/lib/landing-faq";
-import { APP_STORE_URL, COMPANY_NAME, getSiteUrl } from "@/lib/site";
+import { COMPANY_NAME, getSiteUrl } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description: t("metadata.openGraphDescription"),
       url: siteUrl,
-      siteName: "ClipDgvg",
+      siteName: "DigiClip",
       type: "website",
     },
     twitter: {
@@ -54,7 +54,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "ClipDgvg",
+      name: "DigiClip",
       legalName: COMPANY_NAME,
       url: siteUrl,
       logo: `${siteUrl}/logo.png`,
@@ -62,14 +62,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         "@type": "PostalAddress",
         addressCountry: "IN",
       },
-      sameAs: ["https://github.com/Digivigee/ClipDgvg"],
     },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "ClipDgvg",
+      name: "DigiClip",
       applicationCategory: "MultimediaApplication",
-      operatingSystem: "Web, macOS, Windows, Linux, iOS, Docker",
+      operatingSystem: "Web Browser",
       url: siteUrl,
       description: t("metadata.structured.software"),
       featureList: [
@@ -77,24 +76,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         t("metadata.structured.featureCrop"),
         t("metadata.structured.featureCaptions"),
         t("metadata.structured.featureExports"),
-        t("metadata.structured.featureSelfHost"),
       ],
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        category: t("metadata.structured.offerCategory"),
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "MobileApplication",
-      name: "SupoClip",
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "iOS",
-      url: APP_STORE_URL,
-      installUrl: APP_STORE_URL,
-      description: t("metadata.structured.ios"),
       offers: {
         "@type": "Offer",
         price: "0",
@@ -104,7 +86,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "SupoClip",
+      name: "DigiClip",
       url: siteUrl,
       description: t("metadata.structured.website"),
     },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { YouTubeIcon } from "@/components/youtube-icon";
 import {
-  ArrowRightIcon, CaptionsIcon, ExternalIcon, FaceIcon, GithubIcon, InfoIcon, SparklesIcon, TextIcon,
+  ArrowRightIcon, CaptionsIcon, ExternalIcon, FaceIcon, InfoIcon, SparklesIcon, TextIcon,
 } from "@/components/icons";
 
 import { RelatedGuides } from "@/components/marketing/related-guides";
@@ -13,8 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { intlLocale } from "@/i18n/config";
 import { DEMO_CLIPS, DEMO_PUBLISHED_AT, DEMO_SOURCE, getDemoSourceMomentUrl } from "@/lib/demo";
-import { SELF_HOSTING_GUIDE_HREF } from "@/lib/marketing-links";
-import { GITHUB_URL, getSiteUrl } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
 const pipelineIcons = [TextIcon, SparklesIcon, CaptionsIcon, FaceIcon];
@@ -33,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: "SupoClip",
+      siteName: "DigiClip",
       type: "website",
       videos: DEMO_CLIPS.map((clip) => ({ url: `${getSiteUrl()}${clip.src}`, width: 540, height: 960, type: "video/mp4" })),
     },
@@ -54,7 +53,7 @@ export default async function DemoPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "SupoClip", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: "DigiClip", item: siteUrl },
           { "@type": "ListItem", position: 2, name: t("demo.badge"), item: `${siteUrl}/demo` },
         ],
       },
@@ -77,12 +76,14 @@ export default async function DemoPage() {
       <header className="border-b bg-background/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-lg dark:invert" />
-            <span className="text-lg font-bold tracking-tight">SupoClip</span>
+            <Image src="/logo.png" alt="DigiClip" width={24} height={24} className="rounded-lg dark:invert" />
+            <span className="font-display text-lg font-bold tracking-tight">
+              <span className="text-foreground">Digi</span><span className="text-[#06d002]">Clip</span>
+            </span>
           </Link>
           <nav className="flex items-center gap-2" aria-label={t("chrome.primaryNav")}>
-            <Link href="/blog"><Button variant="ghost" size="sm">{t("chrome.blog")}</Button></Link>
-            <Link href="/sign-up"><Button size="sm">{t("demo.startClipping")}</Button></Link>
+            <Link href="/examples"><Button variant="ghost" size="sm">Examples</Button></Link>
+            <Link href="/sign-up"><Button size="sm">Start Free</Button></Link>
           </nav>
         </div>
       </header>
@@ -160,27 +161,25 @@ export default async function DemoPage() {
             ))}
           </ol>
           <p className="mt-6 text-sm leading-7 text-muted-foreground">
-            {t.rich("demo.pipelineNote", {
-              selfHost: (chunks) => (
-                <Link href={SELF_HOSTING_GUIDE_HREF} className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
-              ),
-              guide: (chunks) => (
-                <Link href="/ai-video-clipper" className="font-medium text-foreground underline underline-offset-4">{chunks}</Link>
-              ),
-            })}
+            Learn more in our{" "}
+            <Link href="/ai-video-clipper" className="font-medium text-foreground underline underline-offset-4">
+              free online AI video clipper guide
+            </Link>{" "}
+            or browse more samples on our{" "}
+            <Link href="/examples" className="font-medium text-foreground underline underline-offset-4">
+              Examples page
+            </Link>
+            .
           </p>
         </section>
 
-        <section className="mt-16 rounded-2xl border bg-foreground p-6 text-background md:p-8">
-          <h2 className="text-2xl font-bold tracking-tight">{t("demo.ctaTitle")}</h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-background/70">{t("demo.ctaBody")}</p>
+        <section className="mt-16 rounded-2xl border bg-primary p-6 text-primary-foreground md:p-8">
+          <h2 className="text-2xl font-bold tracking-tight">Try DigiClip Free Online</h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 opacity-80">
+            Runs 100% in your browser — no downloads, no paid plans, and zero watermarks.
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/sign-up"><Button variant="secondary">{t("demo.startClipping")} <ArrowRightIcon className="h-4 w-4" /></Button></Link>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" className="border-background/30 bg-transparent text-background hover:bg-background hover:text-foreground">
-                <GithubIcon className="h-4 w-4" /> {t("demo.selfHostGithub")}
-              </Button>
-            </a>
+            <Link href="/sign-up"><Button variant="secondary">Start Clipping Free <ArrowRightIcon className="h-4 w-4" /></Button></Link>
           </div>
         </section>
 

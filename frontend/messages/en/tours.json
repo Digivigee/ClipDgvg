@@ -9,7 +9,7 @@
   "progress": "{current} of {total}",
   "redesign": {
     "intro": {
-      "title": "Meet the new ClipDgvg",
+      "title": "Meet the new DigiClip",
       "body": "Take a quick look at the new workflow picker, Library, and Calendar."
     },
     "watch": "Watch Video",
@@ -18,7 +18,7 @@
   },
   "welcome": {
     "intro": {
-      "title": "Welcome to ClipDgvg",
+      "title": "Welcome to DigiClip",
       "body": "Give us a long video and we turn its best moments into short vertical clips, captioned and ready to post. Take a two-minute tour: how to make your first clips, then every page you’ll use."
     },
     "source": {
@@ -43,11 +43,11 @@
     },
     "social": {
       "title": "Connect your accounts",
-      "body": "Link your social accounts here to post clips straight from ClipDgvg, without downloading them first."
+      "body": "Link your social accounts here to post clips straight from DigiClip, without downloading them first."
     },
     "analytics": {
       "title": "See what works",
-      "body": "Views, likes, and comments from your posts come back here, by platform, hook, and length. After a few posts, ClipDgvg uses them to pick clips more like your best ones."
+      "body": "Views, likes, and comments from your posts come back here, by platform, hook, and length. After a few posts, DigiClip uses them to pick clips more like your best ones."
     },
     "agents": {
       "title": "Clip from your AI assistant",
@@ -163,7 +163,7 @@
     },
     "framing": {
       "title": "Reframe it",
-      "body": "A clip opens on the framing ClipDgvg picked for each shot. Press “Reframe by hand” in this tab to take over: the whole video comes back, and you drag it into place or zoom."
+      "body": "A clip opens on the framing DigiClip picked for each shot. Press “Reframe by hand” in this tab to take over: the whole video comes back, and you drag it into place or zoom."
     },
     "cuts": {
       "title": "Move the cuts",
@@ -192,7 +192,7 @@
   "live-clipping": {
     "intro": {
       "title": "Clip your stream while it's live",
-      "body": "Paste your Twitch, Kick or YouTube channel link while you're streaming. ClipDgvg clips the newest part, the last 15 minutes to 2 hours, without waiting for the VOD."
+      "body": "Paste your Twitch, Kick or YouTube channel link while you're streaming. DigiClip clips the newest part, the last 15 minutes to 2 hours, without waiting for the VOD."
     },
     "follow": {
       "title": "Or keep it clipping",
@@ -236,7 +236,7 @@
   },
   "learn-from-clips": {
     "intro": {
-      "title": "ClipDgvg can learn your style",
+      "title": "DigiClip can learn your style",
       "body": "Show it clips you've already made. It looks at your captions, titles, framing and cuts, and turns every style it finds into a preset for new videos."
     },
     "add": {
