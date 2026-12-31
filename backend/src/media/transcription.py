@@ -918,7 +918,7 @@ def get_video_transcript(
     if provider == "soniox":
         return _get_transcript_with_soniox(video_path, runtime_config)
     if provider == "whisper":
-        return _get_transcript_with_whisper(video_path, runtime_config)
+        return _get_transcript_with_whisper(video_path, runtime_config, source_url=source_url)
     if provider == "youtube_captions":
         if not source_url:
             raise ValueError(
@@ -1069,20 +1069,233 @@ def _get_transcript_with_soniox(video_path: Path, runtime_config) -> str:
         client.close()
 
 
-def _get_transcript_with_whisper(video_path: Path, runtime_config) -> str:
-    """Get transcript using local Whisper with word-level timestamps."""
-    model_name = runtime_config.whisper_model
-    logger.info("Starting Whisper transcription with model: %s", model_name)
-    whisper_result = transcribe_with_whisper(
-        video_path, model_name, runtime_config.transcription_language or None
+def _is_youtube_url(url: Optional[str]) -> bool:
+    if not url:
+        return False
+    return bool(re.search(r"(?:youtube\.com|youtu\.be)/", url, re.IGNORECASE))
+
+
+def _pick_youtube_json3_url(info: Dict[str, Any], preferred_language: Optional[str] = None) -> tuple[Optional[str], Optional[str]]:
+    """Select the best original-language timed json3 caption track from yt-dlp info."""
+    video_lang = (preferred_language or info.get("language") or "").split("_", 1)[0].split("-", 1)[0].lower()
+
+    def _find_json3(tracks: Any) -> Optional[str]:
+        if not isinstance(tracks, list):
+            return None
+        for entry in tracks:
+            if isinstance(entry, dict) and entry.get("ext") == "json3" and entry.get("url"):
+                return str(entry["url"])
+        return None
+
+    manual = info.get("subtitles") or {}
+    auto = info.get("automatic_captions") or {}
+
+    candidates: List[tuple[str, Dict[str, Any]]] = []
+    # 1. Manual subtitles matching video language / en / first available
+    if video_lang:
+        for k in manual:
+            if k.lower() == video_lang or k.lower().startswith(f"{video_lang}-"):
+                candidates.append((k, manual))
+    for k in manual:
+        if k.lower() in ("en", "en-orig") or k.lower().startswith("en-"):
+            candidates.append((k, manual))
+    for k in manual:
+        candidates.append((k, manual))
+
+    # 2. Auto-captions ending in -orig (exact original spoken language!)
+    for k in auto:
+        if k.lower().endswith("-orig"):
+            if video_lang and k.lower().startswith(video_lang):
+                candidates.append((k, auto))
+    for k in auto:
+        if k.lower().endswith("-orig"):
+            candidates.append((k, auto))
+
+    # 3. Auto-captions matching video language, then English
+    if video_lang:
+        for k in auto:
+            if k.lower() == video_lang:
+                candidates.append((k, auto))
+    for k in auto:
+        if k.lower() == "en":
+            candidates.append((k, auto))
+
+    seen: set[tuple[int, str]] = set()
+    for lang_key, bucket in candidates:
+        marker = (id(bucket), lang_key)
+        if marker in seen:
+            continue
+        seen.add(marker)
+        url = _find_json3(bucket.get(lang_key))
+        if url:
+            clean_lang = lang_key.replace("-orig", "").split("_", 1)[0].split("-", 1)[0] or None
+            return url, clean_lang
+    return None, None
+
+
+def _transcribe_with_youtube_json3(
+    source_url: str, preferred_language: Optional[str] = None
+) -> Optional[Dict[str, Any]]:
+    """Fetch timed YouTube json3 captions and convert them to a Whisper-compatible dict.
+
+    Returns exact/interpolated word-level timestamps in ~2 seconds with negligible CPU/RAM.
+    Returns None if no suitable caption track is available so callers can fall back to Whisper.
+    """
+    try:
+        import urllib.request
+        import yt_dlp
+    except ImportError:
+        return None
+
+    try:
+        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "skip_download": True}) as ydl:
+            info = ydl.extract_info(source_url, download=False)
+        if not isinstance(info, dict):
+            return None
+        json3_url, lang_code = _pick_youtube_json3_url(info, preferred_language)
+        if not json3_url:
+            logger.info("No timed json3 YouTube captions available for %s", source_url)
+            return None
+
+        req = urllib.request.Request(json3_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except Exception as exc:
+        logger.warning("Timed YouTube json3 caption fetch failed for %s: %s", source_url, exc)
+        return None
+
+    events = payload.get("events") if isinstance(payload, dict) else None
+    if not isinstance(events, list) or not events:
+        return None
+
+    segments: List[Dict[str, Any]] = []
+    full_parts: List[str] = []
+    prev_text = ""
+
+    for idx, ev in enumerate(events):
+        if not isinstance(ev, dict):
+            continue
+        segs = ev.get("segs")
+        if not isinstance(segs, list) or not segs:
+            continue
+
+        start_ms = float(ev.get("tStartMs") or 0)
+        dur_ms = max(float(ev.get("dDurationMs") or 0), 250.0)
+
+        raw_pieces: List[tuple[str, float]] = []
+        for s in segs:
+            if not isinstance(s, dict):
+                continue
+            txt = str(s.get("utf8") or "").replace("\n", " ")
+            if not txt.strip():
+                continue
+            offset = float(s.get("tOffsetMs") or 0)
+            raw_pieces.append((txt, start_ms + offset))
+
+        if not raw_pieces:
+            continue
+
+        seg_text = re.sub(r"\s+", " ", "".join(t for t, _ in raw_pieces)).strip()
+        if not seg_text or seg_text == prev_text:
+            continue
+        prev_text = seg_text
+
+        words: List[Dict[str, Any]] = []
+        has_offsets = len(raw_pieces) > 1 and any(abs(ts - start_ms) > 1.0 for _, ts in raw_pieces)
+        if has_offsets:
+            # Expand pieces that contain multiple whitespace-separated tokens
+            expanded: List[tuple[str, float]] = []
+            for p_idx, (txt, ts_ms) in enumerate(raw_pieces):
+                tokens = [tok for tok in txt.strip().split() if tok]
+                if not tokens:
+                    continue
+                next_ms = (
+                    raw_pieces[p_idx + 1][1]
+                    if p_idx + 1 < len(raw_pieces) and raw_pieces[p_idx + 1][1] > ts_ms
+                    else min(start_ms + dur_ms, ts_ms + max(250.0 * len(tokens), 250.0))
+                )
+                step = max((next_ms - ts_ms) / len(tokens), 40.0)
+                for t_idx, tok in enumerate(tokens):
+                    expanded.append((tok, ts_ms + t_idx * step))
+            for e_idx, (tok, w_start_ms) in enumerate(expanded):
+                w_end_ms = (
+                    expanded[e_idx + 1][1]
+                    if e_idx + 1 < len(expanded) and expanded[e_idx + 1][1] > w_start_ms
+                    else min(start_ms + dur_ms, w_start_ms + 300.0)
+                )
+                if w_end_ms <= w_start_ms:
+                    w_end_ms = w_start_ms + 80.0
+                words.append({
+                    "word": f" {tok}" if e_idx > 0 else tok,
+                    "start": round(w_start_ms / 1000.0, 3),
+                    "end": round(w_end_ms / 1000.0, 3),
+                })
+        else:
+            tokens = [tok for tok in seg_text.split() if tok]
+            step = max(dur_ms / max(len(tokens), 1), 80.0)
+            for t_idx, tok in enumerate(tokens):
+                w_start_ms = start_ms + t_idx * step
+                w_end_ms = w_start_ms + step
+                words.append({
+                    "word": f" {tok}" if t_idx > 0 else tok,
+                    "start": round(w_start_ms / 1000.0, 3),
+                    "end": round(w_end_ms / 1000.0, 3),
+                })
+
+        if not words:
+            continue
+
+        seg_start = words[0]["start"]
+        seg_end = max(words[-1]["end"], round((start_ms + dur_ms) / 1000.0, 3))
+        segments.append({
+            "id": len(segments),
+            "start": seg_start,
+            "end": seg_end,
+            "text": seg_text,
+            "words": words,
+        })
+        full_parts.append(seg_text)
+
+    if len(segments) < 2:
+        logger.info("Timed YouTube json3 captions too short (%d segments) for %s", len(segments), source_url)
+        return None
+
+    logger.info(
+        "Extracted %d timed YouTube caption segments (%s) for %s",
+        len(segments),
+        lang_code or "unknown",
+        source_url,
     )
+    return {
+        "text": " ".join(full_parts),
+        "language": lang_code,
+        "segments": segments,
+    }
+
+
+def _get_transcript_with_whisper(
+    video_path: Path, runtime_config, source_url: Optional[str] = None
+) -> str:
+    """Get transcript using timed YouTube captions fast-path when available, else local Whisper."""
+    whisper_result: Optional[Dict[str, Any]] = None
+    if _is_youtube_url(source_url):
+        whisper_result = _transcribe_with_youtube_json3(
+            source_url or "", runtime_config.transcription_language or None
+        )
+
+    if whisper_result is None:
+        model_name = runtime_config.whisper_model
+        logger.info("Starting Whisper transcription with model: %s", model_name)
+        whisper_result = transcribe_with_whisper(
+            video_path, model_name, runtime_config.transcription_language or None
+        )
 
     formatted_lines = format_transcript_for_analysis(whisper_result)
     cache_transcript_data(video_path, whisper_result, profile=transcription_profile(runtime_config))
 
     result = "\n".join(formatted_lines)
     logger.info(
-        "Whisper transcript formatted: %d segments, %d chars",
+        "Transcript formatted: %d segments, %d chars",
         len(formatted_lines),
         len(result),
     )
