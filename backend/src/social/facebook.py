@@ -33,9 +33,9 @@ from .base import (
 logger = logging.getLogger(__name__)
 
 API_VERSION = "v21.0"
-AUTHORIZE_URL = f"https://www.facebook.com/{API_VERSION}/dialog/oauth"
+AUTHORIZE_URL = "https://www.facebook.com/dialog/oauth"
 GRAPH_API = f"https://graph.facebook.com/{API_VERSION}"
-TOKEN_URL = f"{GRAPH_API}/oauth/access_token"
+TOKEN_URL = "https://graph.facebook.com/oauth/access_token"
 RUPLOAD_BASE = f"https://rupload.facebook.com/video-upload/{API_VERSION}"
 
 SCOPES = (
@@ -75,6 +75,7 @@ class FacebookProvider(SocialProvider):
             "redirect_uri": redirect_uri,
             "config_id": self.config.facebook_config_id,
             "response_type": "code",
+            "override_default_response_type": "true",
             "state": state,
         }
         return f"{AUTHORIZE_URL}?{urlencode(params)}"
@@ -86,7 +87,7 @@ class FacebookProvider(SocialProvider):
         if not code:
             raise SocialProviderError("Facebook did not return an authorization code")
 
-        # 1. Exchange code for short-lived user access token (exact redirect_uri match).
+        # 1. Exchange code for access token (exact redirect_uri match).
         short_response = self.http.get(
             TOKEN_URL,
             params={
@@ -106,7 +107,17 @@ class FacebookProvider(SocialProvider):
         if not short_token:
             raise SocialProviderError("Facebook did not return an access token")
 
-        # 2. Exchange short-lived token for long-lived user access token (~60 days).
+        # 2. If Meta returned a System-User Access Token (no expires_in), keep it directly.
+        if not short_payload.get("expires_in"):
+            return OAuthTokens(
+                access_token=short_token,
+                refresh_token=None,
+                expires_at=None,
+                scopes=",".join(SCOPES),
+                raw={"auth_mode": "meta_unified", "token_type": short_payload.get("token_type"), "suat": True},
+            )
+
+        # Otherwise exchange short-lived user token for long-lived token (~60 days).
         long_response = self.http.get(
             TOKEN_URL,
             params={
@@ -118,8 +129,18 @@ class FacebookProvider(SocialProvider):
             timeout=DEFAULT_HTTP_TIMEOUT,
         )
         if long_response.status_code >= 400:
-            raise SocialProviderError(
-                f"Facebook long-lived token exchange failed: {self._extract_error(long_response)}"
+            logger.warning("Facebook long-lived exchange skipped: %s", self._extract_error(long_response))
+            expires_in = short_payload.get("expires_in")
+            return OAuthTokens(
+                access_token=short_token,
+                refresh_token=short_token,
+                expires_at=(
+                    datetime.now(timezone.utc) + timedelta(seconds=int(expires_in))
+                    if expires_in
+                    else None
+                ),
+                scopes=",".join(SCOPES),
+                raw={"auth_mode": "meta_unified", "token_type": short_payload.get("token_type")},
             )
         long_payload = long_response.json()
         long_token = long_payload.get("access_token") or short_token
@@ -186,6 +207,18 @@ class FacebookProvider(SocialProvider):
         self._raise_for_status(response, "load your Facebook Pages")
         payload = response.json()
         pages = payload.get("data") or []
+        if not pages:
+            assigned_res = self.http.get(
+                f"{GRAPH_API}/me/assigned_pages",
+                params={
+                    "fields": "id,name,access_token,category,picture{url},link,tasks",
+                    "limit": 100,
+                },
+                headers=self._auth_headers(access_token),
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if assigned_res.status_code < 400:
+                pages = assigned_res.json().get("data") or []
         results: List[Tuple[AccountProfile, OAuthTokens]] = []
         for page in pages:
             page_id = str(page.get("id") or "").strip()

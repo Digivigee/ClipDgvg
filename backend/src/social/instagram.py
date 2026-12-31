@@ -39,9 +39,9 @@ logger = logging.getLogger(__name__)
 
 # Meta Unified Login (Graph API v21.0)
 META_API_VERSION = "v21.0"
-META_AUTHORIZE_URL = f"https://www.facebook.com/{META_API_VERSION}/dialog/oauth"
+META_AUTHORIZE_URL = "https://www.facebook.com/dialog/oauth"
 META_GRAPH_API = f"https://graph.facebook.com/{META_API_VERSION}"
-META_TOKEN_URL = f"{META_GRAPH_API}/oauth/access_token"
+META_TOKEN_URL = "https://graph.facebook.com/oauth/access_token"
 
 # Legacy standalone Instagram Login fallback
 API_VERSION = "v26.0"
@@ -51,9 +51,10 @@ GRAPH_BASE = "https://graph.instagram.com"
 GRAPH_API = f"{GRAPH_BASE}/{API_VERSION}"
 
 SCOPES = (
-    "instagram_business_basic",
-    "instagram_business_content_publish",
-    "instagram_business_manage_insights",
+    "instagram_basic",
+    "instagram_content_publish",
+    "instagram_manage_comments",
+    "instagram_manage_messages",
 )
 
 CAPTION_MAX_LENGTH = 2200
@@ -101,6 +102,7 @@ class InstagramProvider(SocialProvider):
                 "redirect_uri": redirect_uri,
                 "config_id": self.config.instagram_config_id,
                 "response_type": "code",
+                "override_default_response_type": "true",
                 "state": state,
             }
             return f"{META_AUTHORIZE_URL}?{urlencode(params)}"
@@ -166,7 +168,7 @@ class InstagramProvider(SocialProvider):
         return tokens
 
     def _exchange_code_unified(self, *, code: str, redirect_uri: str) -> OAuthTokens:
-        short_response = self.http.get(
+        token_response = self.http.get(
             META_TOKEN_URL,
             params={
                 "client_id": self.config.facebook_app_id,
@@ -176,31 +178,53 @@ class InstagramProvider(SocialProvider):
             },
             timeout=DEFAULT_HTTP_TIMEOUT,
         )
-        if short_response.status_code >= 400:
+        if token_response.status_code >= 400:
             raise SocialProviderError(
-                f"Instagram (Meta) token exchange failed: {self._extract_error(short_response)}"
+                f"Instagram (Meta) token exchange failed: {self._extract_error(token_response)}"
             )
-        short_payload = short_response.json()
-        short_token = short_payload.get("access_token")
-        if not short_token:
+        payload = token_response.json()
+        token = payload.get("access_token")
+        if not token:
             raise SocialProviderError("Instagram did not return an access token")
 
+        # Configuration 2239033473315879 returns a System-User Access Token (SUAT)
+        # with Never expiration (no expires_in). Keep it directly without exchanging.
+        if not payload.get("expires_in"):
+            return OAuthTokens(
+                access_token=token,
+                refresh_token=None,
+                expires_at=None,
+                scopes=",".join(SCOPES),
+                raw={"auth_mode": "meta_unified", "token_type": payload.get("token_type"), "suat": True},
+            )
+
+        # If a short-lived user token was returned instead, upgrade to long-lived (~60d).
         long_response = self.http.get(
             META_TOKEN_URL,
             params={
                 "grant_type": "fb_exchange_token",
                 "client_id": self.config.facebook_app_id,
                 "client_secret": self.config.facebook_app_secret,
-                "fb_exchange_token": short_token,
+                "fb_exchange_token": token,
             },
             timeout=DEFAULT_HTTP_TIMEOUT,
         )
         if long_response.status_code >= 400:
-            raise SocialProviderError(
-                f"Instagram long-lived token exchange failed: {self._extract_error(long_response)}"
+            logger.warning("Instagram long-lived exchange skipped: %s", self._extract_error(long_response))
+            expires_in = payload.get("expires_in")
+            return OAuthTokens(
+                access_token=token,
+                refresh_token=token,
+                expires_at=(
+                    datetime.now(timezone.utc) + timedelta(seconds=int(expires_in))
+                    if expires_in
+                    else None
+                ),
+                scopes=",".join(SCOPES),
+                raw={"auth_mode": "meta_unified", "token_type": payload.get("token_type")},
             )
         long_payload = long_response.json()
-        long_token = long_payload.get("access_token") or short_token
+        long_token = long_payload.get("access_token") or token
         expires_in = long_payload.get("expires_in")
         expires_at = (
             datetime.now(timezone.utc) + timedelta(seconds=int(expires_in))
@@ -318,12 +342,134 @@ class InstagramProvider(SocialProvider):
                 )
                 tokens = OAuthTokens(
                     access_token=use_token,
-                    refresh_token=None if page_token else access_token,
-                    expires_at=None if page_token else (datetime.now(timezone.utc) + timedelta(days=59)),
+                    refresh_token=None,
+                    expires_at=None,
                     scopes=",".join(SCOPES),
                     raw={"auth_mode": "meta_unified", "ig_user_id": ig_id, "page_id": page_id},
                 )
                 found[ig_id] = (profile, tokens)
+
+        # Strategy 1b: System-User assigned Pages (/me/assigned_pages).
+        if not found:
+            assigned_res = self.http.get(
+                f"{META_GRAPH_API}/me/assigned_pages",
+                params={
+                    "fields": (
+                        "id,name,access_token,"
+                        "instagram_business_account{id,username,name,profile_picture_url},"
+                        "connected_instagram_account{id,username,name,profile_picture_url}"
+                    ),
+                    "limit": 100,
+                },
+                headers=self._auth_headers(access_token),
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if assigned_res.status_code < 400:
+                for page in assigned_res.json().get("data") or []:
+                    ig = page.get("instagram_business_account") or page.get("connected_instagram_account")
+                    if not ig or not ig.get("id"):
+                        continue
+                    ig_id = str(ig["id"])
+                    page_id = str(page.get("id") or "")
+                    page_token = str(page.get("access_token") or "").strip()
+                    use_token = page_token or access_token
+                    found[ig_id] = (
+                        AccountProfile(
+                            external_account_id=ig_id,
+                            display_name=ig.get("name") or ig.get("username") or f"Instagram {ig_id}",
+                            username=ig.get("username"),
+                            avatar_url=ig.get("profile_picture_url"),
+                            metadata={
+                                "ig_user_id": ig_id,
+                                "page_id": page_id or None,
+                                "page_name": page.get("name"),
+                                "auth_mode": "meta_unified",
+                                "graph_base": META_GRAPH_API,
+                            },
+                        ),
+                        OAuthTokens(
+                            access_token=use_token,
+                            refresh_token=None,
+                            expires_at=None,
+                            scopes=",".join(SCOPES),
+                            raw={"auth_mode": "meta_unified", "ig_user_id": ig_id, "page_id": page_id, "suat": True},
+                        ),
+                    )
+
+        # Strategy 1c: Business portfolio assets (/me/businesses) for SUAT grants.
+        if not found:
+            biz_res = self.http.get(
+                f"{META_GRAPH_API}/me/businesses",
+                params={
+                    "fields": (
+                        "id,name,"
+                        "owned_instagram_accounts{id,username,name,profile_picture_url},"
+                        "client_instagram_accounts{id,username,name,profile_picture_url},"
+                        "owned_pages{id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}}"
+                    ),
+                    "limit": 50,
+                },
+                headers=self._auth_headers(access_token),
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if biz_res.status_code < 400:
+                for biz in biz_res.json().get("data") or []:
+                    direct_igs = list((biz.get("owned_instagram_accounts") or {}).get("data") or [])
+                    direct_igs.extend((biz.get("client_instagram_accounts") or {}).get("data") or [])
+                    for ig in direct_igs:
+                        ig_id = str(ig.get("id") or "").strip()
+                        if not ig_id:
+                            continue
+                        found[ig_id] = (
+                            AccountProfile(
+                                external_account_id=ig_id,
+                                display_name=ig.get("name") or ig.get("username") or f"Instagram {ig_id}",
+                                username=ig.get("username"),
+                                avatar_url=ig.get("profile_picture_url"),
+                                metadata={
+                                    "ig_user_id": ig_id,
+                                    "business_id": biz.get("id"),
+                                    "auth_mode": "meta_unified",
+                                    "graph_base": META_GRAPH_API,
+                                },
+                            ),
+                            OAuthTokens(
+                                access_token=access_token,
+                                refresh_token=None,
+                                expires_at=None,
+                                scopes=",".join(SCOPES),
+                                raw={"auth_mode": "meta_unified", "ig_user_id": ig_id, "suat": True},
+                            ),
+                        )
+                    for page in (biz.get("owned_pages") or {}).get("data") or []:
+                        ig = page.get("instagram_business_account")
+                        if not ig or not ig.get("id"):
+                            continue
+                        ig_id = str(ig["id"])
+                        page_token = str(page.get("access_token") or "").strip()
+                        use_token = page_token or access_token
+                        found[ig_id] = (
+                            AccountProfile(
+                                external_account_id=ig_id,
+                                display_name=ig.get("name") or ig.get("username") or f"Instagram {ig_id}",
+                                username=ig.get("username"),
+                                avatar_url=ig.get("profile_picture_url"),
+                                metadata={
+                                    "ig_user_id": ig_id,
+                                    "page_id": str(page.get("id") or "") or None,
+                                    "page_name": page.get("name"),
+                                    "auth_mode": "meta_unified",
+                                    "graph_base": META_GRAPH_API,
+                                },
+                            ),
+                            OAuthTokens(
+                                access_token=use_token,
+                                refresh_token=None,
+                                expires_at=None,
+                                scopes=",".join(SCOPES),
+                                raw={"auth_mode": "meta_unified", "ig_user_id": ig_id, "suat": True},
+                            ),
+                        )
 
         # Strategy 2: Inspect granular_scopes target_ids (Unified Login direct IG grant).
         if not found:
@@ -366,10 +512,10 @@ class InstagramProvider(SocialProvider):
                     )
                     tokens = OAuthTokens(
                         access_token=access_token,
-                        refresh_token=access_token,
-                        expires_at=datetime.now(timezone.utc) + timedelta(days=59),
+                        refresh_token=None,
+                        expires_at=None,
                         scopes=",".join(SCOPES),
-                        raw={"auth_mode": "meta_unified", "ig_user_id": str(ig.get("id") or ig_id)},
+                        raw={"auth_mode": "meta_unified", "ig_user_id": str(ig.get("id") or ig_id), "suat": True},
                     )
                     found[profile.external_account_id] = (profile, tokens)
 

@@ -45,7 +45,7 @@ const PLATFORMS: { id: SocialProviderId; name: string; description: string; conn
   {
     id: "instagram",
     name: "Instagram Reels",
-    description: "Connect your Instagram Business or Creator account via Meta Unified Login to publish and schedule Reels directly.",
+    description: "Connect your Instagram Business or Creator account to publish and schedule Reels directly. Connects via Meta/Facebook login.",
     connectLabel: "Connect",
   },
 ];
