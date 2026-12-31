@@ -30,7 +30,7 @@ const ICONS: Record<OptionIcon, typeof SparklesIcon> = {
 const WORKFLOW_ICONS: Partial<Record<OptionIcon, Workflow>> = {
   sparkles: "highlights", list: "series", target: "topic", recap: "recap", trailer: "trailer",
 };
-const PLATFORM_ICONS: Partial<Record<OptionIcon, SocialProviderId>> = { youtube: "youtube", tiktok: "tiktok", instagram: "instagram" };
+const PLATFORM_ICONS: Partial<Record<OptionIcon, SocialProviderId>> = { youtube: "youtube", instagram: "instagram" };
 
 function OptionGlyph({ icon, className, labelled }: { icon?: OptionIcon; className?: string; labelled?: boolean }) {
   if (!icon) return null;

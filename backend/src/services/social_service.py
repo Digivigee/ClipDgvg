@@ -60,10 +60,7 @@ TIKTOK_PAUSED_MESSAGE = (
 INSTAGRAM_UNAVAILABLE_MESSAGE = (
     "Instagram Reels publishing is not available on your account yet."
 )
-_PROVIDER_FLAG_GATES: dict[str, tuple[str, str]] = {
-    "tiktok": (TIKTOK_PUBLISHING, TIKTOK_PAUSED_MESSAGE),
-    "instagram": (INSTAGRAM_PUBLISHING, INSTAGRAM_UNAVAILABLE_MESSAGE),
-}
+_PROVIDER_FLAG_GATES: dict[str, tuple[str, str]] = {}
 
 PUBLISH_JOB_NAME = "publish_social_post"
 OAUTH_STATE_TTL_SECONDS = 600
@@ -214,17 +211,13 @@ class SocialService:
 
     def _provider(self, name: str) -> SocialProvider:
         normalized = (name or "").strip().lower()
-        if normalized not in SUPPORTED_PROVIDERS:
+        if normalized not in {"youtube", "instagram"}:
             raise SocialNotFound(f"Unknown provider '{name}'")
         if normalized not in self.config.social_publishing_providers:
-            raise SocialProviderUnavailable(
-                f"{normalized.capitalize()} publishing is disabled on this server."
-            )
+            raise SocialProviderUnavailable("Connection setup pending — please try again soon")
         provider = get_provider(normalized, self.config)
         if not provider.is_configured:
-            raise SocialProviderUnavailable(
-                f"{provider.display_name} publishing is not configured on this server."
-            )
+            raise SocialProviderUnavailable("Connection setup pending — please try again soon")
         return provider
 
     @staticmethod

@@ -20,7 +20,7 @@ const SLOTS: Slot[] = [
   { day: 1, hour: 18, minute: 0, clip: 1, provider: "youtube" },
   { day: 2, hour: 12, minute: 30, clip: 0, provider: "youtube" },
   { day: 3, hour: 18, minute: 0, clip: 1, provider: "youtube" },
-  { day: 3, hour: 20, minute: 0, clip: 1, provider: "tiktok" },
+  { day: 3, hour: 20, minute: 0, clip: 1, provider: "instagram" },
   { day: 4, hour: 9, minute: 0, clip: 0, provider: "youtube" },
   { day: 5, hour: 11, minute: 0, clip: 1, provider: "instagram" },
   { day: 6, hour: 17, minute: 30, clip: 0, provider: "youtube" },
@@ -114,8 +114,7 @@ export function PublishSection() {
   const t = useTranslations("marketing.publish");
   const platforms = [
     { provider: "youtube", live: true },
-    { provider: "tiktok", live: true },
-    { provider: "instagram", live: false },
+    { provider: "instagram", live: true },
   ] as const;
   const points = [
     { key: "schedule", icon: CalendarIcon },

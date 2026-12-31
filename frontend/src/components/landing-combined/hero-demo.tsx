@@ -22,7 +22,7 @@ const TAB_MS = 6000;
 // A Tuesday and a Thursday; only the weekday and time are shown.
 const POSTS = [
   { provider: "youtube", at: new Date(2026, 9, 27, 18, 0) },
-  { provider: "tiktok", at: new Date(2026, 9, 29, 12, 30) },
+  { provider: "instagram", at: new Date(2026, 9, 29, 12, 30) },
 ] as const;
 
 /** The long video on the left, the finished clip on the right, both drawn from one playing file. */

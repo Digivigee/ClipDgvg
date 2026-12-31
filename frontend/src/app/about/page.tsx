@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: "About Us | DigiClip" },
     description:
-      "Learn about DigiClip by DIGIVIGEE — a privacy-first AI video clipping platform helping creators turn long-form videos into captioned Shorts, Reels, and TikToks.",
+      "Learn about DigiClip by DIGIVIGEE — a privacy-first AI video clipping platform helping creators turn long-form videos into captioned Shorts, Reels.",
     alternates: pageAlternates("/about"),
     openGraph: {
       title: "About Us | DigiClip",
@@ -32,8 +32,7 @@ export default function AboutPage() {
         <p>
           <strong>DigiClip</strong> is a creator-focused AI video clipping platform built and operated by{" "}
           <strong>{COMPANY_NAME}</strong>. Our goal is simple: save podcasters, educators, streamers, and video
-          teams hours of manual editing by turning long recordings into engaging 9:16 vertical Shorts, Reels, and
-          TikToks with word-synced captions.
+          teams hours of manual editing by turning long recordings into engaging 9:16 vertical Shorts, Reels with word-synced captions.
         </p>
       </LegalSection>
 

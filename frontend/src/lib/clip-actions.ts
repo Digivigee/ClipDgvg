@@ -1,9 +1,8 @@
 import { ApiRequestError, parseApiError } from "@/lib/api-error";
 
 export const EXPORT_PRESETS = [
-  { id: "tiktok", label: "TikTok", width: 1080, height: 1920, bitrate: 10_000_000 },
-  { id: "reels", label: "Reels", width: 1080, height: 1920, bitrate: 12_000_000 },
-  { id: "shorts", label: "Shorts", width: 1080, height: 1920, bitrate: 10_000_000 },
+  { id: "shorts", label: "YouTube Shorts", width: 1080, height: 1920, bitrate: 10_000_000 },
+  { id: "reels", label: "Instagram Reels", width: 1080, height: 1920, bitrate: 12_000_000 },
 ] as const;
 
 export function getClipUrl(videoUrl: string, version?: string) {

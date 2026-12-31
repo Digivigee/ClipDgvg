@@ -7,7 +7,10 @@
   "next": "Next",
   "today": "Today",
   "filter": "Filter by platform",
-  "views": { "month": "Month", "week": "Week" },
+  "views": {
+    "month": "Month",
+    "week": "Week"
+  },
   "more": "+{count} more",
   "untitled": "Untitled post",
   "unavailable": "The posting calendar shows up once social publishing is on for your account.",

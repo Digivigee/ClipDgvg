@@ -10,7 +10,7 @@ export function buildLlmsTxt(): string {
 
   return `# DigiClip
 
-> DigiClip by DIGIVIGEE is a 100% free, 100% online AI video clipper that runs directly in your browser. Turn long videos (podcasts, interviews, webinars, streams) into captioned vertical clips for YouTube Shorts, Instagram Reels, and TikTok at ${siteUrl}.
+> DigiClip by DIGIVIGEE is a 100% free, 100% online AI video clipper that runs directly in your browser. Turn long videos (podcasts, interviews, webinars, streams) into captioned vertical clips for YouTube Shorts, Instagram Reels at ${siteUrl}.
 
 ## Facts
 
@@ -21,7 +21,7 @@ export function buildLlmsTxt(): string {
 - **How it runs:** 100% online in your web browser. No software downloads, no desktop apps, no mobile apps, and no setup required.
 - **AI workflow:** Local Whisper speech-to-text transcription paired with each user's own Google Gemini API key (stored encrypted per account).
 - **Inputs:** YouTube, Twitch, and Kick links, plus direct video file uploads.
-- **Outputs:** Captioned 9:16 vertical clips ready for YouTube Shorts, Instagram Reels, and TikTok.
+- **Outputs:** Captioned 9:16 vertical clips ready for YouTube Shorts, Instagram Reels.
 - **Support:** ${SUPPORT_EMAIL}
 
 ## Pages

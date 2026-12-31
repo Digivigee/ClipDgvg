@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const POSTED = [
   { poster: DEMO_CLIPS[0].poster, provider: "youtube" },
-  { poster: FINISHED[2].poster, provider: "tiktok" },
+  { poster: FINISHED[2].poster, provider: "instagram" },
   { poster: DEMO_CLIPS[1].poster, provider: "youtube" },
 ] as const;
 

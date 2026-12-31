@@ -50,7 +50,7 @@ export default function DisclaimerPage() {
       <LegalSection title="3. Copyright & Third-Party Video Platforms">
         <p>
           DigiClip is an independent editing utility and is not affiliated with, endorsed by, or sponsored by YouTube,
-          Google, Twitch, Kick, TikTok, or Instagram. Users are solely responsible for ensuring they have the legal
+          Google, Twitch, Kick, or Instagram. Users are solely responsible for ensuring they have the legal
           right or permission to clip, edit, and share any source material. If you believe content infringes your
           rights, review our{" "}
           <Link href="/dmca" className="text-foreground underline underline-offset-4">

@@ -164,15 +164,14 @@ function TemplatesVisual({ ownFonts }: { ownFonts: string }) {
   );
 }
 
-function ExportVisual({ labels }: { labels: { shorts: string; tiktok: string; reels: string; broll: string } }) {
+function ExportVisual({ labels }: { labels: { shorts: string; reels: string; broll: string } }) {
   const presets = [
     { provider: "youtube", label: labels.shorts },
-    { provider: "tiktok", label: labels.tiktok },
     { provider: "instagram", label: labels.reels },
   ] as const;
   return (
     <div className="flex w-full max-w-[520px] flex-col items-center gap-4">
-      <div className="grid w-full grid-cols-3 gap-3">
+      <div className="grid w-full grid-cols-2 gap-3">
         {presets.map((preset, i) => (
           <div
             key={preset.provider}
@@ -234,7 +233,6 @@ export function FeatureBento() {
             <ExportVisual
               labels={{
                 shorts: t("presets.shorts"),
-                tiktok: t("presets.tiktok"),
                 reels: t("presets.reels"),
                 broll: t("presets.broll"),
               }}

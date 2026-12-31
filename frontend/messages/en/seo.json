@@ -47,12 +47,12 @@
     },
     "pipelineNote": "Captions are timed word by word with the active word highlighted. Explore the <guide>AI video clipper guide</guide> to learn more about each stage.",
     "ctaTitle": "Run it on your own video — 100% free online",
-    "ctaBody": "Paste a YouTube, Twitch, or Kick link or upload a file directly in your browser. Review the suggested clips, adjust captions, and export watermark-free Shorts, Reels, or TikToks.",
+    "ctaBody": "Paste a YouTube, Twitch, or Kick link or upload a file directly in your browser. Review the suggested clips, adjust captions, and export watermark-free Shorts, or Reels.",
     "startClipping": "Start clipping free"
   },
   "ai-video-clipper": {
-    "metaTitle": "Free Online AI Video Clipper for Shorts, Reels & TikTok",
-    "metaDescription": "Find highlights in long videos, edit captions and framing, and export watermark-free Shorts, Reels, or TikToks directly in your browser with DigiClip.",
+    "metaTitle": "Free Online AI Video Clipper for Shorts, Reels & Reels",
+    "metaDescription": "Find highlights in long videos, edit captions and framing, and export watermark-free Shorts, or Reels directly in your browser with DigiClip.",
     "eyebrow": "AI Video Clipping",
     "heading": "Free online AI video clipper for turning long videos into better shorts",
     "summary": "Paste a YouTube, Twitch, or Kick link, or upload a video directly in your browser. DigiClip transcribes audio with Whisper, finds standout moments using your own Google Gemini API key, adds word-synced captions, and reframes speakers to 9:16 — 100% free and 100% online.",
@@ -81,7 +81,7 @@
       "3": {
         "0": "Export",
         "1": "Configure every platform separately",
-        "2": "Clean, watermark-free exports for Shorts, Reels, and TikTok"
+        "2": "Clean, watermark-free exports for Shorts, Reels"
       }
     },
     "sections": {
@@ -97,7 +97,7 @@
       "1": {
         "heading": "Finish the cut, captions, and framing directly in your browser",
         "p1": "Open any generated clip in the online editor and play the opening standalone. Trim repeated setup, adjust cuts and framing, and watch transitions between speakers and screen shares right from your browser — zero software downloads required.",
-        "p2": "Review the transcript for names, numbers, and specialist terms. Pick a caption style, adjust contrast and position, and inspect it at phone size before exporting for Shorts, Reels, or TikTok.",
+        "p2": "Review the transcript for names, numbers, and specialist terms. Pick a caption style, adjust contrast and position, and inspect it at phone size before exporting for Shorts, or Reels.",
         "link1": "Step-by-step: turn a YouTube video into Shorts",
         "link2": "Watch real DigiClip example clips"
       },
@@ -181,7 +181,7 @@
       "2": {
         "heading": "3. Export watermark-free Shorts directly from your browser",
         "p1": "Render your finished vertical clip and download it cleanly with zero watermarks. Review it once with audio and once muted to make sure captions carry the story.",
-        "p2": "Save distinct takeaways from each long episode and pair them with clear, descriptive titles for YouTube Shorts, Reels, or TikTok.",
+        "p2": "Save distinct takeaways from each long episode and pair them with clear, descriptive titles for YouTube Shorts, or Reels.",
         "link1": "Watch real DigiClip example clips"
       }
     },

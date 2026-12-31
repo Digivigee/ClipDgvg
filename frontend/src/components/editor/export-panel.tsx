@@ -133,7 +133,7 @@ export const ExportPanel = memo(function ExportPanel({
 }: Props) {
   const t = useTranslations("editor");
   const userId = useSession().data?.user?.id;
-  const [preset, setPreset] = useState("tiktok"),
+  const [preset, setPreset] = useState("shorts"),
     [mode, setMode] = useState("server"),
     [applyToClip, setApplyToClip] = useState(false),
     [applyingJobId, setApplyingJobId] = useState<string | null>(null),
@@ -450,9 +450,8 @@ export const ExportPanel = memo(function ExportPanel({
             onValueChange={(value) => value && setPreset(value)}
           >
             {[
-              ["tiktok", "TikTok"],
-              ["reels", "Reels"],
-              ["shorts", "Shorts"],
+              ["shorts", "YouTube Shorts"],
+              ["reels", "Instagram Reels"],
             ].map(([id, label]) => (
               <ToggleGroupItem key={id} value={id} className="flex-1">
                 {label}

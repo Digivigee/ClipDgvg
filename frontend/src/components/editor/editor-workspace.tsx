@@ -364,7 +364,7 @@ export function EditorWorkspace({
         "POST",
         {
           basis: asset.basis,
-          preset: "tiktok",
+          preset: "shorts",
           document: doc,
           apply_to_clip: true,
         },

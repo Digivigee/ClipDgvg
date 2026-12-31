@@ -1,8 +1,8 @@
 {
-  "title": "DigiClip – Turn Long Videos into Captioned Shorts & TikToks",
+  "title": "DigiClip – Turn Long Videos into Captioned Shorts & Reels",
   "titleTemplate": "%s | DigiClip",
   "description": "Paste a YouTube, Twitch, or Kick link or upload a video. DigiClip is a 100% free, 100% online AI video clipper with speaker tracking, word-by-word captions, and zero watermarks.",
   "openGraphDescription": "100% free, 100% online AI video clipper. Turn long YouTube videos, Twitch/Kick VODs, and uploads into captioned 9:16 clips directly in your browser with zero watermarks.",
-  "twitterDescription": "100% free, 100% online AI video clipper. Turn long videos into captioned 9:16 Shorts and TikToks right in your browser with zero watermarks.",
+  "twitterDescription": "100% free, 100% online AI video clipper. Turn long videos into captioned 9:16 Shorts right in your browser with zero watermarks.",
   "category": "video software"
 }

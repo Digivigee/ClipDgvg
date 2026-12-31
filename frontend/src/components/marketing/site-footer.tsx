@@ -41,7 +41,7 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-3 max-w-xs text-xs leading-6 text-muted-foreground">
-            100% free, 100% online AI video clipper by {COMPANY_NAME}. Turn long videos into captioned Shorts, Reels, and TikToks directly in your browser.
+            100% free, 100% online AI video clipper by {COMPANY_NAME}. Turn long videos into captioned Shorts, Reels directly in your browser.
           </p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
             <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClassName}>

@@ -46,7 +46,9 @@ import {
   connectionLabel,
   formatDateTime,
   formatMetric,
+  fromISTDateTimeInput,
   parseHashtagInput,
+  toISTDateTimeInput,
   type SocialConnection,
   type SocialPost,
   type SocialPostStatus,
@@ -316,9 +318,7 @@ export function ClipPublishButton({
   const [caption, setCaption] = useState("");
   const [hashtags, setHashtags] = useState("");
   const [privacyByAccount, setPrivacyByAccount] = useState<Record<string, SocialPrivacyLevel | "">>({});
-  const [accountPrivacy, setAccountPrivacy] = useState<Record<string, { levels: SocialPrivacyLevel[]; requiresPrivateAccount?: boolean; loading?: boolean; error?: string }>>({});
   const optionsEpoch = useRef(0);
-  const optionRequests = useRef<Record<string, number>>({});
   const [schedule, setSchedule] = useState(false);
   const [scheduledFor, setScheduledFor] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -347,45 +347,19 @@ export function ClipPublishButton({
     (connection) => !submissions[connection.id] || submissions[connection.id].status === "failed",
   );
   const hasAccepted = Object.values(submissions).some((result) => result.status === "accepted");
-  const hasTikTok = selectedConnections.some((connection) => connection.provider === "tiktok");
   const titleMaxLength = selectedConnections.some((connection) => connection.provider === "youtube") ? 100 : 255;
   const privacyFor = (id: string) => {
-    if (activeConnections.find((c) => c.id === id)?.provider === "tiktok") return privacyByAccount[id] ?? "";
     const provider = providerForAccount(id);
     const chosen = privacyByAccount[id];
     return chosen && privacyOptionsFor(provider).includes(chosen) ? chosen : defaultPrivacyFor(provider);
   };
   const anyProviderConfigured = providers.some((provider) => provider.configured);
-  const pausedConnected = providers.some(
-    (provider) => provider.paused && connections.some((connection) => connection.provider === provider.provider && connection.status !== "revoked"),
-  );
-  const privacyOptionsForAccount = (id: string) => activeConnections.find((c) => c.id === id)?.provider === "tiktok"
-    ? accountPrivacy[id]?.levels ?? [] : privacyOptionsFor(providerForAccount(id));
+  const privacyOptionsForAccount = (id: string) => privacyOptionsFor(providerForAccount(id));
   const privacyReady = pendingConnections.every((connection) => {
     const level = privacyFor(connection.id);
     return level !== "" && privacyOptionsForAccount(connection.id).includes(level);
   });
 
-  const loadPrivacyOptions = async (id: string, epoch: number) => {
-    const request = (optionRequests.current[id] ?? 0) + 1;
-    optionRequests.current[id] = request;
-    setAccountPrivacy((previous) => ({ ...previous, [id]: { levels: [], loading: true } }));
-    setPrivacyByAccount((previous) => ({ ...previous, [id]: "" }));
-    try {
-      const response = await fetch(`/api/social/connections/${encodeURIComponent(id)}/publishing-options`, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
-      if (!response.ok) throw new Error(await readError(response, t("privacyLoadFailed")));
-      const data = await response.json();
-      const levels = ALL_PRIVACY_LEVELS.filter((level) => Array.isArray(data?.privacy_levels) && data.privacy_levels.includes(level));
-      if (levels.length === 0) throw new Error(t("privacyLoadFailed"));
-      if (epoch === optionsEpoch.current && request === optionRequests.current[id]) {
-        setAccountPrivacy((previous) => ({ ...previous, [id]: { levels, requiresPrivateAccount: data?.requires_private_account === true } }));
-      }
-    } catch (error) {
-      if (epoch === optionsEpoch.current && request === optionRequests.current[id]) {
-        setAccountPrivacy((previous) => ({ ...previous, [id]: { levels: [], error: error instanceof Error ? error.message : t("privacyLoadFailed") } }));
-      }
-    }
-  };
 
   const generateCaption = async (id: string) => {
     const connection = activeConnections.find((item) => item.id === id);
@@ -448,16 +422,12 @@ export function ClipPublishButton({
     setCaption(ytDescription || plannedCaption || clip.text || "");
     setHashtags(ytHashtags);
     setSchedule(false);
-    setScheduledFor(toLocalDateTimeInput(new Date(Date.now() + 60 * 60 * 1000)));
+    setScheduledFor(toISTDateTimeInput(new Date(Date.now() + 60 * 60 * 1000)));
     setAccountIds(nextIds);
-    const epoch = ++optionsEpoch.current;
-    setAccountPrivacy({});
+    optionsEpoch.current++;
     setPrivacyByAccount(Object.fromEntries(activeConnections.map((connection) => [
-      connection.id, connection.provider === "tiktok" ? "" : defaultPrivacyFor(providerForAccount(connection.id)),
+      connection.id, defaultPrivacyFor(providerForAccount(connection.id)),
     ])));
-    for (const connection of available) {
-      if (connection.provider === "tiktok") void loadPrivacyOptions(connection.id, epoch);
-    }
     setOpen(true);
     // Keep pre-generated SEO description or series caption instead of overwriting.
     if (nextIds[0] && !plannedCaption && !ytDescription) void generateCaption(nextIds[0]);
@@ -480,7 +450,7 @@ export function ClipPublishButton({
     }
     let when: string | undefined;
     if (schedule) {
-      const date = new Date(scheduledFor);
+      const date = fromISTDateTimeInput(scheduledFor);
       if (!scheduledFor || Number.isNaN(date.getTime()) || date.getTime() <= Date.now()) {
         setError(t("invalidDate"));
         return;
@@ -594,10 +564,6 @@ export function ClipPublishButton({
               </Alert>
             )}
 
-            {pausedConnected && (
-              <p role="status" className="rounded-lg bg-muted p-3 text-xs text-muted-foreground">{t("tiktokPaused")}</p>
-            )}
-
             {activeConnections.length === 0 ? (
               <div className="rounded-lg bg-muted p-4 text-sm text-muted-foreground">
                 {t.rich("emptyAccounts", {
@@ -648,9 +614,6 @@ export function ClipPublishButton({
                     disabled={isSubmitting}
                     onChange={(event) => setTitle(event.target.value)}
                   />
-                  {hasTikTok && (
-                    <p className="text-xs text-muted-foreground">{t("tiktokTitle")}</p>
-                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -693,7 +656,6 @@ export function ClipPublishButton({
                     <div key={connection.id} className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <Label htmlFor={privacyId}>{selectedConnections.length === 1 ? t("visibilityLabel") : t("visibilityForAccount", { account: `${PROVIDER_LABELS[connection.provider]} · ${connectionLabel(connection)}` })}</Label>
-                        {connection.provider === "tiktok" && <Button type="button" variant="ghost" size="sm" disabled={isSubmitting || locked || accountPrivacy[connection.id]?.loading} onClick={() => void loadPrivacyOptions(connection.id, optionsEpoch.current)}>{t("refreshPrivacy")}</Button>}
                       </div>
                       <Select value={privacyFor(connection.id)} disabled={isSubmitting || locked || privacyOptionsForAccount(connection.id).length === 0} onValueChange={(value) => setPrivacyByAccount((previous) => ({ ...previous, [connection.id]: value as SocialPrivacyLevel }))}>
                         <SelectTrigger id={privacyId} className="w-full"><SelectValue placeholder={t("chooseVisibility")} /></SelectTrigger>
@@ -703,10 +665,6 @@ export function ClipPublishButton({
                           ))}
                         </SelectContent>
                       </Select>
-                      {connection.provider === "tiktok" && <p className="text-xs text-muted-foreground">{t("tiktokPrivate")}</p>}
-                      {connection.provider === "tiktok" && accountPrivacy[connection.id]?.loading && <p className="text-xs text-muted-foreground">{t("loadingPrivacy")}</p>}
-                      {accountPrivacy[connection.id]?.error && <p role="alert" className="text-xs text-destructive">{accountPrivacy[connection.id].error}</p>}
-                      {connection.provider === "tiktok" && !accountPrivacy[connection.id]?.loading && !accountPrivacy[connection.id]?.error && accountPrivacy[connection.id]?.levels.length ? accountPrivacy[connection.id].requiresPrivateAccount ? <p className="text-xs text-muted-foreground">{t("tiktokPrivateAccountRequired")}</p> : !accountPrivacy[connection.id].levels.includes("public") ? <p className="text-xs text-muted-foreground">{t("tiktokPublicUnavailable")}</p> : null : null}
                     </div>
                   );
                 })}
@@ -720,13 +678,13 @@ export function ClipPublishButton({
                 </div>
                 {schedule && (
                   <div className="space-y-2">
-                    <Label htmlFor={`publish-when-${clip.id}`}>{t("publishAt")}</Label>
+                    <Label htmlFor={`publish-when-${clip.id}`}>{t("publishAt")} (IST · Asia/Kolkata)</Label>
                     <Input
                       id={`publish-when-${clip.id}`}
                       type="datetime-local"
                       disabled={isSubmitting}
                       value={scheduledFor}
-                      min={toLocalDateTimeInput(new Date())}
+                      min={toISTDateTimeInput(new Date())}
                       onChange={(event) => setScheduledFor(event.target.value)}
                     />
                   </div>

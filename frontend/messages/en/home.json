@@ -10,7 +10,7 @@
   "errors": {
     "fonts": "Could not load fonts right now.",
     "notVideo": "That doesn't look like a video file. Try MP4, MOV, MKV or WebM.",
-    "fontType": "Only .ttf and .otf files are supported for custom fonts.",
+    "fontType": "Only.ttf and.otf files are supported for custom fonts.",
     "uploadFont": "Failed to upload font",
     "uploadFontRetry": "Failed to upload font. Please try again.",
     "processVideo": "Failed to process video. Please try again.",
@@ -171,7 +171,7 @@
     "startPerks": {
       "ai": "Best moments, picked and ranked by AI",
       "captions": "Word-synced captions, framed for 9:16",
-      "formats": "Ready for TikTok, Reels and Shorts"
+      "formats": "Ready for Reels and Shorts"
     },
     "startAction": "Start clipping",
     "startFootnote": "Cancel anytime",

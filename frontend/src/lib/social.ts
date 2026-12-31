@@ -1,4 +1,4 @@
-export type SocialProviderId = "youtube" | "tiktok" | "instagram";
+export type SocialProviderId = "youtube" | "instagram";
 
 export type SocialPrivacyLevel = "public" | "unlisted" | "private";
 
@@ -10,12 +10,12 @@ export type SocialPostStatus =
   | "failed"
   | "cancelled";
 
+export const DEFAULT_TIMEZONE = "Asia/Kolkata";
+
 export interface SocialProviderStatus {
   provider: SocialProviderId;
   display_name: string;
   configured: boolean;
-  /** Turned off for now by the `tiktok_publishing` feature flag; reported as unconfigured too. */
-  paused?: boolean;
   supported_privacy_levels: SocialPrivacyLevel[];
   default_privacy_level?: SocialPrivacyLevel;
   setup_hint: string | null;
@@ -32,7 +32,6 @@ export interface SocialConnection {
   status: "active" | "reauth_required" | "error" | "revoked";
   last_error: string | null;
   created_at: string | null;
-  /** When the channel profile was last read from the platform (YouTube refreshes it at least weekly). */
   last_refreshed_at?: string | null;
 }
 
@@ -98,7 +97,6 @@ export interface ProviderPerformance {
   total_likes: number | null;
   total_comments: number | null;
   total_shares: number | null;
-  /** The stalest refresh among this platform's numbers: each one is at least this fresh. */
   last_refreshed_at?: string | null;
 }
 
@@ -127,8 +125,7 @@ export function connectionProfileUrl(connection: Pick<SocialConnection, "provide
 }
 
 export const PROVIDER_LABELS: Record<SocialProviderId, string> = {
-  youtube: "YouTube",
-  tiktok: "TikTok",
+  youtube: "YouTube Shorts",
   instagram: "Instagram Reels",
 };
 
@@ -138,7 +135,7 @@ export function connectionLabel(connection: Pick<SocialConnection, "display_name
   const handle = connection.username ? `@${connection.username.replace(/^@/, "")}` : null;
   const name = connection.display_name;
   if (name && handle && name !== handle) return `${name} (${handle})`;
-  return name || handle || PROVIDER_LABELS[connection.provider];
+  return name || handle || PROVIDER_LABELS[connection.provider] || connection.provider;
 }
 
 export function formatMetric(value: number | null | undefined): string {
@@ -157,7 +154,31 @@ export function formatDateTime(value: string | null | undefined): string {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString();
+  return `${date.toLocaleString("en-IN", { timeZone: DEFAULT_TIMEZONE, dateStyle: "medium", timeStyle: "short" })} IST`;
+}
+
+/** Format a Date into a datetime-local string representing Asia/Kolkata (IST, UTC+05:30). */
+export function toISTDateTimeInput(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: DEFAULT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const hour = map.hour === "24" ? "00" : map.hour;
+  return `${map.year}-${map.month}-${map.day}T${hour}:${map.minute}`;
+}
+
+/** Interpret a datetime-local value as Asia/Kolkata (IST, +05:30) and return a Date (UTC under the hood). */
+export function fromISTDateTimeInput(value: string): Date {
+  if (!value) return new Date(NaN);
+  // Append explicit +05:30 offset if none present.
+  const normalized = /[Zz]|[+-]\d{2}:\d{2}$/.test(value) ? value : `${value}:00+05:30`;
+  return new Date(normalized);
 }
 
 export function parseHashtagInput(value: string): string[] {

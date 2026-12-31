@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "DigiClip – 100% Free Online AI Video Clipper",
-    "description": "Turn long YouTube videos, Twitch/Kick VODs, and uploads into captioned 9:16 Shorts, Reels, and TikToks directly in your browser. 100% free and online by DIGIVIGEE.",
+    "description": "Turn long YouTube videos, Twitch/Kick VODs, and uploads into captioned 9:16 Shorts, Reels directly in your browser. 100% free and online by DIGIVIGEE.",
     "openGraphDescription": "100% free, 100% online AI video clipper by DIGIVIGEE. No downloads, no paid plans, zero watermarks.",
-    "twitterDescription": "Turn long videos into captioned 9:16 Shorts and TikToks free online in your browser.",
+    "twitterDescription": "Turn long videos into captioned 9:16 Shorts free online in your browser.",
     "keywords": {
       "clipper": "AI video clipper",
       "openSource": "free online video clipper",
@@ -16,7 +16,7 @@
       "featureDiscovery": "AI-assisted clip discovery and virality scoring",
       "featureCrop": "Face-aware 9:16 vertical cropping",
       "featureCaptions": "Word-synced animated captions",
-      "featureExports": "YouTube Shorts, TikTok, and Instagram Reels exports",
+      "featureExports": "YouTube Shorts, and Instagram Reels exports",
       "ios": "The DigiClip iOS app: clip long videos into captioned vertical shorts from your iPhone.",
       "website": "DigiClip — 100% free, 100% online AI video clipper by DIGIVIGEE."
     }
@@ -78,7 +78,7 @@
     "ai_video_clipper": {
       "label": "AI video clipper",
       "eyebrow": "AI video clipping",
-      "title": "AI video clipper for Shorts, Reels, and TikTok",
+      "title": "AI video clipper for Shorts, Reels",
       "description": "How DigiClip finds moments, scores candidates, reframes faces, and adds captions."
     },
     "youtube_shorts_clipper": {
@@ -127,7 +127,7 @@
     "badge": "100% Free & Online · Browser-only · Zero watermarks · No paid plans",
     "titleLine1": "Long videos into",
     "titleLine2": "ready-to-post clips.",
-    "body": "Paste a YouTube, Twitch, or Kick link, or upload your own file. DigiClip finds the best moments, crops around the speaker in 9:16, adds word-by-word captions, and posts straight to YouTube Shorts and TikTok.",
+    "body": "Paste a YouTube, Twitch, or Kick link, or upload your own file. DigiClip finds the best moments, crops around the speaker in 9:16, adds word-by-word captions, and posts straight to YouTube Shorts.",
     "startClipping": "Make your first clip free",
     "useHosted": "Try the hosted app",
     "viewSource": "Self-host on GitHub",
@@ -170,7 +170,7 @@
       },
       "export": {
         "title": "Edit, download, or schedule",
-        "description": "Tweak cuts or captions in the browser editor, download clean MP4s with no watermark, or schedule straight to YouTube Shorts and TikTok."
+        "description": "Tweak cuts or captions in the browser editor, download clean MP4s with no watermark, or schedule straight to YouTube Shorts."
       }
     }
   },
@@ -201,7 +201,6 @@
     },
     "presets": {
       "shorts": "YouTube Shorts",
-      "tiktok": "TikTok",
       "reels": "Instagram Reels",
       "broll": "Optional stock B-roll via Pexels"
     },
@@ -224,11 +223,11 @@
       },
       "templates": {
         "title": "Reusable caption styles",
-        "description": "Start from a built-in style or upload your own .ttf or .otf font so every clip matches your channel automatically."
+        "description": "Start from a built-in style or upload your own.ttf or.otf font so every clip matches your channel automatically."
       },
       "export": {
         "title": "Ready for every platform, zero watermarks",
-        "description": "Export clean 9:16 MP4s sized for Shorts, TikTok, and Reels, with optional Pexels B-roll and never a DigiClip watermark."
+        "description": "Export clean 9:16 MP4s sized for Shorts, and Reels, with optional Pexels B-roll and never a DigiClip watermark."
       }
     }
   },
@@ -323,7 +322,7 @@
       },
       "export": {
         "title": "Single or batch exports",
-        "description": "Render in your browser or in the background for Shorts, TikTok, and Reels, one clip at a time or all at once."
+        "description": "Render in your browser or in the background for Shorts, and Reels, one clip at a time or all at once."
       }
     }
   },
@@ -349,12 +348,10 @@
   "publish": {
     "eyebrow": "Publishing & scheduling",
     "title": "Schedule a week of clips in one sitting",
-    "body": "Connect your YouTube channel and TikTok account once. Review the AI-drafted title and caption, drop each clip onto the calendar, and DigiClip posts them on time even with your laptop closed.",
+    "body": "Connect your YouTube channel account once. Review the AI-drafted title and caption, drop each clip onto the calendar, and DigiClip posts them on time even with your laptop closed.",
     "platforms": {
       "youtube": "YouTube Shorts",
-      "tiktok": "TikTok",
       "instagram": "Instagram Reels",
-      "tiktokShort": "TikTok",
       "instagramShort": "Instagram",
       "live": "Live",
       "soon": "Coming soon"
@@ -373,7 +370,7 @@
         "description": "View counts sync back from your channel so DigiClip sees which hooks and topics actually perform for your audience."
       }
     },
-    "plan": "Direct publishing to YouTube Shorts and TikTok is included on Pro. Scheduled posting and the calendar come with Creator and Team.",
+    "plan": "Direct publishing to YouTube Shorts is included on Pro. Scheduled posting and the calendar come with Creator and Team.",
     "calendar": {
       "week": "This week",
       "published": "Published",
@@ -414,8 +411,8 @@
     "usageExample": {
       "videos": "Roughly {count} half-hour videos a month. Each one turns into multiple clips."
     },
-    "publishPlatforms": "Post clips to YouTube Shorts and TikTok",
-    "schedulingPlatforms": "Schedule clips to YouTube Shorts and TikTok",
+    "publishPlatforms": "Post clips to YouTube Shorts",
+    "schedulingPlatforms": "Schedule clips to YouTube Shorts",
     "schedulingSoon": "Scheduling to Instagram",
     "team": {
       "badge": "Teams & Agencies",
@@ -452,8 +449,8 @@
         "answer": "It transcribes the audio word by word, finds complete stories and standalone takes that start and end on full sentences, and scores each clip out of 100 for hook, engagement, value, and shareability. You can still trim, split, or merge any clip in the editor."
       },
       "publishing": {
-        "question": "Can DigiClip post directly to YouTube, TikTok, and Instagram?",
-        "answer": "Direct publishing to YouTube Shorts and TikTok is live on Pro, and scheduled posting with the calendar is included on Creator and Team. Instagram Reels publishing is coming soon. Until then, export with the Reels preset and upload it yourself."
+        "question": "Can DigiClip post directly to YouTube and Instagram?",
+        "answer": "Direct publishing to YouTube Shorts is live on Pro, and scheduled posting with the calendar is included on Creator and Team. Instagram Reels publishing is coming soon. Until then, export with the Reels preset and upload it yourself."
       },
       "watermark": {
         "question": "Are there any watermarks on exported clips?",
@@ -606,7 +603,7 @@
         },
         "post": {
           "title": "Download or post",
-          "body": "Download clean MP4s or post straight to YouTube Shorts and TikTok."
+          "body": "Download clean MP4s or post straight to YouTube Shorts."
         }
       }
     },

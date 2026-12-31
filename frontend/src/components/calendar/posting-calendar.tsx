@@ -28,7 +28,7 @@ import { PROVIDER_LABELS, type SocialPost, type SocialProviderId } from "@/lib/s
 import { cn } from "@/lib/utils";
 
 type View = "month" | "week";
-const PLATFORMS: SocialProviderId[] = ["tiktok", "youtube", "instagram"];
+const PLATFORMS: SocialProviderId[] = ["youtube", "instagram"];
 
 /** Status as a short colored bar inside a chip; cancelled posts fade. */
 const STATUS_BAR: Record<string, string> = {

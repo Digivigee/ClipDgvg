@@ -15,7 +15,7 @@
     "reply": {
       "podcasts": "Love it. Podcasts are full of moments that travel on their own: one sharp answer can reach more people than the whole episode.",
       "streams": "Nice. Hours of stream hide a handful of moments people would share. Finding them is my job.",
-      "youtube": "Great. Your best minutes deserve a second life as Shorts, Reels and TikToks.",
+      "youtube": "Great. Your best minutes deserve a second life as Shorts, Reels.",
       "talks": "Perfect. A good talk has a few lines people will quote. I find them and cut them clean.",
       "other": "Nice. Whatever it is, if people talk in it, I can find the moments worth sharing."
     },
@@ -115,7 +115,7 @@
     "calendarTitle": "Your posting calendar",
     "calendar": "Everything you've scheduled, day by day. Drag a post to move it.",
     "socialTitle": "Connect your accounts",
-    "social": "Link YouTube, TikTok or Instagram once, then post any clip in a click.",
+    "social": "Link YouTube or Instagram once, then post any clip in a click.",
     "analyticsTitle": "How your clips do",
     "analytics": "Views and what's working, so your next clips land even better.",
     "settingsTitle": "Your defaults",

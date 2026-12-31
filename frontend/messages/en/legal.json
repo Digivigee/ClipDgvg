@@ -104,7 +104,7 @@
     },
     "social": {
       "title": "Connected Social Accounts",
-      "p1": "You can connect a YouTube, TikTok, or Instagram account so DigiClip can publish clips for you. Connecting is optional, happens through the platform's own sign-in page, and we never see your password for that platform.",
+      "p1": "You can connect a YouTube or Instagram account so DigiClip can publish clips for you. Connecting is optional, happens through the platform's own sign-in page, and we never see your password for that platform.",
       "accessLabel": "What we access and why.",
       "li1": "<label>Basic profile</label> (account ID, display name, username, profile picture) — to show which account is connected.",
       "li2": "<label>Permission to upload or publish</label> — to post the clips you choose, with the title, caption, visibility, and time you set. We never post anything you didn't ask us to.",
@@ -124,7 +124,7 @@
       "li4": "<label>Email delivery</label> — transactional emails.",
       "li5": "<label>Hosting & infrastructure</label> — to run the Service.",
       "li6": "<label>Analytics</label> — when enabled, to measure site visits, sign-ups, and clip exports.",
-      "li7": "<label>YouTube, TikTok, and Instagram (Meta)</label> — only if you connect an account, to publish the clips you choose and read their statistics (see Connected Social Accounts).",
+      "li7": "<label>YouTube and Instagram (Meta)</label> — only if you connect an account, to publish the clips you choose and read their statistics (see Connected Social Accounts).",
       "li8": "<label>PostHog</label> — on the hosted site, product analytics, session replays with form inputs masked, and error reports. Hosted in the EU.",
       "closing": "We do not sell your personal information, and we do not use it for cross-context behavioral advertising. We may disclose information if required by law or to protect the rights, safety, and security of our users and the Service."
     },

@@ -17,7 +17,7 @@
     "minutes": "{length} of video every month",
     "hd": "720p clips",
     "fullHd": "Full HD 1080p clips",
-    "scheduling": "Auto-post and schedule clips to YouTube and TikTok",
+    "scheduling": "Auto-post and schedule clips to YouTube",
     "live": "Clip streams while they're live"
   },
   "runtime": {
@@ -69,7 +69,7 @@
     "fonts": {
       "eyebrow": "Make it yours",
       "title": "Captions in your brand's own font",
-      "body": "Upload any .ttf or .otf and use it across every clip, so your shorts look like they come from you."
+      "body": "Upload any.ttf or.otf and use it across every clip, so your shorts look like they come from you."
     },
     "explore": {
       "eyebrow": "More room to create",
@@ -125,7 +125,7 @@
     "videosUpFrom": "videos a month, up from {count}",
     "videosWith": "videos a month with {plan}",
     "sample": "and that's why",
-    "ownFont": "or your own .ttf",
+    "ownFont": "or your own.ttf",
     "serif": "Serif",
     "display": "Display",
     "mono": "Mono",

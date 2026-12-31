@@ -53,7 +53,7 @@ const CLIPS = [
   { src: "/clips/articles/ton-1.mp4", poster: "/clips/articles/ton-1.jpg", score: 86, hook: "Why an open film needs its community" },
 ];
 const SLOTS: { day: number; provider: SocialProviderId; clip: number }[] = [
-  { day: 1, provider: "tiktok", clip: 0 },
+  { day: 1, provider: "instagram", clip: 0 },
   { day: 3, provider: "youtube", clip: 1 },
   { day: 5, provider: "instagram", clip: 2 },
 ];

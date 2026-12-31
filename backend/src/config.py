@@ -439,7 +439,7 @@ class Config:
         self.social_publishing_providers = frozenset(
             provider.strip().lower()
             for provider in os.getenv(
-                "SOCIAL_PUBLISHING_PROVIDERS", "youtube,tiktok,instagram"
+                "SOCIAL_PUBLISHING_PROVIDERS", "youtube,instagram"
             ).split(",")
             if provider.strip()
         )

@@ -35,9 +35,9 @@ export interface SeoPage {
 export const seoPages: SeoPage[] = [
   {
     slug: "ai-video-clipper",
-    metaTitle: "Free Online AI Video Clipper for Shorts, Reels & TikTok | DigiClip",
+    metaTitle: "Free Online AI Video Clipper for Shorts, Reels & Reels | DigiClip",
     metaDescription:
-      "Turn long videos into captioned 9:16 Shorts, Reels, and TikToks directly in your browser. DigiClip by DIGIVIGEE is 100% free and 100% online with zero watermarks.",
+      "Turn long videos into captioned 9:16 Shorts, Reels directly in your browser. DigiClip by DIGIVIGEE is 100% free and 100% online with zero watermarks.",
     eyebrow: "AI Video Clipping",
     heading: "Free online AI video clipper for turning long videos into viral-ready shorts",
     summary:
@@ -57,7 +57,7 @@ export const seoPages: SeoPage[] = [
       ["Find moments", "Scrub through the entire video", "AI transcript analysis highlights top hooks"],
       ["Reframe", "Crop every shot by hand", "Automatic face-aware 9:16 vertical framing"],
       ["Caption", "Time subtitles line by line", "Word-synced animated captions directly in browser"],
-      ["Export", "Configure each platform separately", "Clean, watermark-free clips ready for Shorts, Reels, and TikTok"],
+      ["Export", "Configure each platform separately", "Clean, watermark-free clips ready for Shorts, Reels"],
     ],
     sections: [
       {
@@ -131,7 +131,7 @@ export const seoPages: SeoPage[] = [
       {
         heading: "Repurpose interviews, podcasts, and tutorials in minutes",
         paragraphs: [
-          "One 30-to-60-minute YouTube video often contains several self-contained stories or tips worth sharing as Shorts, Reels, or TikToks. DigiClip finds those moments automatically and prepares clean vertical cuts so you can focus on reviewing and publishing.",
+          "One 30-to-60-minute YouTube video often contains several self-contained stories or tips worth sharing as Shorts, or Reels. DigiClip finds those moments automatically and prepares clean vertical cuts so you can focus on reviewing and publishing.",
         ],
         bullets: [
           "100% browser-based — nothing to install",

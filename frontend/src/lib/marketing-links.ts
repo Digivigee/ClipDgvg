@@ -33,7 +33,7 @@ export const marketingLinks: MarketingLink[] = [
     href: "/ai-video-clipper",
     group: "guide",
     eyebrow: "AI Video Clipping",
-    title: "Free online AI video clipper for Shorts, Reels, and TikTok",
+    title: "Free online AI video clipper for Shorts, Reels",
     label: "AI video clipper",
     description: "How DigiClip finds moments, reframes faces, and adds captions directly in your browser.",
     related: ["/youtube-shorts-clipper", "/demo", "/examples"],
