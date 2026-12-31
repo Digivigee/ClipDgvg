@@ -182,7 +182,7 @@ function SocialSettingsContent() {
                       <div className="flex items-start gap-3">
                         <span aria-hidden className="mt-0.5 flex w-6 shrink-0 justify-center">
                           {id === "youtube" ? (
-                            <YouTubeSmallIcon size={16} href={null} />
+                            <YouTubeSmallIcon size={14} href={null} />
                           ) : (
                             <SocialProviderIcon provider={id} className="size-5" />
                           )}
