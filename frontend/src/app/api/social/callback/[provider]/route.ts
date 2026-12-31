@@ -5,7 +5,7 @@ import { getSiteUrl } from "@/lib/site";
 import { fetchBackend } from "@/server/backend-api";
 import { getServerSession } from "@/server/session";
 
-const SUPPORTED_PROVIDERS = new Set(["youtube", "instagram"]);
+const SUPPORTED_PROVIDERS = new Set(["youtube", "facebook", "instagram"]);
 const MOBILE_STATE_PREFIX = "m.";
 const APP_CALLBACK_URL = "digiclip://social-callback";
 
@@ -30,10 +30,13 @@ export async function GET(
   }
 
   const url = new URL(request.url);
+  const rawError = url.searchParams.get("error");
+  const rawReason = url.searchParams.get("error_reason");
+  const rawDescription = url.searchParams.get("error_description");
   const providerError =
-    url.searchParams.get("error_description") ||
-    url.searchParams.get("error_reason") ||
-    url.searchParams.get("error");
+    rawError === "access_denied" || rawReason === "user_denied"
+      ? "Login was cancelled. You can try connecting again anytime."
+      : rawDescription || rawReason || rawError;
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
 
@@ -75,6 +78,7 @@ export async function GET(
 
   const payload = (await upstream.json().catch(() => ({}))) as {
     connection?: { display_name?: string | null; username?: string | null };
+    connections?: { display_name?: string | null; username?: string | null }[];
     detail?: string;
   };
 
@@ -84,8 +88,13 @@ export async function GET(
     });
   }
 
-  return settingsRedirect({
+  const connectedCount = Array.isArray(payload.connections) ? payload.connections.length : 1;
+  const query: Record<string, string> = {
     connected: provider,
     account: payload.connection?.username || payload.connection?.display_name || "",
-  });
+  };
+  if (connectedCount > 1) {
+    query.count = String(connectedCount);
+  }
+  return settingsRedirect(query);
 }

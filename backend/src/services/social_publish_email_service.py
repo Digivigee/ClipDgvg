@@ -11,6 +11,7 @@ from .email_service import EmailContent, SesEmailService, first_name_for
 
 _PROVIDER_NAMES = {
     "youtube": "YouTube Shorts",
+    "facebook": "Facebook Page",
     "tiktok": "TikTok",
     "instagram": "Instagram Reels",
 }

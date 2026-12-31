@@ -8,15 +8,17 @@ from typing import Any, Dict, List, Optional, Type
 
 from ..config import Config, get_config
 from .base import SocialProvider
+from .facebook import FacebookProvider
 from .instagram import InstagramProvider
 from .youtube import YouTubeProvider
 
 _PROVIDER_CLASSES: Dict[str, Type[SocialProvider]] = {
     "youtube": YouTubeProvider,
+    "facebook": FacebookProvider,
     "instagram": InstagramProvider,
 }
 
-ACTIVE_PROVIDERS = ("youtube", "instagram")
+ACTIVE_PROVIDERS = ("youtube", "facebook", "instagram")
 
 SETUP_PENDING_MESSAGE = "Connection setup pending — please try again soon"
 

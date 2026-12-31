@@ -29,16 +29,24 @@ import {
   type SocialProviderId,
 } from "@/lib/social";
 
-const PLATFORMS: { id: SocialProviderId; name: string; description: string }[] = [
+const PLATFORMS: { id: SocialProviderId; name: string; description: string; connectLabel: string }[] = [
   {
     id: "youtube",
     name: "YouTube Shorts",
     description: "Connect your Google / YouTube channel to publish and schedule vertical Shorts directly.",
+    connectLabel: "Connect",
+  },
+  {
+    id: "facebook",
+    name: "Facebook Page",
+    description: "Connect your managed Facebook Page via Meta Unified Login to publish and schedule Reels directly.",
+    connectLabel: "Connect Facebook Page",
   },
   {
     id: "instagram",
     name: "Instagram Reels",
-    description: "Connect your Instagram Business or Creator account to publish and schedule Reels directly.",
+    description: "Connect your Instagram Business or Creator account via Meta Unified Login to publish and schedule Reels directly.",
+    connectLabel: "Connect",
   },
 ];
 
@@ -71,7 +79,10 @@ function SocialSettingsContent() {
   const queryClient = useQueryClient();
   const settings = useSocialSettings(session?.user?.id, t("page.loadError"));
   const connections = (settings.data?.connections ?? []).filter(
-    (connection) => connection.provider === "youtube" || connection.provider === "instagram",
+    (connection) =>
+      connection.provider === "youtube" ||
+      connection.provider === "facebook" ||
+      connection.provider === "instagram",
   );
   const isFetching = settings.isPending;
   const [actionError, setError] = useState<string | null>(null);
@@ -82,11 +93,19 @@ function SocialSettingsContent() {
   useEffect(() => {
     const connected = searchParams.get("connected");
     const account = searchParams.get("account");
+    const count = Number(searchParams.get("count") || "1");
     const oauthError = searchParams.get("error");
     if (!connected && !oauthError) return;
-    if (connected === "youtube" || connected === "instagram") {
+    if (connected === "youtube" || connected === "facebook" || connected === "instagram") {
       const label = PROVIDER_LABELS[connected];
-      const message = account ? `${label} connected as ${account}!` : `${label} connected!`;
+      const message =
+        count > 1
+          ? connected === "facebook"
+            ? `${count} Facebook Pages connected!`
+            : `${count} ${label} accounts connected!`
+          : account
+            ? `${label} connected as ${account}!`
+            : `${label} connected!`;
       setNotice(message);
       toast.success(message);
     }
@@ -147,7 +166,7 @@ function SocialSettingsContent() {
     <main className={PAGE_NARROW}>
       <PageHeader
         title="Social accounts"
-        description="Connect your YouTube Shorts or Instagram Reels account with one click to publish and schedule clips directly from DigiClip."
+        description="Connect your YouTube Shorts, Facebook Page, or Instagram Reels account with one click to publish and schedule clips directly from DigiClip."
       />
 
       <div className="mt-8 space-y-3 empty:hidden">
@@ -175,11 +194,11 @@ function SocialSettingsContent() {
                 <p className="mb-6 text-sm text-muted-foreground">No accounts connected yet.</p>
               )}
               <ul className="space-y-6">
-                {PLATFORMS.map(({ id, name, description }) => {
+                {PLATFORMS.map(({ id, name, description, connectLabel }) => {
                   const accounts = connections.filter((connection) => connection.provider === id);
                   return (
                     <li key={id} className="rounded-xl border bg-card p-5">
-                      <div className="flex items-start gap-3">
+                      <div className="flex flex-wrap items-start gap-3">
                         <span aria-hidden className="mt-0.5 flex w-6 shrink-0 justify-center">
                           {id === "youtube" ? (
                             <YouTubeSmallIcon size={14} href={null} />
@@ -199,7 +218,7 @@ function SocialSettingsContent() {
                         >
                           <a href={`/api/social/connect/${id}`}>
                             <PlusIcon className="size-4" />
-                            Connect
+                            {connectLabel}
                           </a>
                         </Button>
                       </div>

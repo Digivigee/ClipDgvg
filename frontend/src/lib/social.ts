@@ -1,4 +1,4 @@
-export type SocialProviderId = "youtube" | "instagram";
+export type SocialProviderId = "youtube" | "facebook" | "instagram";
 
 export type SocialPrivacyLevel = "public" | "unlisted" | "private";
 
@@ -119,13 +119,18 @@ export interface PerformanceSummary {
 
 /** A YouTube channel page for a connected account; undefined for other providers. */
 export function connectionProfileUrl(connection: Pick<SocialConnection, "provider" | "external_account_id">): string | undefined {
-  return connection.provider === "youtube" && connection.external_account_id
-    ? `https://www.youtube.com/channel/${encodeURIComponent(connection.external_account_id)}`
-    : undefined;
+  if (connection.provider === "youtube" && connection.external_account_id) {
+    return `https://www.youtube.com/channel/${encodeURIComponent(connection.external_account_id)}`;
+  }
+  if (connection.provider === "facebook" && connection.external_account_id) {
+    return `https://www.facebook.com/${encodeURIComponent(connection.external_account_id)}`;
+  }
+  return undefined;
 }
 
 export const PROVIDER_LABELS: Record<SocialProviderId, string> = {
   youtube: "YouTube Shorts",
+  facebook: "Facebook Page",
   instagram: "Instagram Reels",
 };
 

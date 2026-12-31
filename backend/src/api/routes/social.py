@@ -173,7 +173,7 @@ async def complete_connection(
     )
     body = await _json_body(request)
     try:
-        connection = await _service(request, db).complete_connection(
+        connections = await _service(request, db).complete_connections(
             ctx.user_id,
             provider,
             code=str(body.get("code") or ""),
@@ -182,7 +182,7 @@ async def complete_connection(
         )
     except SocialError as exc:
         raise _http_error(exc)
-    return {"connection": connection}
+    return {"connection": connections[0], "connections": connections}
 
 
 @router.delete("/connections")

@@ -389,6 +389,16 @@ class Config:
         self.instagram_app_secret = self._get_optional_env(
             "INSTAGRAM_APP_SECRET"
         ) or self._get_optional_env("META_APP_SECRET")
+        self.facebook_app_id = self._get_optional_env(
+            "FACEBOOK_APP_ID"
+        ) or self._get_optional_env("META_APP_ID")
+        self.facebook_app_secret = self._get_optional_env(
+            "FACEBOOK_APP_SECRET"
+        ) or self._get_optional_env("META_APP_SECRET")
+        self.facebook_config_id = self._get_optional_env("FACEBOOK_CONFIG_ID")
+        self.instagram_config_id = self._get_optional_env("INSTAGRAM_CONFIG_ID")
+        self.facebook_redirect_uri = self._get_optional_env("FACEBOOK_REDIRECT_URI")
+        self.instagram_redirect_uri = self._get_optional_env("INSTAGRAM_REDIRECT_URI")
         # OAuth callbacks and public media fetches (Instagram pulls the video
         # from a URL) both go through the frontend, so they default to the
         # public app URL.
@@ -439,13 +449,13 @@ class Config:
         self.social_publishing_providers = frozenset(
             provider.strip().lower()
             for provider in os.getenv(
-                "SOCIAL_PUBLISHING_PROVIDERS", "youtube,instagram"
+                "SOCIAL_PUBLISHING_PROVIDERS", "youtube,facebook,instagram"
             ).split(",")
             if provider.strip()
         )
-        if self.social_publishing_providers - {"youtube", "tiktok", "instagram"}:
+        if self.social_publishing_providers - {"youtube", "facebook", "tiktok", "instagram"}:
             raise ValueError(
-                "SOCIAL_PUBLISHING_PROVIDERS may only include youtube, tiktok, instagram"
+                "SOCIAL_PUBLISHING_PROVIDERS may only include youtube, facebook, tiktok, instagram"
             )
         self.social_publishing_allowed_emails = frozenset(
             email.strip().lower()

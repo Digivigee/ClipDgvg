@@ -1,15 +1,16 @@
 """
-Instagram Reels publishing via the Instagram API with Instagram Login.
+Instagram Reels publishing via Meta Unified Login (Graph API v21.0) with
+backward-compatible fallback for standalone Instagram Login.
 
-This is Meta's newer "business login" flow: it needs an Instagram
-professional (Business or Creator) account but *not* a linked Facebook Page.
+Meta Unified Login flow (preferred when FACEBOOK_APP_ID, FACEBOOK_APP_SECRET
+and INSTAGRAM_CONFIG_ID are configured):
+- OAuth: ``facebook.com/v21.0/dialog/oauth`` with ``config_id`` -> short-lived
+  token -> long-lived token (60 days) -> linked Instagram Business/Creator
+  account via ``graph.facebook.com/v21.0``.
+- Publishing: ``/{ig_user_id}/media`` -> poll container -> ``/{ig_user_id}/media_publish``.
 
-OAuth: ``instagram.com/oauth/authorize`` -> short-lived token ->
-long-lived token (60 days, refreshable once it is older than 24 hours).
-Upload: Instagram does not accept file uploads. It fetches the video from a
-public URL, so the caller must supply ``PublishRequest.public_media_url``.
-Metrics: ``/{media_id}?fields=like_count,comments_count`` plus
-``/{media_id}/insights``.
+Upload: Instagram fetches the video from a public URL, so the caller must
+supply ``PublishRequest.public_media_url``.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from __future__ import annotations
 import logging
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlencode
 
 from ..config import Config, get_config
@@ -36,6 +37,13 @@ from .base import (
 
 logger = logging.getLogger(__name__)
 
+# Meta Unified Login (Graph API v21.0)
+META_API_VERSION = "v21.0"
+META_AUTHORIZE_URL = f"https://www.facebook.com/{META_API_VERSION}/dialog/oauth"
+META_GRAPH_API = f"https://graph.facebook.com/{META_API_VERSION}"
+META_TOKEN_URL = f"{META_GRAPH_API}/oauth/access_token"
+
+# Legacy standalone Instagram Login fallback
 API_VERSION = "v26.0"
 AUTHORIZE_URL = "https://www.instagram.com/oauth/authorize"
 SHORT_TOKEN_URL = "https://api.instagram.com/oauth/access_token"
@@ -70,13 +78,33 @@ class InstagramProvider(SocialProvider):
         self._sleep = sleep
 
     @property
+    def uses_unified_login(self) -> bool:
+        return bool(
+            self.config.facebook_app_id
+            and self.config.facebook_app_secret
+            and self.config.instagram_config_id
+        )
+
+    @property
     def is_configured(self) -> bool:
+        if self.uses_unified_login:
+            return True
         return bool(self.config.instagram_app_id and self.config.instagram_app_secret)
 
     # -- OAuth ----------------------------------------------------------
     def build_authorize_url(
         self, *, state: str, redirect_uri: str, code_challenge: Optional[str] = None
     ) -> str:
+        if self.uses_unified_login:
+            params = {
+                "client_id": self.config.facebook_app_id,
+                "redirect_uri": redirect_uri,
+                "config_id": self.config.instagram_config_id,
+                "response_type": "code",
+                "state": state,
+            }
+            return f"{META_AUTHORIZE_URL}?{urlencode(params)}"
+
         params = {
             "client_id": self.config.instagram_app_id,
             "redirect_uri": redirect_uri,
@@ -89,8 +117,14 @@ class InstagramProvider(SocialProvider):
     def exchange_code(
         self, *, code: str, redirect_uri: str, code_verifier: Optional[str] = None
     ) -> OAuthTokens:
-        # Instagram appends "#_" to the code in some redirects.
-        code = code.split("#")[0]
+        # Meta / Instagram appends "#_" to the code in some redirects.
+        code = (code or "").split("#")[0].strip()
+        if not code:
+            raise SocialProviderError("Instagram did not return an authorization code")
+
+        if self.uses_unified_login:
+            return self._exchange_code_unified(code=code, redirect_uri=redirect_uri)
+
         response = self.http.post(
             SHORT_TOKEN_URL,
             data={
@@ -131,9 +165,75 @@ class InstagramProvider(SocialProvider):
         tokens.scopes = ",".join(SCOPES)
         return tokens
 
+    def _exchange_code_unified(self, *, code: str, redirect_uri: str) -> OAuthTokens:
+        short_response = self.http.get(
+            META_TOKEN_URL,
+            params={
+                "client_id": self.config.facebook_app_id,
+                "redirect_uri": redirect_uri,
+                "client_secret": self.config.facebook_app_secret,
+                "code": code,
+            },
+            timeout=DEFAULT_HTTP_TIMEOUT,
+        )
+        if short_response.status_code >= 400:
+            raise SocialProviderError(
+                f"Instagram (Meta) token exchange failed: {self._extract_error(short_response)}"
+            )
+        short_payload = short_response.json()
+        short_token = short_payload.get("access_token")
+        if not short_token:
+            raise SocialProviderError("Instagram did not return an access token")
+
+        long_response = self.http.get(
+            META_TOKEN_URL,
+            params={
+                "grant_type": "fb_exchange_token",
+                "client_id": self.config.facebook_app_id,
+                "client_secret": self.config.facebook_app_secret,
+                "fb_exchange_token": short_token,
+            },
+            timeout=DEFAULT_HTTP_TIMEOUT,
+        )
+        if long_response.status_code >= 400:
+            raise SocialProviderError(
+                f"Instagram long-lived token exchange failed: {self._extract_error(long_response)}"
+            )
+        long_payload = long_response.json()
+        long_token = long_payload.get("access_token") or short_token
+        expires_in = long_payload.get("expires_in")
+        expires_at = (
+            datetime.now(timezone.utc) + timedelta(seconds=int(expires_in))
+            if expires_in
+            else None
+        )
+        return OAuthTokens(
+            access_token=long_token,
+            refresh_token=long_token,
+            expires_at=expires_at,
+            scopes=",".join(SCOPES),
+            raw={"auth_mode": "meta_unified", "token_type": long_payload.get("token_type")},
+        )
+
     def refresh_tokens(self, refresh_token: str) -> OAuthTokens:
-        # Long-lived Instagram tokens refresh themselves; the "refresh token"
-        # we store is simply the current long-lived token.
+        if self.uses_unified_login:
+            response = self.http.get(
+                META_TOKEN_URL,
+                params={
+                    "grant_type": "fb_exchange_token",
+                    "client_id": self.config.facebook_app_id,
+                    "client_secret": self.config.facebook_app_secret,
+                    "fb_exchange_token": refresh_token,
+                },
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if response.status_code >= 400:
+                raise SocialProviderError(
+                    f"Instagram token refresh failed: {self._extract_error(response)}",
+                    reauth=True,
+                )
+            return self._parse_long_lived(response.json())
+
         response = self.http.get(
             f"{GRAPH_BASE}/refresh_access_token",
             params={"grant_type": "ig_refresh_token", "access_token": refresh_token},
@@ -162,11 +262,163 @@ class InstagramProvider(SocialProvider):
             raw={"token_type": payload.get("token_type")},
         )
 
-    # Instagram Login has no token revocation endpoint (users remove the app
-    # from their Instagram settings), so ``revoke_tokens`` keeps the base
-    # no-op; disconnecting still deletes the stored token.
+    def fetch_accounts(self, access_token: str) -> List[Tuple[AccountProfile, OAuthTokens]]:
+        """Discover all linked Instagram Business/Creator accounts."""
+        if not self.uses_unified_login:
+            profile = self.fetch_profile(access_token)
+            return [
+                (
+                    profile,
+                    OAuthTokens(
+                        access_token=access_token,
+                        refresh_token=access_token,
+                        scopes=",".join(SCOPES),
+                    ),
+                )
+            ]
+
+        found: Dict[str, Tuple[AccountProfile, OAuthTokens]] = {}
+
+        # Strategy 1: Linked IG Business/Creator accounts on managed Facebook Pages.
+        pages_response = self.http.get(
+            f"{META_GRAPH_API}/me/accounts",
+            params={
+                "fields": (
+                    "id,name,access_token,"
+                    "instagram_business_account{id,username,name,profile_picture_url},"
+                    "connected_instagram_account{id,username,name,profile_picture_url}"
+                ),
+                "limit": 100,
+            },
+            headers=self._auth_headers(access_token),
+            timeout=DEFAULT_HTTP_TIMEOUT,
+        )
+        if pages_response.status_code < 400:
+            for page in pages_response.json().get("data") or []:
+                ig = page.get("instagram_business_account") or page.get("connected_instagram_account")
+                if not ig or not ig.get("id"):
+                    continue
+                ig_id = str(ig["id"])
+                page_id = str(page.get("id") or "")
+                # Page Access Token derived from long-lived user token does not expire.
+                page_token = str(page.get("access_token") or "").strip()
+                use_token = page_token or access_token
+                profile = AccountProfile(
+                    external_account_id=ig_id,
+                    display_name=ig.get("name") or ig.get("username") or f"Instagram {ig_id}",
+                    username=ig.get("username"),
+                    avatar_url=ig.get("profile_picture_url"),
+                    metadata={
+                        "ig_user_id": ig_id,
+                        "page_id": page_id or None,
+                        "page_name": page.get("name"),
+                        "auth_mode": "meta_unified",
+                        "graph_base": META_GRAPH_API,
+                    },
+                )
+                tokens = OAuthTokens(
+                    access_token=use_token,
+                    refresh_token=None if page_token else access_token,
+                    expires_at=None if page_token else (datetime.now(timezone.utc) + timedelta(days=59)),
+                    scopes=",".join(SCOPES),
+                    raw={"auth_mode": "meta_unified", "ig_user_id": ig_id, "page_id": page_id},
+                )
+                found[ig_id] = (profile, tokens)
+
+        # Strategy 2: Inspect granular_scopes target_ids (Unified Login direct IG grant).
+        if not found:
+            app_token = f"{self.config.facebook_app_id}|{self.config.facebook_app_secret}"
+            debug_res = self.http.get(
+                f"{META_GRAPH_API}/debug_token",
+                params={"input_token": access_token, "access_token": app_token},
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if debug_res.status_code < 400:
+                scopes_list = ((debug_res.json().get("data") or {}).get("granular_scopes")) or []
+                ig_target_ids: List[str] = []
+                for item in scopes_list:
+                    scope_name = str(item.get("scope") or "")
+                    if "instagram" in scope_name:
+                        for tid in item.get("target_ids") or []:
+                            tid_str = str(tid).strip()
+                            if tid_str and tid_str not in ig_target_ids:
+                                ig_target_ids.append(tid_str)
+                for ig_id in ig_target_ids:
+                    ig_res = self.http.get(
+                        f"{META_GRAPH_API}/{ig_id}",
+                        params={"fields": "id,username,name,profile_picture_url"},
+                        headers=self._auth_headers(access_token),
+                        timeout=DEFAULT_HTTP_TIMEOUT,
+                    )
+                    if ig_res.status_code >= 400:
+                        continue
+                    ig = ig_res.json()
+                    profile = AccountProfile(
+                        external_account_id=str(ig.get("id") or ig_id),
+                        display_name=ig.get("name") or ig.get("username") or f"Instagram {ig_id}",
+                        username=ig.get("username"),
+                        avatar_url=ig.get("profile_picture_url"),
+                        metadata={
+                            "ig_user_id": str(ig.get("id") or ig_id),
+                            "auth_mode": "meta_unified",
+                            "graph_base": META_GRAPH_API,
+                        },
+                    )
+                    tokens = OAuthTokens(
+                        access_token=access_token,
+                        refresh_token=access_token,
+                        expires_at=datetime.now(timezone.utc) + timedelta(days=59),
+                        scopes=",".join(SCOPES),
+                        raw={"auth_mode": "meta_unified", "ig_user_id": str(ig.get("id") or ig_id)},
+                    )
+                    found[profile.external_account_id] = (profile, tokens)
+
+        # Strategy 3: Direct graph.instagram.com /me check (in case Meta returned IG-scoped token).
+        if not found:
+            me_res = self.http.get(
+                f"https://graph.instagram.com/{META_API_VERSION}/me",
+                params={"fields": "id,user_id,username,name,profile_picture_url,account_type"},
+                headers=self._auth_headers(access_token),
+                timeout=DEFAULT_HTTP_TIMEOUT,
+            )
+            if me_res.status_code < 400:
+                payload = me_res.json()
+                ig_id = str(payload.get("user_id") or payload.get("id") or "")
+                if ig_id:
+                    profile = AccountProfile(
+                        external_account_id=ig_id,
+                        display_name=payload.get("name") or payload.get("username"),
+                        username=payload.get("username"),
+                        avatar_url=payload.get("profile_picture_url"),
+                        metadata={
+                            "ig_user_id": ig_id,
+                            "app_scoped_id": payload.get("id"),
+                            "account_type": payload.get("account_type"),
+                            "auth_mode": "instagram_login",
+                            "graph_base": f"https://graph.instagram.com/{META_API_VERSION}",
+                        },
+                    )
+                    tokens = OAuthTokens(
+                        access_token=access_token,
+                        refresh_token=access_token,
+                        expires_at=datetime.now(timezone.utc) + timedelta(days=59),
+                        scopes=",".join(SCOPES),
+                        raw={"auth_mode": "instagram_login", "ig_user_id": ig_id},
+                    )
+                    found[ig_id] = (profile, tokens)
+
+        if not found:
+            raise SocialProviderError(
+                "No Instagram Business or Creator account was found. "
+                "Make sure your Instagram account is a Business or Creator account linked to "
+                "a Facebook Page and selected during login."
+            )
+        return list(found.values())
 
     def fetch_profile(self, access_token: str) -> AccountProfile:
+        if self.uses_unified_login:
+            return self.fetch_accounts(access_token)[0][0]
+
         response = self.http.get(
             f"{GRAPH_API}/me",
             params={"fields": "id,user_id,username,name,profile_picture_url,account_type"},
@@ -197,16 +449,29 @@ class InstagramProvider(SocialProvider):
         )
 
     # -- publishing -----------------------------------------------------
+    def _graph_api_and_subject(self, account_metadata: Dict[str, Any]) -> Tuple[str, str]:
+        if account_metadata.get("auth_mode") == "meta_unified":
+            ig_id = str(account_metadata.get("ig_user_id") or "").strip()
+            if not ig_id:
+                raise SocialProviderError(
+                    "Instagram account ID is missing. Reconnect your Instagram account.",
+                    reauth=True,
+                )
+            return str(account_metadata.get("graph_base") or META_GRAPH_API), ig_id
+        base = str(account_metadata.get("graph_base") or GRAPH_API)
+        return base, "me"
+
     def publish(self, access_token: str, request: PublishRequest) -> PublishResult:
         if not request.public_media_url:
             raise SocialProviderError(
                 "Instagram needs a publicly reachable video URL. Set NEXT_PUBLIC_APP_URL "
                 "(or SOCIAL_PUBLIC_MEDIA_BASE_URL) to a URL Instagram can fetch."
             )
+        graph_api, subject = self._graph_api_and_subject(request.account_metadata)
         caption = build_caption(request.caption or request.title, request.hashtags, CAPTION_MAX_LENGTH)
 
         create_response = self.http.post(
-            f"{GRAPH_API}/me/media",
+            f"{graph_api}/{subject}/media",
             data={
                 "media_type": "REELS",
                 "video_url": request.public_media_url,
@@ -221,13 +486,11 @@ class InstagramProvider(SocialProvider):
         if not container_id:
             raise SocialProviderError("Instagram did not return a media container id")
 
-        self._wait_for_container(access_token, container_id)
+        self._wait_for_container(access_token, container_id, graph_api=graph_api)
 
-        # The container is harmless until published; media_publish may create
-        # the reel even if its response is lost.
         with ambiguous_outcome("publish the Instagram reel"):
             publish_response = self.http.post(
-                f"{GRAPH_API}/me/media_publish",
+                f"{graph_api}/{subject}/media_publish",
                 data={"creation_id": container_id},
                 headers=self._auth_headers(access_token),
                 timeout=DEFAULT_HTTP_TIMEOUT,
@@ -240,7 +503,7 @@ class InstagramProvider(SocialProvider):
         permalink = None
         try:
             link_response = self.http.get(
-                f"{GRAPH_API}/{media_id}",
+                f"{graph_api}/{media_id}",
                 params={"fields": "permalink"},
                 headers=self._auth_headers(access_token),
                 timeout=DEFAULT_HTTP_TIMEOUT,
@@ -256,11 +519,13 @@ class InstagramProvider(SocialProvider):
             raw={"container_id": container_id},
         )
 
-    def _wait_for_container(self, access_token: str, container_id: str) -> None:
+    def _wait_for_container(
+        self, access_token: str, container_id: str, *, graph_api: str = GRAPH_API
+    ) -> None:
         deadline = time.monotonic() + CONTAINER_POLL_TIMEOUT_SECONDS
         while True:
             response = self.http.get(
-                f"{GRAPH_API}/{container_id}",
+                f"{graph_api}/{container_id}",
                 params={"fields": "status_code,status"},
                 headers=self._auth_headers(access_token),
                 timeout=DEFAULT_HTTP_TIMEOUT,
@@ -284,8 +549,9 @@ class InstagramProvider(SocialProvider):
     def fetch_metrics(
         self, access_token: str, external_post_id: str, account_metadata: Dict[str, Any]
     ) -> PostMetrics:
+        graph_api, _ = self._graph_api_and_subject(account_metadata)
         response = self.http.get(
-            f"{GRAPH_API}/{external_post_id}",
+            f"{graph_api}/{external_post_id}",
             params={"fields": "like_count,comments_count,permalink"},
             headers=self._auth_headers(access_token),
             timeout=DEFAULT_HTTP_TIMEOUT,
@@ -300,7 +566,7 @@ class InstagramProvider(SocialProvider):
 
         for metric_set in INSIGHT_METRIC_SETS:
             insight_response = self.http.get(
-                f"{GRAPH_API}/{external_post_id}/insights",
+                f"{graph_api}/{external_post_id}/insights",
                 params={"metric": metric_set},
                 headers=self._auth_headers(access_token),
                 timeout=DEFAULT_HTTP_TIMEOUT,
@@ -323,9 +589,6 @@ class InstagramProvider(SocialProvider):
     # -- helpers --------------------------------------------------------
     @staticmethod
     def _auth_headers(access_token: str) -> Dict[str, str]:
-        # Graph API calls take the token as a header so it never lands in a
-        # URL (and from there in exception messages or proxy logs). The token
-        # exchange and refresh endpoints only accept query parameters.
         return {"Authorization": f"Bearer {access_token}"}
 
     def _raise_for_status(self, response, action: str) -> None:
@@ -333,12 +596,22 @@ class InstagramProvider(SocialProvider):
             return
         message = self._extract_error(response)
         lowered = message.lower()
-        if response.status_code in (401,) or "oauth" in lowered or "session has expired" in lowered or "(190)" in message:
+        if (
+            response.status_code in (401,)
+            or "oauth" in lowered
+            or "session has expired" in lowered
+            or "(190)" in message
+        ):
             raise SocialProviderError(
                 f"Instagram rejected the credentials while trying to {action}: {message}",
                 reauth=True,
             )
-        retryable = response.status_code >= 500 or "(4)" in message or "(17)" in message or "(32)" in message
+        retryable = (
+            response.status_code >= 500
+            or "(4)" in message
+            or "(17)" in message
+            or "(32)" in message
+        )
         raise SocialProviderError(f"Failed to {action}: {message}", retryable=retryable)
 
 

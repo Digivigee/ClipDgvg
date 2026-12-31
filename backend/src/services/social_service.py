@@ -211,7 +211,7 @@ class SocialService:
 
     def _provider(self, name: str) -> SocialProvider:
         normalized = (name or "").strip().lower()
-        if normalized not in {"youtube", "instagram"}:
+        if normalized not in {"youtube", "facebook", "instagram"}:
             raise SocialNotFound(f"Unknown provider '{name}'")
         if normalized not in self.config.social_publishing_providers:
             raise SocialProviderUnavailable("Connection setup pending — please try again soon")
@@ -226,6 +226,10 @@ class SocialService:
         return await run_in_thread(redacted_errors(func), *args, **kwargs)
 
     def redirect_uri_for(self, provider_name: str) -> str:
+        if provider_name == "facebook" and self.config.facebook_redirect_uri:
+            return self.config.facebook_redirect_uri
+        if provider_name == "instagram" and self.config.instagram_redirect_uri:
+            return self.config.instagram_redirect_uri
         return f"{self.config.social_oauth_redirect_base_url}/api/social/callback/{provider_name}"
 
     async def list_connections(
@@ -313,7 +317,7 @@ class SocialService:
         )
         return {"provider": provider.name, "authorize_url": authorize_url, "state": state}
 
-    async def complete_connection(
+    async def complete_connections(
         self,
         user_id: str,
         provider_name: str,
@@ -321,7 +325,7 @@ class SocialService:
         code: str,
         state: str,
         team_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> List[Dict[str, Any]]:
         provider = self._provider(provider_name)
         await self._ensure_not_paused(provider_name, user_id)
         if not code or not state:
@@ -343,35 +347,60 @@ class SocialService:
                 redirect_uri=state_row["redirect_uri"],
                 code_verifier=state_row.get("code_verifier"),
             )
-            profile = await self._call_provider(provider.fetch_profile, tokens.access_token)
+            if hasattr(provider, "fetch_accounts"):
+                account_pairs = await self._call_provider(
+                    provider.fetch_accounts, tokens.access_token
+                )
+            else:
+                profile = await self._call_provider(provider.fetch_profile, tokens.access_token)
+                account_pairs = [(profile, tokens)]
         except SocialProviderError as exc:
             raise SocialValidationError(str(exc)) from exc
 
-        account = await self.repo.upsert_account(
-            self.db,
-            user_id=user_id,
-            provider=provider.name,
-            external_account_id=profile.external_account_id,
-            display_name=profile.display_name,
-            username=profile.username,
-            avatar_url=profile.avatar_url,
-            access_token_encrypted=encrypt_setting_value(tokens.access_token),
-            refresh_token_encrypted=(
-                encrypt_setting_value(tokens.refresh_token) if tokens.refresh_token else None
-            ),
-            token_expires_at=tokens.expires_at,
-            scopes=tokens.scopes,
-            metadata=profile.metadata,
-            **_team_kw(state_row.get("team_id")),
+        connected: List[Dict[str, Any]] = []
+        for profile, account_tokens in account_pairs:
+            account = await self.repo.upsert_account(
+                self.db,
+                user_id=user_id,
+                provider=provider.name,
+                external_account_id=profile.external_account_id,
+                display_name=profile.display_name,
+                username=profile.username,
+                avatar_url=profile.avatar_url,
+                access_token_encrypted=encrypt_setting_value(account_tokens.access_token),
+                refresh_token_encrypted=(
+                    encrypt_setting_value(account_tokens.refresh_token)
+                    if account_tokens.refresh_token
+                    else None
+                ),
+                token_expires_at=account_tokens.expires_at,
+                scopes=account_tokens.scopes,
+                metadata=profile.metadata,
+                **_team_kw(state_row.get("team_id")),
+            )
+            logger.info(
+                "Connected %s account %s for user %s (team=%s)",
+                provider.name,
+                account["id"],
+                user_id,
+                state_row.get("team_id"),
+            )
+            connected.append(account)
+        return connected
+
+    async def complete_connection(
+        self,
+        user_id: str,
+        provider_name: str,
+        *,
+        code: str,
+        state: str,
+        team_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        connections = await self.complete_connections(
+            user_id, provider_name, code=code, state=state, team_id=team_id
         )
-        logger.info(
-            "Connected %s account %s for user %s (team=%s)",
-            provider.name,
-            account["id"],
-            user_id,
-            state_row.get("team_id"),
-        )
-        return account
+        return connections[0]
 
     async def disconnect(
         self, user_id: str, account_id: str, *, team_id: Optional[str] = None
@@ -1526,6 +1555,8 @@ def _fallback_post_url(
 ) -> Optional[str]:
     if provider == "youtube":
         return f"https://www.youtube.com/shorts/{external_post_id}"
+    if provider == "facebook":
+        return f"https://www.facebook.com/reel/{external_post_id}"
     if provider == "tiktok":
         username = account.get("username")
         if username:
