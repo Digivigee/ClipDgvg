@@ -98,13 +98,6 @@ function defaultPrivacyFor(provider: SocialProviderStatus | undefined): SocialPr
   return preferred && options.includes(preferred) ? preferred : (options[0] ?? "private");
 }
 
-function toLocalDateTimeInput(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-    date.getHours(),
-  )}:${pad(date.getMinutes())}`;
-}
-
 async function readError(response: Response, fallback: string): Promise<string> {
   const data = await response.json().catch(() => ({}));
   if (typeof data?.detail === "string") return data.detail;
@@ -357,7 +350,7 @@ export function ClipPublishButton({
   const privacyOptionsForAccount = (id: string) => privacyOptionsFor(providerForAccount(id));
   const privacyReady = pendingConnections.every((connection) => {
     const level = privacyFor(connection.id);
-    return level !== "" && privacyOptionsForAccount(connection.id).includes(level);
+    return privacyOptionsForAccount(connection.id).includes(level);
   });
 
 
