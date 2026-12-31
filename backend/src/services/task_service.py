@@ -1041,7 +1041,11 @@ class TaskService(ClipEditingMixin):
                         if fx_on
                         else None
                     )
-                    return await self.video_service.create_single_clip(
+                    src_meta = task_row.get("source_metadata") if isinstance(task_row.get("source_metadata"), dict) else {}
+                    viral_tpl_id = src_meta.get("viral_template_id")
+                    tracking_cfg = src_meta.get("tracking_config") if isinstance(src_meta.get("tracking_config"), dict) else None
+                    use_custom_compositor = bool((viral_tpl_id or tracking_cfg) and output_format != "original")
+                    clip_info = await self.video_service.create_single_clip(
                         video_path,
                         render_segment if retake is None else {**render_segment, final_look.RETAKE_KEY: retake},
                         seg_index,
@@ -1050,8 +1054,8 @@ class TaskService(ClipEditingMixin):
                         font_size,
                         font_color,
                         caption_template,
-                        output_format,
-                        add_subtitles,
+                        "original" if use_custom_compositor else output_format,
+                        False if use_custom_compositor else add_subtitles,
                         normalized_cleanup_settings,
                         max_short_side=output_short_side,
                         max_clip_seconds=max_clip_seconds,
@@ -1059,6 +1063,78 @@ class TaskService(ClipEditingMixin):
                         broll_session=broll_session,
                         **({"fx": job} if job else {}),
                     )
+                    if use_custom_compositor and clip_info and not clip_info.get("left_out") and clip_info.get("path"):
+                        try:
+                            from ..viral_templates import get_viral_template as _get_vt
+                            from ..media.face_tracker import (
+                                track_clip_faces_and_speaker as _track_faces,
+                                apply_viral_template_and_tracking as _apply_vt,
+                            )
+                            from ..media.transcription import load_cached_transcript_data as _load_tr
+                            vt = _get_vt(viral_tpl_id) if viral_tpl_id else None
+                            if vt is None:
+                                vt = _get_vt("hormozi_pop")
+                            tracking_plan = None
+                            seg_start = float(render_segment.get("start") or render_segment.get("start_time") or 0.0)
+                            seg_end = float(render_segment.get("end") or render_segment.get("end_time") or 0.0)
+                            if tracking_cfg:
+                                mode = str(tracking_cfg.get("mode") or "auto")
+                                stage_label = (
+                                    "Tracking selected character..."
+                                    if mode == "locked"
+                                    else "Tracking active speaker..."
+                                )
+                                await update_progress(
+                                    min(94, 70 + int(((seg_index + 0.5) / max(1, total_clips)) * 24)),
+                                    stage_label,
+                                )
+                                if seg_end > seg_start:
+                                    tracking_plan = await run_in_thread(
+                                        _track_faces,
+                                        str(video_path),
+                                        seg_start,
+                                        seg_end,
+                                        mode=mode,
+                                        scan_id=tracking_cfg.get("scan_id"),
+                                        selected_face_ids=tracking_cfg.get("selected_face_ids") or [],
+                                    )
+                            await update_progress(
+                                min(95, 70 + int(((seg_index + 0.8) / max(1, total_clips)) * 24)),
+                                "Applying template & captions...",
+                            )
+                            sub_words = None
+                            if add_subtitles:
+                                try:
+                                    tr_data = await run_in_thread(_load_tr, video_path)
+                                    raw_words = list((tr_data or {}).get("words") or [])
+                                    if not raw_words:
+                                        for tr_seg in (tr_data or {}).get("segments") or []:
+                                            raw_words.extend(tr_seg.get("words") or [])
+                                    sub_words = [
+                                        w for w in raw_words
+                                        if float(w.get("end") or 0.0) > seg_start and float(w.get("start") or 0.0) < seg_end
+                                    ]
+                                except Exception:
+                                    sub_words = None
+                            hook_title = str(
+                                render_segment.get("hook_title")
+                                or render_segment.get("title")
+                                or ""
+                            ).strip() or None
+                            rendered_path = Path(clip_info["path"])
+                            await run_in_thread(
+                                _apply_vt,
+                                rendered_path,
+                                rendered_path,
+                                template=vt,
+                                tracking_plan=tracking_plan,
+                                hook_title=hook_title,
+                                subtitle_words=sub_words,
+                                clip_start=seg_start,
+                            )
+                        except Exception as exc:
+                            logger.warning("Viral template / face tracking pass skipped for clip %d: %s", seg_index + 1, exc)
+                    return clip_info
 
                 async def leave_out(path: Path) -> None:
                     try:

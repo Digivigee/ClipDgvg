@@ -235,9 +235,13 @@ def create_app(
     from .api.routes.clip_exports import router as clip_export_router
     from .api.routes.clip_metadata import router as clip_metadata_router
     from .api.routes.editor import router as editor_router
+    from .api.routes.templates import router as templates_router
+    from .api.routes.faces import router as faces_router
     app.include_router(clip_export_router)
     app.include_router(clip_metadata_router)
     app.include_router(editor_router)
+    app.include_router(templates_router)
+    app.include_router(faces_router)
     app.include_router(admin_router)
 
     from .api.routes.media import router as media_router

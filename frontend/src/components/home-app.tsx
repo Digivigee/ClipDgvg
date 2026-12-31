@@ -16,6 +16,8 @@ import { ComposerSettings } from "@/components/composer-settings";
 import { Disclosure } from "@/components/disclosure";
 import { CaptionStyleCanvas, CaptionStyleTiles, type CaptionStyleOption } from "@/components/caption-style-tiles";
 import { EditIntensity, useEditStylesInfo } from "@/components/edit-intensity";
+import { FaceTrackerPicker, type TrackingSelection } from "@/components/face-tracker-picker";
+import { ViralTemplatePicker } from "@/components/viral-template-picker";
 import { OUTPUT_FORMATS, parseCreateSettings, type CreateSettings, type LengthWorkflow, type OutputFormat } from "@/lib/create-settings";
 import { VideoSourceIcon } from "@/components/video-source-icon";
 import { YouTubeSmallIcon } from "@/components/youtube-icon";
@@ -318,6 +320,12 @@ export default function HomeApp({ agentMoved = false, preview }: {
     setUpgradeReason(reason);
   }, []);
   const youtubeThumbnailUrl = sourceType === "youtube" ? getYouTubeThumbnailUrl(url) : null;
+  const [viralTemplateId, setViralTemplateId] = useState<string>("hormozi_pop");
+  const [trackingSelection, setTrackingSelection] = useState<TrackingSelection>({
+    mode: "active_speaker",
+    scan_id: null,
+    selected_face_ids: [],
+  });
   // Brand mark of the pasted link; a neutral link icon until it is recognised.
   const urlSource = url.trim() ? validateVideoSourceUrl(url).source : undefined;
   // A source over the plan's per-video limit: clip a part of it instead (see `tooLongPanel`).
@@ -1264,6 +1272,8 @@ export default function HomeApp({ agentMoved = false, preview }: {
         },
         font_options: fontOptions,
         caption_template: fxFields.caption_template,
+        viral_template_id: viralTemplateId,
+        tracking_config: trackingSelection,
         processing_mode: "fast",
         output_format: outputFormat,
         clip_length: selectedLength,

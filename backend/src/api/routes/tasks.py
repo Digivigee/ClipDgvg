@@ -1739,6 +1739,15 @@ async def _create_task(
             try:
                 # Persist retry options before submitting the job; Redis remains a legacy cache.
                 processing_job_id = f"{task_id}:{secrets.token_hex(16)}"
+                from ...viral_templates import get_viral_template as _get_viral_tpl
+                raw_viral_tpl = data.get("viral_template_id")
+                viral_tpl_id = (
+                    raw_viral_tpl.strip()
+                    if isinstance(raw_viral_tpl, str) and _get_viral_tpl(raw_viral_tpl)
+                    else None
+                )
+                raw_tracking = data.get("tracking_config")
+                tracking_cfg = raw_tracking if isinstance(raw_tracking, dict) else None
                 await _save_task_source_metadata(
                     task_id,
                     _merge_task_source_metadata(
@@ -1747,6 +1756,8 @@ async def _create_task(
                             "clip_length": clip_length,
                             "enqueued_at": datetime.now(timezone.utc).isoformat(),
                             **({"source_key": source_key} if source_key else {}),
+                            **({"viral_template_id": viral_tpl_id} if viral_tpl_id else {}),
+                            **({"tracking_config": tracking_cfg} if tracking_cfg else {}),
                             **logo_kwargs,
                             **_stream_resolution_metadata(stream_metadata),
                             **({SOURCE_RANGE_KEY: source_range.to_metadata()} if source_range else {}),
