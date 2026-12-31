@@ -452,7 +452,8 @@ class InstagramProvider(SocialProvider):
             timeout=DEFAULT_HTTP_TIMEOUT,
         )
         if debug_res.status_code < 400:
-            scopes_list = ((debug_res.json().get("data") or {}).get("granular_scopes")) or []
+            debug_data = debug_res.json().get("data")
+            scopes_list = (debug_data.get("granular_scopes") if isinstance(debug_data, dict) else None) or []
             ig_target_ids: List[str] = []
             for item in scopes_list:
                 scope_name = str(item.get("scope") or "")
