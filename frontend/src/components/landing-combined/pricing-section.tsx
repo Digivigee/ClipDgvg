@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import {
-  ArrowRightIcon, CheckIcon, ClockIcon, ExternalIcon, GithubIcon, InfoIcon, MinusIcon, PlusIcon,
+  ArrowRightIcon, CheckIcon, ClockIcon, ExternalIcon, InfoIcon, MinusIcon, PlusIcon,
 } from "@/components/icons";
 
 import { BillingIntervalToggle, ComingSoonTag, useBillingPlanText } from "@/components/billing/upgrade-prompt";
@@ -25,9 +25,8 @@ import {
   socialPublishingStage,
   type BillingInterval,
 } from "@/lib/billing-plans";
-import { SELF_HOSTING_GUIDE_HREF } from "@/lib/marketing-links";
 import { saleApplies, salePrice, SALE_MONTHLY_MONTHS, type Sale } from "@/lib/sale";
-import { GITHUB_URL, HOSTED_APP_URL } from "@/lib/site";
+import { HOSTED_APP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CTA, Heading, SECTION } from "./kit";
 
@@ -253,18 +252,6 @@ export function PricingSection({ authEnabled }: { authEnabled: boolean }) {
         </div>
         <div className="mt-6 text-center">
           <button type="button" aria-expanded={showAll} onClick={() => setShowAll((open) => !open)} className="rounded-full px-4 py-2 text-sm font-medium underline underline-offset-4">{t(showAll ? "combined.pricing.showLess" : "combined.pricing.showAll")}</button>
-        </div>
-        <div className="mx-auto mt-6 flex max-w-[30rem] flex-col gap-4 px-6 pt-4 lg:max-w-none lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <div>
-            <h3 className="text-lg font-semibold tracking-tight">{tCommon("plans.selfHost")} <span className="ml-1 font-normal text-muted-foreground">$0 {t("pricing.period.forever")}</span></h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              {t("combined.pricing.selfHost")}{" "}
-              <Link href={SELF_HOSTING_GUIDE_HREF} className="underline underline-offset-2 hover:text-foreground">{t("pricing.selfHostGuide")}</Link>
-            </p>
-          </div>
-          <Button asChild variant="outline" size="lg" className="h-12 shrink-0 rounded-full px-6 text-sm">
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><GithubIcon className="size-4" />{t("pricing.selfHost.cta")}</a>
-          </Button>
         </div>
         <p className="mx-auto mt-8 max-w-[60ch] text-center text-sm leading-relaxed text-muted-foreground">{t("pricing.clipsNote")}</p>
       </div>

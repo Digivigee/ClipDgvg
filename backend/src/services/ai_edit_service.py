@@ -1346,18 +1346,26 @@ async def edit_fx_plan_job(ctx: dict, job_id: str) -> None:
     await publish({"status": "running"})
     try:
         request = json.loads(raw)
+        from ..config import use_user_gemini_config
         from ..database import AsyncSessionLocal
         from ..edit_fx.beats import words_with_timing
         from ..edit_fx.beats_llm import plan_beats
         from ..observability import set_user_id
         from ..runtime_settings import load_runtime_settings_cache
+        from ..user_ai_keys import GEMINI_KEY_REQUIRED_MESSAGE, get_user_gemini_key
 
-        # Admin-set model keys live in the database.
+        # Admin-set model keys live in the database; per-user Gemini keys live in user_ai_keys.
+        request_user_id = request.get("user_id")
         async with AsyncSessionLocal() as db:
             await load_runtime_settings_cache(db)
-        set_user_id(request.get("user_id"))
+            user_gemini = await get_user_gemini_key(db, request_user_id)
+        if not user_gemini:
+            await publish(failed(GEMINI_KEY_REQUIRED_MESSAGE))
+            return
+        set_user_id(request_user_id)
         words, timing = words_with_timing(request.get("words") or [])
-        beats = await plan_beats(words, float(request.get("clip_seconds") or 0), timing=timing, redis=redis)
+        with use_user_gemini_config(user_gemini.api_key, user_gemini.model):
+            beats = await plan_beats(words, float(request.get("clip_seconds") or 0), timing=timing, redis=redis)
         await publish({"status": "done", "beats": beats.model_dump(mode="json")})
         logger.info("Edit plan %s done in %.1fs (%d beats, %s)", job_id, time.monotonic() - started,
                     len(beats.beats), beats.source)

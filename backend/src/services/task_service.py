@@ -797,31 +797,40 @@ class TaskService(ClipEditingMixin):
                 if final_look_enabled() and spec.workflow == "highlights" and not is_locked_preview(task_row):
                     workflow_kwargs["spare_clips"] = True
 
+            from ..config import use_user_gemini_config
+            from ..user_ai_keys import GEMINI_KEY_REQUIRED_MESSAGE, get_user_gemini_key
+
+            owner_user_id = user_id or task_row.get("user_id")
+            user_gemini = await get_user_gemini_key(self.db, owner_user_id)
+            if not user_gemini:
+                raise RuntimeError(GEMINI_KEY_REQUIRED_MESSAGE)
+
             pipeline_start = perf_counter()
-            result = await self.video_service.process_video_complete(
-                url=url,
-                source_type=source_type,
-                task_id=task_id,
-                font_family=font_family,
-                font_size=font_size,
-                font_color=font_color,
-                caption_template=caption_template,
-                processing_mode=processing_mode,
-                output_format=output_format,
-                add_subtitles=add_subtitles,
-                max_video_duration=max_video_duration,
-                download_quality=download_quality,
-                cached_transcript=cached_transcript,
-                cached_analysis_json=cached_analysis_json,
-                progress_callback=update_progress,
-                should_cancel=should_cancel,
-                performance_context=performance_context,
-                clip_length=clip_length,
-                checkpoint=checkpoint,
-                checkpoint_callback=save_checkpoint,
-                **workflow_kwargs,
-                **({"source_range": source_range} if source_range is not None else {}),
-            )
+            with use_user_gemini_config(user_gemini.api_key, user_gemini.model):
+                result = await self.video_service.process_video_complete(
+                    url=url,
+                    source_type=source_type,
+                    task_id=task_id,
+                    font_family=font_family,
+                    font_size=font_size,
+                    font_color=font_color,
+                    caption_template=caption_template,
+                    processing_mode=processing_mode,
+                    output_format=output_format,
+                    add_subtitles=add_subtitles,
+                    max_video_duration=max_video_duration,
+                    download_quality=download_quality,
+                    cached_transcript=cached_transcript,
+                    cached_analysis_json=cached_analysis_json,
+                    progress_callback=update_progress,
+                    should_cancel=should_cancel,
+                    performance_context=performance_context,
+                    clip_length=clip_length,
+                    checkpoint=checkpoint,
+                    checkpoint_callback=save_checkpoint,
+                    **workflow_kwargs,
+                    **({"source_range": source_range} if source_range is not None else {}),
+                )
             range_dir = result.get("source_range_dir")
             stage_timings.update(result.get("stage_seconds", {}))
             stage_timings["pipeline_seconds"] = round(

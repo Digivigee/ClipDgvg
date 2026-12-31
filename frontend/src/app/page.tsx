@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description: t("metadata.openGraphDescription"),
       url: siteUrl,
-      siteName: "SupoClip",
+      siteName: "ClipDgvg",
       type: "website",
     },
     twitter: {
@@ -54,7 +54,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "SupoClip",
+      name: "ClipDgvg",
       legalName: COMPANY_NAME,
       url: siteUrl,
       logo: `${siteUrl}/logo.png`,
@@ -67,12 +67,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         postalCode: "19901",
         addressCountry: "US",
       },
-      sameAs: ["https://github.com/FujiwaraChoki/supoclip", APP_STORE_URL],
+      sameAs: ["https://github.com/Digivigee/ClipDgvg", APP_STORE_URL],
     },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "SupoClip",
+      name: "ClipDgvg",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Web, macOS, Windows, Linux, iOS, Docker",
       url: siteUrl,

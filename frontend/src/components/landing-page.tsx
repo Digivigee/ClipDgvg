@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRightIcon, CheckIcon, ClockIcon, CloseIcon, ExternalIcon, GithubIcon, InfoIcon, MenuIcon, MinusIcon, PlusIcon,
+  ArrowRightIcon, CheckIcon, ClockIcon, CloseIcon, ExternalIcon, InfoIcon, MenuIcon, MinusIcon, PlusIcon,
   UploadIcon,
 } from "@/components/icons";
 
@@ -46,12 +46,11 @@ import {
   type BillingInterval,
 } from "@/lib/billing-plans";
 import {
-  SELF_HOSTING_GUIDE_HREF,
   getMarketingLink,
   type MarketingLink,
 } from "@/lib/marketing-links";
 import { contentLangAttr } from "@/lib/localized-guides";
-import { APP_STORE_URL, DISCORD_COMMUNITY_URL, GITHUB_URL, HOSTED_APP_URL, PRODUCT_HUNT_BADGE_URL, PRODUCT_HUNT_URL, SOURCE_LICENSE_URL } from "@/lib/site";
+import { APP_STORE_URL, DISCORD_COMMUNITY_URL, HOSTED_APP_URL, PRODUCT_HUNT_BADGE_URL, PRODUCT_HUNT_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -63,7 +62,6 @@ const NAV_LINKS = [
   { href: "#editor", key: "editor" },
   { href: "#publish", key: "publishing" },
   { href: "#pricing", key: "pricing" },
-  { href: "#open-source", key: "openSource" },
   { href: "/examples", key: "examples" },
   { href: "/faq", key: "faq" },
   { href: "/blog", key: "blog" },
@@ -76,7 +74,6 @@ const SEO_RESOURCES = [
   "/blog/find-best-moments-in-video",
   "/ai-video-clipper",
   "/youtube-shorts-clipper",
-  "/open-source-video-clipper",
   "/blog/twitch-vod-to-shorts",
 ].map((href) => getMarketingLink(href)).filter((link): link is MarketingLink => Boolean(link));
 
@@ -92,30 +89,6 @@ function getPlans(
   const showScheduling = socialPublishingStage() !== "off";
   const genericScheduling = planText.t("highlights.scheduling");
   return [
-    {
-      id: "selfHost",
-      name: tCommon("plans.selfHost"),
-      price: "$0",
-      originalPrice: null as string | null,
-      saleBadge: null as string | null,
-      onSale: false,
-      period: t("pricing.period.forever"),
-      note: null as string | null,
-      soon: null as string | null,
-      usageExample: null as string | null,
-      limits: null as PlanLimits | null,
-      description: t("pricing.selfHost.description"),
-      features: [
-        t("pricing.selfHost.features.crop"),
-        t("pricing.selfHost.features.subtitles"),
-        t("pricing.selfHost.features.virality"),
-        t("pricing.selfHost.features.exports"),
-        t("pricing.selfHost.features.source"),
-      ],
-      cta: t("pricing.selfHost.cta"),
-      ctaHref: GITHUB_URL,
-      highlighted: false,
-    },
     ...getPublicBillingPlans().map((plan) => {
       // The sale covers some intervals only: elsewhere the card keeps its price and hints at the sale.
       const onSale = sale !== null && saleApplies(sale, interval);
@@ -269,8 +242,10 @@ export default function LandingPage() {
           )}
         >
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-md dark:invert" />
-            <span className="font-display text-[17px] font-bold tracking-tight">SupoClip</span>
+            <Image src="/logo.png" alt="ClipDgvg" width={24} height={24} className="rounded-md dark:invert" />
+            <span className="font-display text-[17px] font-bold tracking-tight">
+              <span className="text-foreground">Clip</span><span className="text-[#06d002]">Dgvg</span>
+            </span>
           </Link>
 
           <div className="hidden items-center gap-1 xl:flex">
@@ -393,12 +368,6 @@ export default function LandingPage() {
               style={{ animation: "landing-fade-in-up 0.7s ease-out 0.24s both" }}
             >
               <PrimaryCta authEnabled={authEnabled} label={t("hero.startClipping")} hostedLabel={t("hero.useHosted")} />
-              <Button asChild variant="outline" size="lg" className="h-12 rounded-full bg-background px-7 text-sm">
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                  <GithubIcon className="size-4" />
-                  {t("hero.viewSource")}
-                </a>
-              </Button>
             </div>
             <p
               className="mt-4 text-xs text-muted-foreground"
@@ -554,26 +523,7 @@ export default function LandingPage() {
                   </ul>
 
                   <div className="mt-6">
-                    {plan.ctaHref ? (
-                      <div className="flex flex-col gap-3">
-                        <p className="text-xs leading-relaxed text-muted-foreground">{t("pricing.selfHost.setup")}</p>
-                        <Button asChild variant="outline" size="lg" className="h-11 w-full rounded-full text-sm">
-                          <Link href={SELF_HOSTING_GUIDE_HREF}>
-                            {t(`links.${catalogKey(SELF_HOSTING_GUIDE_HREF)}.label`)}
-                            <ArrowRightIcon className="size-4" />
-                          </Link>
-                        </Button>
-                        <a
-                          href={plan.ctaHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
-                        >
-                          <GithubIcon className="size-3.5" />
-                          {plan.cta}
-                        </a>
-                      </div>
-                    ) : authEnabled ? (
+                    {authEnabled ? (
                       <Button asChild size="lg" variant={plan.highlighted ? "default" : "outline"} className="upgrade-cta h-11 w-full rounded-full text-sm">
                         <Link href="/sign-up">
                           {plan.cta}
@@ -721,13 +671,6 @@ export default function LandingPage() {
 
           <Reveal>
             <p className="mx-auto mt-10 max-w-md text-center text-sm text-muted-foreground">{t("pricing.clipsNote")}</p>
-            <p className="mx-auto mt-2 max-w-md text-center text-xs text-muted-foreground">
-              {t("pricing.selfHostNote")}{" "}
-              <Link href={SELF_HOSTING_GUIDE_HREF} className="underline underline-offset-2 transition-colors hover:text-foreground">
-                {t("pricing.selfHostGuide")}
-              </Link>
-              .
-            </p>
           </Reveal>
         </div>
       </section>
@@ -780,58 +723,6 @@ export default function LandingPage() {
                 </li>
               ))}
             </ol>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ─── SELF-HOSTING ─── */}
-      <section id="open-source" className="scroll-mt-24 border-y bg-canvas py-24 md:py-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading eyebrow={t("openSource.badge")} title={t("openSource.title")} body={t("openSource.body")} align="left" />
-            <Reveal delay={0.05}>
-              <ul className="mt-8 space-y-3 text-sm">
-                {(["license", "docker", "models"] as const).map((fact) => (
-                  <li key={fact} className="flex items-start gap-3">
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                    {fact === "license" ? (
-                      <a href={SOURCE_LICENSE_URL} className="underline underline-offset-4">{t("openSource.facts.license")}</a>
-                    ) : t(`openSource.facts.${fact}`)}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild className="rounded-full">
-                  <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                    <GithubIcon className="size-4" />
-                    {t("pricing.selfHost.cta")}
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full bg-background">
-                  <Link href={SELF_HOSTING_GUIDE_HREF}>{t(`links.${catalogKey(SELF_HOSTING_GUIDE_HREF)}.label`)}</Link>
-                </Button>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.1} className="min-w-0">
-            <div className="dark overflow-hidden rounded-[22px] border bg-background text-foreground shadow-2xl">
-              <div className="flex items-center gap-1.5 border-b px-4 py-3">
-                {[0, 1, 2].map((dot) => (
-                  <span key={dot} className="size-2.5 rounded-full bg-foreground/20" />
-                ))}
-                <span className="ml-3 font-mono text-[11px] text-muted-foreground">{t("openSource.commandLabel")}</span>
-              </div>
-              <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-8">
-                <code>
-                  <span className="text-muted-foreground">$ </span>git clone https://github.com/FujiwaraChoki/supoclip{"\n"}
-                  <span className="text-muted-foreground">$ </span>cd supoclip && cp .env.example .env{"\n"}
-                  <span className="text-muted-foreground">{t("openSource.comment")}</span>{"\n"}
-                  <span className="text-muted-foreground">$ </span>docker compose up -d --build{"\n"}
-                  <span className="text-emerald-400">✓</span> <span className="text-muted-foreground">{t("openSource.ready")}</span>
-                </code>
-              </pre>
-            </div>
           </Reveal>
         </div>
       </section>

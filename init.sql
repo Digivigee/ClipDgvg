@@ -1028,3 +1028,14 @@ CREATE TABLE IF NOT EXISTS preview_inboxes (
 CREATE INDEX IF NOT EXISTS preview_inboxes_used_at_idx ON preview_inboxes (used_at);
 -- The same hash for the account's latest preview; copied to preview_inboxes when its clip is saved.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS preview_inbox VARCHAR(64);
+
+-- Per-user encrypted Google Gemini API keys (BYOK).
+CREATE TABLE IF NOT EXISTS user_ai_keys (
+    user_id VARCHAR(36) PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    provider VARCHAR(32) NOT NULL DEFAULT 'google',
+    encrypted_api_key TEXT NOT NULL,
+    model VARCHAR(128) NOT NULL DEFAULT 'gemini-2.5-flash',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_user_ai_keys_provider ON user_ai_keys(provider);

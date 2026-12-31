@@ -1,3 +1,6 @@
+from contextlib import contextmanager
+from contextvars import ContextVar
+from copy import copy
 from dotenv import load_dotenv
 from functools import lru_cache
 import logging
@@ -9,6 +12,8 @@ from .runtime_settings import get_cached_setting, setting_prefers_admin
 load_dotenv()
 
 _config_override = None
+_task_config_override: ContextVar["Config | None"] = ContextVar("_task_config_override", default=None)
+_user_byok_active: ContextVar[bool] = ContextVar("_user_byok_active", default=False)
 LOCAL_OLLAMA_BASE_URL = "http://localhost:11434/v1"
 DOCKER_OLLAMA_BASE_URL = "http://host.docker.internal:11434/v1"
 
@@ -712,10 +717,46 @@ class Config:
 
 
 def get_config() -> Config:
+    scoped = _task_config_override.get()
+    if scoped is not None:
+        return scoped
     override = _config_override
     if override is not None:
         return override
     return Config()
+
+
+def is_user_byok_active() -> bool:
+    return _user_byok_active.get()
+
+
+@contextmanager
+def use_user_gemini_config(api_key: str, model: str = "gemini-2.5-flash"):
+    """Temporarily route all AI calls in this async task through one user's Gemini key."""
+    base = get_config()
+    scoped = copy(base)
+    model_name = model.strip() if model else "gemini-2.5-flash"
+    if not model_name.startswith(("google-gla:", "google:")):
+        full_model = f"google-gla:{model_name}"
+    else:
+        full_model = model_name
+    scoped.google_api_key = api_key.strip()
+    scoped.youtube_data_api_key = None
+    scoped.openai_api_key = None
+    scoped.openrouter_api_key = None
+    scoped.anthropic_api_key = None
+    scoped.ollama_api_key = None
+    scoped.llm = full_model
+    scoped.fast_llm = full_model
+    scoped.rerank_llm = full_model
+    scoped.clip_edge_llm = full_model
+    cfg_token = _task_config_override.set(scoped)
+    byok_token = _user_byok_active.set(True)
+    try:
+        yield scoped
+    finally:
+        _task_config_override.reset(cfg_token)
+        _user_byok_active.reset(byok_token)
 
 
 def set_config_override(config: Config | None) -> None:

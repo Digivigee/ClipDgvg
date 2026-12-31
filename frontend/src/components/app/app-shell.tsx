@@ -21,6 +21,7 @@ import { useGenerations } from "@/lib/queries/generations";
 import { ACTIVE_TASK_STATUSES, StatusBadge } from "@/components/app/status-badge";
 import { Announcements } from "@/components/announcements";
 import { MaintenanceBanner } from "@/components/app/maintenance-banner";
+import { GeminiKeyBanner } from "@/components/settings/gemini-key-banner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAppTheme } from "@/components/theme-provider";
 import { availableWorkflows, useWorkflowsInfo } from "@/components/workflow-picker";
@@ -179,7 +180,7 @@ export function AppShell({ children, tour }: { children: React.ReactNode; /** Se
         <div className={cn("flex shrink-0 items-center gap-1 px-2 pt-3 pb-2", compact && "flex-col")}>
           <Link href="/" className={cn("flex h-9 min-w-0 items-center gap-2 rounded-md font-display text-xl font-[650] tracking-[-0.045em]", compact ? "justify-center" : "mr-auto px-2")}>
             <Image src="/logo.png" alt="" width={24} height={24} className="size-6 dark:invert" priority />
-            {!compact && "SupoClip"}
+            {!compact && <span><span className="text-foreground">Clip</span><span className="text-[#06d002]">Dgvg</span></span>}
           </Link>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -222,7 +223,7 @@ export function AppShell({ children, tour }: { children: React.ReactNode; /** Se
         className={cn(user && "flex min-w-0 flex-1 flex-col", user && !immersive && "pb-[calc(4rem+var(--activity-bar)+env(safe-area-inset-bottom))] md:pb-0")}>
         {user && !immersive ? <header className={cn("sticky top-0 z-30 flex h-14 items-center justify-between px-4 backdrop-blur transition-[background-color] duration-700 max-[360px]:px-2 md:hidden", blended ? "bg-sidebar/90" : "bg-background/90")}>
           <Link href="/" className="flex shrink-0 items-center gap-1.5 rounded-lg font-display text-xl font-[650] tracking-[-0.045em] max-[360px]:text-lg">
-            <Image src="/logo.png" alt="" width={22} height={22} className="size-[22px] dark:invert" />SupoClip
+            <Image src="/logo.png" alt="" width={22} height={22} className="size-[22px] dark:invert" /><span><span className="text-foreground">Clip</span><span className="text-[#06d002]">Dgvg</span></span>
           </Link>
           <div className="flex items-center gap-1 max-[360px]:gap-0">
             <WorkspaceSwitcher compact className="size-9 border-0 bg-transparent" />
@@ -240,6 +241,7 @@ export function AppShell({ children, tour }: { children: React.ReactNode; /** Se
           </div>
         </header> : null}
         {user && !immersive ? <MaintenanceBanner /> : null}
+        {user && !immersive ? <GeminiKeyBanner /> : null}
         {children}
       </div>
 

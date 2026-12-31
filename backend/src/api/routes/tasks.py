@@ -1380,6 +1380,15 @@ async def _create_task(
     team_id = auth_ctx.team_id
     attempt.note_user(user_id)
     attempt.note_workflow(data.get("workflow"))
+    from ...user_ai_keys import GEMINI_KEY_REQUIRED_MESSAGE, get_user_gemini_key
+    if not await get_user_gemini_key(db, user_id):
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "code": "GEMINI_API_KEY_REQUIRED",
+                "message": GEMINI_KEY_REQUIRED_MESSAGE,
+            },
+        )
     # A free preview (onboarding/preview.py): plain highlights of one whole video, never charged.
     preview = data.get("preview") is True
     preview_access: Dict[str, Any] | None = None

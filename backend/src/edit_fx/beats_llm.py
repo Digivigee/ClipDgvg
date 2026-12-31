@@ -206,7 +206,8 @@ def get_beats_agent(model_name: str | None = None) -> Agent[None, EditPlanLLM]:
         raise BeatsUnavailable("no_key", config_error)
     signature = _config_signature(runtime_config, model_name)
     if _beats_agent is None or _beats_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not _ai.is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         try:
             model = _build_model(runtime_config, model_name)
         except RuntimeError as error:

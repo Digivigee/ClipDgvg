@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Download SupoClip for Mac, Windows, and Linux",
-    "description": "Download the SupoClip desktop app for Mac, Windows, or Linux. Paste a link or drop in a video, then save your clips or drag them into another app."
+    "title": "Download ClipDgvg for Mac, Windows, and Linux",
+    "description": "Download the ClipDgvg desktop app for Mac, Windows, or Linux. Paste a link or drop in a video, then save your clips or drag them into another app."
   },
   "badge": "Alpha {version}",
-  "title": "SupoClip on your computer",
+  "title": "ClipDgvg on your computer",
   "body": "Paste a link or drop in a video. Play your clips, save them all, or drag one straight into another app.",
   "signUp": "Try free",
   "downloadFor": "Download for {system}",
   "download": "Download",
   "onComputer": "Open this page on your computer to download the app, or pick a file below.",
   "filesTitle": "All downloads",
-  "pictureAlt": "The SupoClip desktop app with six finished clips and one selected",
+  "pictureAlt": "The ClipDgvg desktop app with six finished clips and one selected",
   "systems": {
     "mac": {
       "name": "Mac",
@@ -34,8 +34,8 @@
     "title": "Opening it the first time",
     "body": "Windows doesn't know the alpha yet and warns you once.",
     "mac": {
-      "1": "Open the file and drag SupoClip into Applications.",
-      "2": "Open SupoClip and confirm with Open.",
+      "1": "Open the file and drag ClipDgvg into Applications.",
+      "2": "Open ClipDgvg and confirm with Open.",
       "3": "Press Sign in. The rest happens in your browser."
     },
     "windows": {
@@ -46,14 +46,14 @@
     "linux": {
       "1": "Open a terminal in the folder with the download.",
       "2": "Run:",
-      "3": "Start SupoClip from your apps."
+      "3": "Start ClipDgvg from your apps."
     }
   },
   "alpha": {
     "title": "What to know about the alpha",
     "web": "Publish and schedule clips in the app. Clip Studio and AI chat open in your browser.",
     "updates": "The app updates itself. Restart it when a new version is ready.",
-    "server": "It works with your account here or with your own SupoClip server. You sign in through your browser.",
+    "server": "It works with your account here or with your own ClipDgvg server. You sign in through your browser.",
     "source": "The app's source code is <link>on GitHub</link>."
   }
 }

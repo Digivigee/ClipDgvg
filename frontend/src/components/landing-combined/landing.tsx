@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { ExternalIcon, GithubIcon, LiveIcon, PhoneIcon, PlugIcon, PlusIcon, SparklesIcon } from "@/components/icons";
+import { ExternalIcon, LiveIcon, PhoneIcon, PlugIcon, PlusIcon, SparklesIcon } from "@/components/icons";
 
 import { DesktopSection } from "@/components/landing/desktop-section";
 import { StudioMock } from "@/components/landing/editor-section";
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { intlLocale } from "@/i18n/config";
 import { isLandingOnlyModeEnabled } from "@/lib/app-flags";
 import { getLandingFaqs } from "@/lib/landing-faq";
-import { GITHUB_URL, HOSTED_APP_URL } from "@/lib/site";
+import { HOSTED_APP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { FinishedClips } from "./finished-clips";
 import { HeroDemo } from "./hero-demo";
@@ -25,9 +25,8 @@ import { PricingSection } from "./pricing-section";
 import { SourceTile } from "./source-tile";
 import { Steps } from "./steps";
 
-/** Rounded down, December 2026: accounts on supoclip.com and stars on the public repository. */
+/** Rounded down, December 2026. */
 const SIGNED_UP = 99_000;
-const STARS = 4_500;
 
 const NAV = [
   { href: "#how-it-works", key: "howItWorks" },
@@ -73,14 +72,13 @@ export default function CombinedLanding() {
             </p>
           </div>
           <div className="relative mt-10"><HeroDemo /></div>
-          <dl className="relative mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-2 text-center sm:gap-4">
+          <dl className="relative mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-2 text-center sm:gap-4">
             {[
               { value: `${number.format(SIGNED_UP)}+`, label: t("combined.proof.people") },
-              { value: `${number.format(STARS)}+`, label: t("combined.proof.stars"), href: GITHUB_URL },
               { value: "0", label: t("combined.proof.watermarks") },
-            ].map(({ value, label, href }) => (
+            ].map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{href ? <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{label}</a> : label}</dt>
+                <dt className="mt-1 text-xs text-muted-foreground sm:text-sm">{label}</dt>
                 <dd className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">{value}</dd>
               </div>
             ))}
@@ -137,11 +135,10 @@ export default function CombinedLanding() {
         </section>
 
         <section className="px-3 pb-20 sm:px-8 md:pb-24">
-          <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[2rem] bg-[oklch(0.147_0.004_49.25)] px-5 py-16 text-center text-white md:py-20">
+          <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[2rem] bg-[#002265] px-5 py-16 text-center text-white md:py-20">
             <h2 className="max-w-[22ch] font-display text-3xl font-bold leading-[1.08] tracking-tight text-balance sm:text-[2.75rem] [&:lang(zh)]:tracking-normal sm:[&:lang(zh)]:break-keep">{t("combined.end.title")}</h2>
             <LinkField authEnabled={authEnabled} className="mt-7 w-full max-w-xl" />
             <p className="mt-4 text-sm text-white/70">{t("combined.hero.note")}</p>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center gap-2 text-sm font-medium text-white/80 underline underline-offset-4 hover:text-white"><GithubIcon className="size-4" />{t("combined.end.selfHost")}</a>
           </div>
         </section>
       </main>
@@ -169,7 +166,9 @@ function Header({ authEnabled }: { authEnabled: boolean }) {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 xl:px-0">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.png" alt="" width={24} height={24} className="rounded-md dark:invert" />
-          <span className="font-display text-[17px] font-bold tracking-tight">SupoClip</span>
+          <span className="font-display text-[17px] font-bold tracking-tight">
+            <span className="text-foreground">Clip</span><span className="text-[#06d002]">Dgvg</span>
+          </span>
         </Link>
         <div className="hidden items-center gap-1 md:flex">
           {NAV.map(({ href, key }) => <a key={key} href={href} className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">{t(key)}</a>)}

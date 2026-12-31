@@ -33,6 +33,7 @@ import {
 } from "@/lib/billing-plans";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ChatSettings } from "@/components/agent/chat-settings";
+import { GeminiKeySettings } from "@/components/settings/gemini-key-settings";
 import { BillingIntervalToggle, ComingSoonTag, UpgradeNudge, getUpgradeState, useBillingPlanText } from "@/components/billing/upgrade-prompt";
 import { billingSummaryKey, useBillingSummary, type BillingSummary } from "@/hooks/use-billing-summary";
 import { createOptionKeys, fetchFonts } from "@/lib/queries/create-options";
@@ -55,7 +56,6 @@ import { track } from "@/lib/datafast";
 import Link from "next/link";
 import { AlertIcon, CheckIcon, ChevronRightIcon, ClockIcon, LoadingIcon, TeamIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { DEFAULT_SITE_URL, GITHUB_URL } from "@/lib/site";
 import { FontSelectOption, type FontOption } from "@/components/font-select-option";
 
 const NO_FONTS: FontOption[] = [];
@@ -738,6 +738,8 @@ export default function SettingsPage() {
           </>
         )}
 
+        <GeminiKeySettings />
+
         <ChatSettings />
 
         <nav className="-mx-4 space-y-1">
@@ -777,9 +779,7 @@ export default function SettingsPage() {
         <section aria-labelledby="about-title">
           <h2 id="about-title" className="sr-only">{t("about.title")}</h2>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span>{t("about.credit")}</span>
-            <a className="underline-offset-4 hover:text-foreground hover:underline" href={GITHUB_URL}>{t("about.repository")}</a>
-            <a className="underline-offset-4 hover:text-foreground hover:underline" href={DEFAULT_SITE_URL}>supoclip.com</a>
+            <span>ClipDgvg · Powered by your Google Gemini API key</span>
           </p>
         </section>
       </div>

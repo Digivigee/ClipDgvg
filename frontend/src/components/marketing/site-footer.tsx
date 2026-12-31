@@ -14,8 +14,6 @@ import {
   COMPANY_PHONE,
   COMPANY_REGISTERED_ADDRESS,
   DISCORD_COMMUNITY_URL,
-  GITHUB_URL,
-  SOURCE_LICENSE_URL,
 } from "@/lib/site";
 
 const linkClassName = "hover:text-foreground transition-colors";
@@ -77,20 +75,13 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-md dark:invert" />
+            <Image src="/logo.png" alt="ClipDgvg" width={24} height={24} className="rounded-md dark:invert" />
             <span className="text-sm font-semibold" style={{ fontFamily: "var(--font-syne), system-ui" }}>
-              SupoClip
+              <span className="text-foreground">Clip</span><span className="text-[#06d002]">Dgvg</span>
             </span>
           </Link>
           <p className="mt-3 max-w-xs text-xs leading-6 text-muted-foreground">
             {t("footer.tagline")}
-          </p>
-          <p className="mt-1 max-w-xs text-xs leading-5 text-muted-foreground">
-            {t.rich("footer.licenseNotice", {
-              license: (text) => (
-                <a href={SOURCE_LICENSE_URL} className="underline underline-offset-2 hover:text-foreground">{text}</a>
-              ),
-            })}
           </p>
           <p className="mt-2 max-w-xs text-xs leading-5 text-muted-foreground">
             {t("footer.operator", { company: COMPANY_NAME })}
@@ -100,7 +91,6 @@ export function SiteFooter() {
             <span className="block">{COMPANY_PHONE}</span>
           </address>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={linkClassName}>{t("footer.github")}</a>
             <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={linkClassName}>{t("footer.ios")}</a>
             <a href="/llms.txt" className={linkClassName}>llms.txt</a>
             <span>&copy; {new Date().getFullYear()} {COMPANY_NAME}</span>

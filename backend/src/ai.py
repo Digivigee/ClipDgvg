@@ -14,19 +14,21 @@ from pydantic_ai import Agent, NativeOutput
 from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.models import Model
 from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.models.ollama import OllamaModel
 from pydantic_ai.models.openai import OpenAIResponsesModel
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.profiles.openai import OpenAIModelProfile
 from pydantic_ai.profiles.anthropic import AnthropicModelProfile
 from pydantic_ai.providers.anthropic import AnthropicProvider
+from pydantic_ai.providers.google import GoogleProvider
 from pydantic_ai.providers.ollama import OllamaProvider
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 from . import stream_moments
-from .config import Config, get_config
+from .config import Config, get_config, is_user_byok_active
 from .clip_duration import clip_duration
 from .hook_titles import clip_lines
 from .runtime_settings import apply_settings_to_process_env
@@ -571,6 +573,16 @@ def _build_transcript_model(
             profile=profile,
             settings=openrouter_settings,
         )
+    if provider in {"google", "google-gla"}:
+        if not provider_model_name:
+            raise RuntimeError(
+                "Selected LLM provider is Google Gemini, but no model name was provided. "
+                "Use the format google-gla:<model>, for example google-gla:gemini-2.5-flash."
+            )
+        return GoogleModel(
+            provider_model_name,
+            provider=GoogleProvider(api_key=runtime_config.google_api_key),
+        )
     if provider != "ollama":
         return model_name
 
@@ -612,7 +624,8 @@ def get_transcript_agent(clip_length: str = "auto") -> Agent[None, CompactTransc
         runtime_config.ollama_api_key,
     )
     if _transcript_agent is None or _transcript_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         config_error = _get_missing_llm_key_error(model_name, runtime_config)
         if config_error:
             raise RuntimeError(config_error)
@@ -712,7 +725,8 @@ def get_rerank_agent(stream: bool = False) -> Agent:
         runtime_config.ollama_api_key,
     )
     if _rerank_agent is None or _rerank_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         config_error = _get_missing_llm_key_error(model_name, runtime_config)
         if config_error:
             raise RuntimeError(config_error)
@@ -792,7 +806,8 @@ def get_clip_edge_agent() -> Agent[None, ClipEdgeReview]:
         runtime_config.ollama_api_key,
     )
     if _edge_agent is None or _edge_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         config_error = _get_missing_llm_key_error(model_name, runtime_config)
         if config_error:
             raise RuntimeError(config_error)
@@ -938,7 +953,8 @@ def get_broll_agent() -> Agent[None, BRollPlan]:
         runtime_config.ollama_api_key,
     )
     if _broll_agent is None or _broll_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         config_error = _get_missing_llm_key_error(model_name, runtime_config)
         if config_error:
             raise RuntimeError(config_error)
@@ -1382,7 +1398,8 @@ def get_hook_title_agent() -> Agent:
         runtime_config.ollama_api_key,
     )
     if _hook_title_agent is None or _hook_title_agent_signature != signature:
-        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        if not is_user_byok_active():
+            apply_settings_to_process_env(runtime_config.as_runtime_settings())
         config_error = _get_missing_llm_key_error(model_name, runtime_config)
         if config_error:
             raise RuntimeError(config_error)

@@ -245,6 +245,7 @@ def create_app(
     from .api.routes.api_keys import router as api_keys_router
     from .api.routes.branding import router as branding_router
     from .api.routes.account import router as account_router
+    from .api.routes.ai_key import router as ai_key_router
     from .api.routes.preferences import router as preferences_router
     from .api.routes.social import router as social_router
     from .api.routes.agent import router as agent_router
@@ -269,6 +270,7 @@ def create_app(
     app.include_router(api_keys_router)
     app.include_router(branding_router)
     app.include_router(account_router)
+    app.include_router(ai_key_router)
     app.include_router(preferences_router)
     app.include_router(social_router)
     app.include_router(agent_router)

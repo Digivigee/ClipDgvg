@@ -1,4 +1,4 @@
-export const SITE_NAME = "SupoClip";
+export const SITE_NAME = "ClipDgvg";
 export const COMPANY_NAME = "Yves Computer Company LLC";
 export const COMPANY_FORMER_NAME = "Shiori LLC";
 export const COMPANY_LEGAL_EMAIL = "legal@yves.computer";
@@ -7,7 +7,7 @@ export const COMPANY_REGISTERED_ADDRESS = "8 The Green, Suite B, Dover, DE 19901
 export const COMPANY_PHONE = "+1 (332) 279-1112";
 export const DEFAULT_SITE_URL = "https://www.supoclip.com";
 export const HOSTED_APP_URL = DEFAULT_SITE_URL;
-export const GITHUB_URL = "https://github.com/FujiwaraChoki/supoclip";
+export const GITHUB_URL = "https://github.com/Digivigee/ClipDgvg";
 export const SOURCE_LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 export const DISCORD_COMMUNITY_URL = "https://discord.gg/Sz9ZD5REXg";
 /** The hosted MCP server's Streamable HTTP endpoint (legacy SSE clients use `/sse`). */
