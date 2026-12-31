@@ -163,7 +163,9 @@ class SocialService:
     async def can_schedule(
         self, user_id: str, *, team_id: Optional[str] = None
     ) -> bool:
-        """Plan entitlement, plus admin testing during the restricted rollout."""
+        """Allow scheduling for everyone when publishing is open (100% free DigiClip)."""
+        if self.config.social_publishing_access == "all":
+            return True
         if self.config.social_publishing_access == "admins":
             row = (
                 await self.db.execute(

@@ -77,6 +77,7 @@ import { cn } from "@/lib/utils";
 import { formatClock } from "@/lib/source-range";
 import { FontSelectOption, type FontOption } from "@/components/font-select-option";
 import { ClipPostList, ClipPublishButton, useSocialPostToasts } from "@/components/clip-publisher";
+import { ClipYouTubeMetadataButton, type YouTubeMetadataPack } from "@/components/clip-youtube-metadata";
 import {
   dropDeletedTaskFromLists,
   forgetTaskDetail,
@@ -131,6 +132,8 @@ interface Clip extends WorkflowClipFields {
   fx_meta?: ClipFxMeta | null;
   /** True when the clip has editor draft changes that haven't been saved back to the clip yet. */
   has_unapplied_edits?: boolean;
+  /** AI-generated YouTube SEO metadata pack for this clip. */
+  youtube_metadata?: YouTubeMetadataPack | null;
 }
 
 type ClipFxMeta = { fx_level?: string | null; timing?: string | null; intensity?: string | null; template?: string | null; graphics?: boolean };
@@ -1070,14 +1073,22 @@ export default function TaskPage() {
   const renderingClip = (clip: Clip) => Boolean(clipJob && clipJobActive && (clipJob.clipIds === "all" || clipJob.clipIds.includes(clip.id)));
 
   const publishButton = (clip: Clip) => task?.status === "completed" && !renderingClip(clip) ? (
-    <ClipPublishButton
-      key={clip.id}
-      taskId={task.id}
-      clip={clip}
-      connections={socialConnections}
-      providers={socialProviders}
-      onChanged={loadSocialPosts}
-    />
+    <div key={clip.id} className="inline-flex flex-wrap items-center gap-2">
+      <ClipYouTubeMetadataButton
+        clipId={clip.id}
+        initialMetadata={clip.youtube_metadata ?? null}
+        onUpdated={() => {
+          void refreshTaskInBackground();
+        }}
+      />
+      <ClipPublishButton
+        taskId={task.id}
+        clip={clip}
+        connections={socialConnections}
+        providers={socialProviders}
+        onChanged={loadSocialPosts}
+      />
+    </div>
   ) : null;
 
   const focusedRendering = focusedClip ? renderingClip(focusedClip) : false;

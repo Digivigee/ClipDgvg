@@ -61,6 +61,13 @@ interface PublishableClip extends WorkflowClipFields {
   hook_title: string | null;
   text: string | null;
   has_unapplied_edits?: boolean;
+  youtube_metadata?: {
+    title?: string;
+    description?: string;
+    hashtags?: string[];
+    tags?: string[];
+    thumbnail_prompt?: string;
+  } | null;
 }
 
 interface ClipPublishButtonProps {
@@ -427,11 +434,19 @@ export function ClipPublishButton({
     const nextIds = retained.length ? retained : available.slice(0, 1).map((connection) => connection.id);
     setError(null);
     setSubmissions({});
+    const ytMeta = clip.youtube_metadata;
     const plannedCaption = clip.workflow_meta?.post_caption?.trim();
-    setTitle(clip.hook_title
-      || (clip.workflow_role === "part" && clip.part_number ? tTask("partLabel", { n: clip.part_number }) : t("clipFallback", { order: clip.clip_order })));
-    setCaption(plannedCaption || clip.text || "");
-    setHashtags("");
+    const ytDescription = ytMeta?.description?.trim();
+    const ytHashtags = Array.isArray(ytMeta?.hashtags) && ytMeta.hashtags.length > 0
+      ? ytMeta.hashtags.join(" ")
+      : "";
+    setTitle(
+      ytMeta?.title?.trim()
+      || clip.hook_title
+      || (clip.workflow_role === "part" && clip.part_number ? tTask("partLabel", { n: clip.part_number }) : t("clipFallback", { order: clip.clip_order })),
+    );
+    setCaption(ytDescription || plannedCaption || clip.text || "");
+    setHashtags(ytHashtags);
     setSchedule(false);
     setScheduledFor(toLocalDateTimeInput(new Date(Date.now() + 60 * 60 * 1000)));
     setAccountIds(nextIds);
@@ -444,8 +459,8 @@ export function ClipPublishButton({
       if (connection.provider === "tiktok") void loadPrivacyOptions(connection.id, epoch);
     }
     setOpen(true);
-    // A series part arrives with a caption written for it (it teases the next part); keep it.
-    if (nextIds[0] && !plannedCaption) void generateCaption(nextIds[0]);
+    // Keep pre-generated SEO description or series caption instead of overwriting.
+    if (nextIds[0] && !plannedCaption && !ytDescription) void generateCaption(nextIds[0]);
   };
 
   const toggleAccount = (id: string) => {

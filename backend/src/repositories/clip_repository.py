@@ -64,6 +64,13 @@ def _clip_logo(row: Any) -> Dict[str, Any]:
     return {"logo": value} if isinstance(value, dict) else {}
 
 
+def _youtube_metadata(row: Any) -> Dict[str, Any]:
+    """``{"youtube_metadata": …}`` when generated for the clip."""
+    value = getattr(row, "youtube_metadata", None)
+    value = json.loads(value) if isinstance(value, str) else value
+    return {"youtube_metadata": value} if isinstance(value, dict) and value else {}
+
+
 def _with_fx_meta(statement: str) -> str:
     """The newest clip INSERT with ``fx_meta`` added (column, value and upsert)."""
     out = statement.replace(
@@ -78,9 +85,10 @@ def _with_fx_meta(statement: str) -> str:
     return out
 
 
-# ``logo`` is read through ``to_jsonb`` so a worker that starts before the column exists reads none.
+# ``logo`` and ``youtube_metadata`` are read through ``to_jsonb`` so a worker that starts before the column exists reads none.
 _CLIP_COLUMNS = """id, task_id, filename, file_path, start_time, end_time, duration,
-       text, relevance_score, reasoning, clip_order, created_at, to_jsonb(generated_clips)->'logo' AS logo"""
+       text, relevance_score, reasoning, clip_order, created_at, to_jsonb(generated_clips)->'logo' AS logo,
+       to_jsonb(generated_clips)->'youtube_metadata' AS youtube_metadata"""
 _SCORE_COLUMNS = """virality_score, hook_score, engagement_score, value_score, shareability_score, hook_type,
        hook_title"""
 _WORKFLOW_COLUMNS = "workflow_role, part_number, workflow_meta"
@@ -323,6 +331,7 @@ class ClipRepository:
                     "workflow_meta": _workflow_meta(getattr(row, "workflow_meta", None)),
                     **_fx_meta(row),
                     **_clip_logo(row),
+                    **_youtube_metadata(row),
                 }
             )
 
@@ -416,7 +425,27 @@ class ClipRepository:
             "thumbnail_url": clip_thumbnail_url(row.task_id, row.id, row.filename),
             **_fx_meta(row),
             **_clip_logo(row),
+            **_youtube_metadata(row),
         }
+
+    @staticmethod
+    async def update_youtube_metadata(
+        db: AsyncSession,
+        clip_id: str,
+        metadata: Dict[str, Any],
+    ) -> None:
+        """Persist the AI-generated YouTube SEO metadata pack on a clip."""
+        await db.execute(
+            sa_text(
+                """
+                UPDATE generated_clips
+                SET youtube_metadata = CAST(:metadata AS JSONB)
+                WHERE id = :clip_id
+                """
+            ),
+            {"clip_id": clip_id, "metadata": json.dumps(metadata)},
+        )
+        await commit_unless_editing(db)
 
     @staticmethod
     async def update_clip(

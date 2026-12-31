@@ -1268,6 +1268,24 @@ class TaskService(ClipEditingMixin):
                     if pending_clip_path is not None:
                         pending_clip_paths.discard(pending_clip_path)
                     pending_clip_path = None
+                    try:
+                        from .youtube_metadata_service import generate_youtube_metadata_pack
+                        yt_pack = await generate_youtube_metadata_pack(
+                            self.db,
+                            user_id=user_id,
+                            transcript=clip_info.get("text", ""),
+                            duration_seconds=float(clip_info.get("duration") or 0),
+                            source_title=str(task_row.get("source_title") or "") or None,
+                            hook_title=clip_info.get("hook_title"),
+                        )
+                        async with session_lock:
+                            await self.clip_repo.update_youtube_metadata(self.db, clip_id, yt_pack)
+                    except Exception as meta_exc:
+                        logger.warning(
+                            "Skipped automatic YouTube metadata for clip %s: %s",
+                            clip_id,
+                            meta_exc,
+                        )
                     stage_timings["persist_seconds"] = round(
                         stage_timings.get("persist_seconds", 0) + perf_counter() - persist_start, 3
                     )
