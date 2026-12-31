@@ -1965,6 +1965,22 @@ export default function HomeApp({ agentMoved = false, preview }: {
             </div>
           </form>
 
+          {hasSource && (
+            <div data-testid="clip-style-steps" className="mt-4 space-y-3 text-left">
+              <FaceTrackerPicker
+                sourceUrl={sourceType === "upload" ? (rangeOffer?.uploadedUrl ?? "") : url}
+                value={trackingSelection}
+                onChange={setTrackingSelection}
+                disabled={isLoading}
+              />
+              <ViralTemplatePicker
+                value={viralTemplateId}
+                onChange={setViralTemplateId}
+                disabled={isLoading}
+              />
+            </div>
+          )}
+
           {liveClippingOn && billingSummary?.can_clip_live && !url.trim() && !file && (
             <p data-tour="live-hint" className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
               <span aria-hidden className="inline-flex size-1.5 shrink-0 rounded-full bg-red-500" />
