@@ -59,7 +59,7 @@ describe("/api/social/callback/[provider]", () => {
 
   it("redirects to sign-in guidance when the session is gone", async () => {
     vi.mocked(getServerSession).mockResolvedValue(null);
-    const { request, context } = callbackRequest("tiktok", { code: "abc", state: "xyz" });
+    const { request, context } = callbackRequest("instagram", { code: "abc", state: "xyz" });
 
     const response = await GET(request, context);
 
@@ -110,11 +110,11 @@ describe("/api/social/callback/[provider]", () => {
   });
 
   it("hands mobile handshakes back to the app without needing a web session", async () => {
-    const { request, context } = callbackRequest("tiktok", { code: "abc", state: "m.state-1" });
+    const { request, context } = callbackRequest("instagram", { code: "abc", state: "m.state-1" });
     const response = await GET(request, context);
     const location = new URL(response.headers.get("location")!);
     expect(`${location.protocol}//${location.host}`).toBe("supoclip://social-callback");
-    expect(location.searchParams.get("provider")).toBe("tiktok");
+    expect(location.searchParams.get("provider")).toBe("instagram");
     expect(location.searchParams.get("code")).toBe("abc");
     expect(location.searchParams.get("state")).toBe("m.state-1");
     expect(getServerSession).not.toHaveBeenCalled();

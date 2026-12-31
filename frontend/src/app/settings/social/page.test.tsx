@@ -99,15 +99,15 @@ describe("SocialSettingsPage", () => {
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) =>
       String(input) === "/api/social/providers"
         ? Response.json({ enabled: true, providers: [youtube] })
-        : Response.json({ connections: [connection, { ...connection, id: "conn-2", provider: "tiktok", display_name: "Ada on TikTok", status: "reauth_required" }] })));
+        : Response.json({ connections: [connection, { ...connection, id: "conn-2", provider: "instagram", display_name: "Ada on Instagram", status: "reauth_required" }] })));
 
     render(<SocialSettingsPage />, { wrapper: TooltipProvider });
 
     expect(await screen.findByText("Ada Clips")).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["YouTube", "TikTok"]);
+    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["YouTube Shorts", "Instagram Reels"]);
     expect(screen.getAllByRole("link", { name: "Connect" })).toHaveLength(1);
     expect(screen.getByText("Reconnect needed")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Reconnect" })).toHaveAttribute("href", "/api/social/connect/tiktok");
+    expect(screen.getByRole("link", { name: "Reconnect" })).toHaveAttribute("href", "/api/social/connect/instagram");
   });
 
   it("explains a server without social publishing", async () => {

@@ -114,16 +114,16 @@ it("keeps the form when connections refresh while the sheet is open", async () =
   expect(screen.getByLabelText("Title")).toHaveValue("My edited title");
 });
 
-it("requires a deliberate TikTok visibility choice after loading account permissions", async () => {
+it("requires a deliberate Instagram visibility choice after loading account permissions", async () => {
   render(
     <ClipPublishButton
       taskId="task-1"
       clip={clip}
-      connections={[connection({ provider: "tiktok" })]}
+      connections={[connection({ provider: "instagram" })]}
       providers={[
         provider({
-          provider: "tiktok",
-          display_name: "TikTok",
+          provider: "instagram",
+          display_name: "Instagram Reels",
           supported_privacy_levels: ["public", "private"],
           default_privacy_level: "private",
         }),
@@ -137,19 +137,19 @@ it("requires a deliberate TikTok visibility choice after loading account permiss
   expect(screen.getByRole("button", { name: "Publish now" })).toBeDisabled();
 });
 
-it("excludes an old TikTok connection when only YouTube is enabled", async () => {
+it("excludes an unconfigured Instagram connection when only YouTube is enabled", async () => {
 
   render(
     <ClipPublishButton
       taskId="task-1"
       clip={clip}
       connections={[
-        connection({ id: "old-tiktok", provider: "tiktok", display_name: "Disabled account" }),
+        connection({ id: "old-instagram", provider: "instagram", display_name: "Disabled account" }),
         connection(),
       ]}
       providers={[
         provider(),
-        provider({ provider: "tiktok", display_name: "TikTok", configured: false }),
+        provider({ provider: "instagram", display_name: "Instagram Reels", configured: false }),
       ]}
       onChanged={vi.fn()}
     />,
@@ -187,10 +187,10 @@ it("reports failed post actions with a toast", async () => {
 it("shows a spinner while a post is uploading and offers no actions", () => {
   const post = {
     id: "post-2",
-    provider: "tiktok",
+    provider: "instagram",
     status: "publishing",
     error_message: null,
-    account: { display_name: "My TikTok", username: null, avatar_url: null, status: "active" },
+    account: { display_name: "My Instagram", username: null, avatar_url: null, status: "active" },
     metrics: null,
   } as unknown as SocialPost;
   render(<ClipPostList posts={[post]} onChanged={vi.fn()} />);
@@ -198,8 +198,8 @@ it("shows a spinner while a post is uploading and offers no actions", () => {
   expect(screen.queryByRole("button", { name: "Post actions" })).toBeNull();
 });
 
-const tikTokConnection = () => connection({ id: "tt-1", provider: "tiktok", display_name: "My TikTok" });
-const tikTokProvider = () => provider({ provider: "tiktok", display_name: "TikTok", supported_privacy_levels: ["public", "private"], default_privacy_level: "private" });
+const instagramConnection = () => connection({ id: "ig-1", provider: "instagram", display_name: "My Instagram" });
+const instagramProvider = () => provider({ provider: "instagram", display_name: "Instagram Reels", supported_privacy_levels: ["public", "private"], default_privacy_level: "private" });
 
 type PostBody = { social_account_id: string; privacy_level: string; title: string; caption: string; scheduled_for?: string };
 function mockPublishing(reply?: (body: PostBody, attempt: number) => Response | Promise<Response>) {
@@ -216,11 +216,11 @@ function mockPublishing(reply?: (body: PostBody, attempt: number) => Response | 
 }
 
 async function openMultiPublisher(onChanged = vi.fn()) {
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[connection(), tikTokConnection()]} providers={[provider(), tikTokProvider()]} onChanged={onChanged} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[connection(), instagramConnection()]} providers={[provider(), instagramProvider()]} onChanged={onChanged} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   await waitFor(() => expect(screen.getByLabelText("Caption")).toHaveValue("A shared caption"));
-  fireEvent.click(screen.getByRole("checkbox", { name: /TikTok · My TikTok/ }));
-  const visibility = screen.getByLabelText("Visibility · TikTok · My TikTok");
+  fireEvent.click(screen.getByRole("checkbox", { name: /Instagram Reels · My Instagram/ }));
+  const visibility = screen.getByLabelText("Visibility · Instagram Reels · My Instagram");
   await waitFor(() => expect(visibility).toBeEnabled());
   fireEvent.keyDown(visibility, { key: "Enter" });
   fireEvent.click(await screen.findByRole("option", { name: "Private (only me)" }));
@@ -232,12 +232,12 @@ it("publishes to both selected accounts with independent platform defaults", asy
   const changed = await openMultiPublisher();
   expect(screen.getByRole("checkbox", { name: /YouTube · My Channel/ })).toBeChecked();
   expect(screen.getByLabelText("Visibility · YouTube · My Channel")).toHaveTextContent("Public");
-  expect(screen.getByLabelText("Visibility · TikTok · My TikTok")).toHaveTextContent("Private (only me)");
+  expect(screen.getByLabelText("Visibility · Instagram Reels · My Instagram")).toHaveTextContent("Private (only me)");
   fireEvent.click(screen.getByRole("button", { name: "Publish to 2 accounts" }));
   await waitFor(() => expect(changed).toHaveBeenCalledOnce());
   expect(requests).toEqual([
     expect.objectContaining({ social_account_id: "acc-1", caption: "A shared caption", privacy_level: "public" }),
-    expect.objectContaining({ social_account_id: "tt-1", caption: "A shared caption", privacy_level: "private" }),
+    expect.objectContaining({ social_account_id: "ig-1", caption: "A shared caption", privacy_level: "private" }),
   ]);
   expect(screen.queryByRole("dialog")).toBeNull();
 });
@@ -257,23 +257,23 @@ it("schedules a separate post for every selected account at the same time", asyn
 });
 
 it("retries only a rejected account after another account accepts its post", async () => {
-  const requests = mockPublishing((body, attempt) => body.social_account_id === "tt-1" && attempt === 1
-    ? Response.json({ detail: "Reconnect TikTok first" }, { status: 400 })
+  const requests = mockPublishing((body, attempt) => body.social_account_id === "ig-1" && attempt === 1
+    ? Response.json({ detail: "Reconnect Instagram first" }, { status: 400 })
     : Response.json({ post: { id: `post-${body.social_account_id}`, status: "queued" } }));
   const changed = await openMultiPublisher();
   fireEvent.click(screen.getByRole("button", { name: "Publish to 2 accounts" }));
-  expect(await screen.findByText("Reconnect TikTok first")).toBeInTheDocument();
+  expect(await screen.findByText("Reconnect Instagram first")).toBeInTheDocument();
   await waitFor(() => expect(screen.getByRole("button", { name: "Publish now" })).toBeEnabled());
   expect(screen.getByRole("checkbox", { name: /YouTube · My Channel/ })).toBeDisabled();
   expect(screen.getByText("Already submitted accounts won’t be sent again.")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Publish now" }));
   await waitFor(() => expect(changed).toHaveBeenCalledTimes(2));
-  expect(requests.map((body) => body.social_account_id)).toEqual(["acc-1", "tt-1", "tt-1"]);
+  expect(requests.map((body) => body.social_account_id)).toEqual(["acc-1", "ig-1", "ig-1"]);
 });
 
 it.each(["network", "server"])("does not resend an account when its %s result is uncertain", async (failure) => {
   const requests = mockPublishing((body) => {
-    if (body.social_account_id === "tt-1") {
+    if (body.social_account_id === "ig-1") {
       if (failure === "network") throw new TypeError("Connection lost");
       return Response.json({ detail: "Gateway error" }, { status: 502 });
     }
@@ -283,7 +283,7 @@ it.each(["network", "server"])("does not resend an account when its %s result is
   fireEvent.click(screen.getByRole("button", { name: "Publish to 2 accounts" }));
   expect(await screen.findByText(/Check the clip’s post list/)).toBeInTheDocument();
   await waitFor(() => expect(changed).toHaveBeenCalledOnce());
-  expect(screen.getByRole("checkbox", { name: /TikTok · My TikTok/ })).toBeDisabled();
+  expect(screen.getByRole("checkbox", { name: /Instagram Reels · My Instagram/ })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Publish now" })).toBeDisabled();
   expect(requests).toHaveLength(2);
 });
@@ -292,7 +292,7 @@ it("requires at least one selected account", async () => {
   const requests = mockPublishing();
   await openMultiPublisher();
   fireEvent.click(screen.getByRole("checkbox", { name: /YouTube · My Channel/ }));
-  fireEvent.click(screen.getByRole("checkbox", { name: /TikTok · My TikTok/ }));
+  fireEvent.click(screen.getByRole("checkbox", { name: /Instagram Reels · My Instagram/ }));
   expect(screen.getByRole("button", { name: "Publish now" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Generate caption" })).toBeDisabled();
   expect(requests).toHaveLength(0);
@@ -300,12 +300,12 @@ it("requires at least one selected account", async () => {
 
 it("does not choose an account that requires reconnection", async () => {
   mockPublishing();
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[connection({ status: "reauth_required" }), tikTokConnection()]} providers={[provider(), tikTokProvider()]} onChanged={vi.fn()} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[connection({ status: "reauth_required" }), instagramConnection()]} providers={[provider(), instagramProvider()]} onChanged={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   expect(screen.getByRole("checkbox", { name: /YouTube · My Channel/ })).toBeDisabled();
-  expect(screen.getByRole("checkbox", { name: /TikTok · My TikTok/ })).toBeChecked();
+  expect(screen.getByRole("checkbox", { name: /Instagram Reels · My Instagram/ })).toBeChecked();
   await waitFor(() => expect(screen.getByLabelText("Caption")).toHaveValue("A shared caption"));
-  expect(fetch).toHaveBeenCalledWith("/api/social/captions", expect.objectContaining({ body: JSON.stringify({ task_id: "task-1", clip_id: "clip-1", provider: "tiktok" }) }));
+  expect(fetch).toHaveBeenCalledWith("/api/social/captions", expect.objectContaining({ body: JSON.stringify({ task_id: "task-1", clip_id: "clip-1", provider: "instagram" }) }));
 });
 
 it("validates a shared title before sending any selected account", async () => {
@@ -333,7 +333,7 @@ it("does not submit twice while the first multi-account request is pending", asy
   await waitFor(() => expect(changed).toHaveBeenCalledOnce());
 });
 
-it("never offers public when TikTok reports only private for the account", async () => {
+it("never offers public when Instagram reports only private for the account", async () => {
   const requests: PostBody[] = [];
   vi.stubGlobal("fetch", vi.fn(async (url: string, options?: RequestInit) => {
     if (url.includes("publishing-options")) return Response.json({ privacy_levels: ["private"] });
@@ -341,7 +341,7 @@ it("never offers public when TikTok reports only private for the account", async
     requests.push(JSON.parse(options!.body as string));
     return Response.json({ post: { id: "private-post", status: "queued" } });
   }));
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[tikTokConnection()]} providers={[tikTokProvider()]} onChanged={vi.fn()} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[instagramConnection()]} providers={[instagramProvider()]} onChanged={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   const visibility = await screen.findByLabelText("Visibility");
   await waitFor(() => expect(visibility).toBeEnabled());
@@ -356,24 +356,24 @@ it("never offers public when TikTok reports only private for the account", async
   expect(requests[0].privacy_level).toBe("private");
 });
 
-it("tells users of an unaudited TikTok app to make their account private", async () => {
+it("tells users of a restricted Instagram app to make their account private", async () => {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("publishing-options")
     ? Response.json({ privacy_levels: ["private"], requires_private_account: true })
     : Response.json({ caption: "Caption" })));
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[tikTokConnection()]} providers={[tikTokProvider()]} onChanged={vi.fn()} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[instagramConnection()]} providers={[instagramProvider()]} onChanged={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   expect(await screen.findByText(/Private account before publishing/)).toBeInTheDocument();
   expect(screen.queryByText(/Public isn’t available/)).toBeNull();
 });
 
-it("blocks posting if current TikTok permissions cannot be loaded", async () => {
+it("blocks posting if current Instagram permissions cannot be loaded", async () => {
   const fetcher = vi.fn(async (url: string) => url.includes("publishing-options")
-    ? Response.json({ detail: "TikTok is unavailable" }, { status: 503 })
+    ? Response.json({ detail: "Instagram is unavailable" }, { status: 503 })
     : Response.json({ caption: "Caption" }));
   vi.stubGlobal("fetch", fetcher);
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[tikTokConnection()]} providers={[tikTokProvider()]} onChanged={vi.fn()} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[instagramConnection()]} providers={[instagramProvider()]} onChanged={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
-  expect(await screen.findByText("TikTok is unavailable")).toBeInTheDocument();
+  expect(await screen.findByText("Instagram is unavailable")).toBeInTheDocument();
   expect(screen.getByLabelText("Visibility")).toBeDisabled();
   expect(screen.getByRole("button", { name: "Publish now" })).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Publish now" }));
@@ -385,7 +385,7 @@ it("refreshing account permissions clears an earlier visibility choice", async (
   vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("publishing-options")
     ? Response.json({ privacy_levels: ++checks === 1 ? ["public", "private"] : ["private"] })
     : Response.json({ caption: "Caption" })));
-  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[tikTokConnection()]} providers={[tikTokProvider()]} onChanged={vi.fn()} />);
+  render(<ClipPublishButton taskId="task-1" clip={clip} connections={[instagramConnection()]} providers={[instagramProvider()]} onChanged={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   const visibility = await screen.findByLabelText("Visibility");
   await waitFor(() => expect(visibility).toBeEnabled());
