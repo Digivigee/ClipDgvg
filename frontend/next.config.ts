@@ -67,14 +67,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/download", destination: "/", permanent: true },
-      { source: "/downloads", destination: "/", permanent: true },
-      { source: "/downloads/:path*", destination: "/", permanent: true },
-      { source: "/affiliate", destination: "/", permanent: true },
-      { source: "/blog", destination: "/", permanent: true },
-      { source: "/blog/:path*", destination: "/", permanent: true },
-      { source: "/open-source-video-clipper", destination: "/", permanent: true },
-      { source: "/changelog", destination: "/", permanent: true },
+      { source: "/download", destination: "/", statusCode: 301 },
+      { source: "/downloads", destination: "/", statusCode: 301 },
+      { source: "/downloads/:path*", destination: "/", statusCode: 301 },
+      { source: "/affiliate", destination: "/", statusCode: 301 },
+      { source: "/blog", destination: "/", statusCode: 301 },
+      { source: "/blog/:path*", destination: "/", statusCode: 301 },
+      { source: "/open-source-video-clipper", destination: "/", statusCode: 301 },
+      { source: "/changelog", destination: "/", statusCode: 301 },
     ];
   },
   async rewrites() {
