@@ -35,16 +35,24 @@ class SaveAiKeyPayload(BaseModel):
     verify: bool = False
 
 
-async def _verify_gemini_key(api_key: str) -> tuple[bool, Optional[str]]:
-    """Lightweight check against Google Gemini models endpoint."""
-    url = "https://generativelanguage.googleapis.com/v1beta/models"
+async def _verify_gemini_key(api_key: str, model: str) -> tuple[bool, Optional[str]]:
+    """Verify the Google Gemini API key works with the chosen model."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get(url, params={"key": api_key, "pageSize": 1})
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            response = await client.post(
+                url,
+                params={"key": api_key},
+                json={"contents": [{"parts": [{"text": "Reply OK"}]}]},
+            )
         if response.status_code == 200:
             return True, None
         if response.status_code in {400, 401, 403}:
             return False, "Google Gemini rejected this API key. Please check the key in Google AI Studio."
+        if response.status_code == 404:
+            return False, f"Gemini model '{model}' is not available for this API key. Try Gemini 3.5 Flash Lite."
+        if response.status_code == 503:
+            return False, f"Gemini model '{model}' is temporarily busy. Try Gemini 3.5 Flash Lite or retry shortly."
         return False, f"Could not verify API key right now (HTTP {response.status_code})."
     except httpx.HTTPError as exc:
         logger.warning("Gemini key verification network error: %s", type(exc).__name__)
@@ -65,7 +73,7 @@ async def put_ai_key(
 ):
     ctx = await resolve_auth_context(request, db, get_config(), session_only=True)
     try:
-        normalize_gemini_model(payload.model)
+        normalized_model = normalize_gemini_model(payload.model)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from None
 
@@ -77,7 +85,7 @@ async def put_ai_key(
             if not existing:
                 raise HTTPException(status_code=400, detail="Please enter your Google Gemini API key.")
             key_to_verify = existing.api_key
-        ok, error_message = await _verify_gemini_key(key_to_verify)
+        ok, error_message = await _verify_gemini_key(key_to_verify, normalized_model)
         if not ok:
             raise HTTPException(status_code=400, detail=error_message)
 

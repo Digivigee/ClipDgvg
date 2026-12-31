@@ -26,23 +26,25 @@ interface GeminiKeyStatus {
 }
 
 const DEFAULT_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-pro",
-  "gemini-2.0-flash",
+  "gemini-3.5-flash-lite",
   "gemini-3-flash-preview",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+  "gemini-3.1-pro-preview",
 ];
 
 const MODEL_LABELS: Record<string, string> = {
-  "gemini-2.5-flash": "Gemini 2.5 Flash (Recommended — fast & low cost)",
-  "gemini-2.5-pro": "Gemini 2.5 Pro (Best reasoning quality)",
-  "gemini-2.0-flash": "Gemini 2.0 Flash",
+  "gemini-3.5-flash-lite": "Gemini 3.5 Flash Lite (Recommended — fast & reliable)",
   "gemini-3-flash-preview": "Gemini 3 Flash Preview",
+  "gemini-3.5-flash": "Gemini 3.5 Flash",
+  "gemini-3.8-flash": "Gemini 3.8 Flash (Highest quality)",
+  "gemini-3.1-pro-preview": "Gemini 3.1 Pro Preview",
 };
 
 export function GeminiKeySettings() {
   const [status, setStatus] = useState<GeminiKeyStatus | null>(null);
   const [apiKeyInput, setApiKeyInput] = useState("");
-  const [model, setModel] = useState("gemini-2.5-flash");
+  const [model, setModel] = useState("gemini-3.5-flash-lite");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState(false);
@@ -59,7 +61,7 @@ export function GeminiKeySettings() {
         }
         if (active) {
           setStatus(data);
-          setModel(data.model || "gemini-2.5-flash");
+          setModel(data.model || "gemini-3.5-flash-lite");
         }
       } catch (err) {
         if (active) {

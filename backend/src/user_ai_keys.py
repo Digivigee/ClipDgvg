@@ -19,14 +19,22 @@ from .runtime_settings import decrypt_setting_value, encrypt_setting_value
 logger = logging.getLogger(__name__)
 
 PROVIDER_GOOGLE = "google"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 ALLOWED_GEMINI_MODELS: tuple[str, ...] = (
-    "gemini-2.5-flash",
-    "gemini-2.5-pro",
-    "gemini-2.0-flash",
+    "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
+    "gemini-3.5-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-pro-preview",
 )
+
+DEPRECATED_GEMINI_MODEL_ALIASES: dict[str, str] = {
+    "gemini-2.5-flash": "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite": "gemini-3.5-flash-lite",
+    "gemini-2.5-pro": "gemini-3.5-flash-lite",
+    "gemini-2.0-flash": "gemini-3.5-flash-lite",
+}
 
 GEMINI_KEY_REQUIRED_MESSAGE = (
     "Please add your Google Gemini API key in Settings before generating clips."
@@ -56,6 +64,7 @@ def normalize_gemini_model(model: Optional[str]) -> str:
         candidate = candidate.split(":", 1)[1].strip()
     if not candidate:
         return DEFAULT_GEMINI_MODEL
+    candidate = DEPRECATED_GEMINI_MODEL_ALIASES.get(candidate, candidate)
     if candidate in ALLOWED_GEMINI_MODELS:
         return candidate
     raise ValueError(
@@ -87,7 +96,8 @@ async def get_user_gemini_key(db: AsyncSession, user_id: Optional[str]) -> Optio
         return None
     if not api_key:
         return None
-    model = (row["model"] or DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    raw_model = (row["model"] or DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    model = DEPRECATED_GEMINI_MODEL_ALIASES.get(raw_model, raw_model)
     if model not in ALLOWED_GEMINI_MODELS:
         model = DEFAULT_GEMINI_MODEL
     return UserGeminiKey(
@@ -129,7 +139,8 @@ async def get_user_gemini_status(db: AsyncSession, user_id: str) -> dict:
             configured = True
     except Exception as exc:
         logger.warning("Failed to decrypt Gemini key status for user %s: %s", user_id, type(exc).__name__)
-    model = (row["model"] or DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    raw_model = (row["model"] or DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    model = DEPRECATED_GEMINI_MODEL_ALIASES.get(raw_model, raw_model)
     updated_at = row["updated_at"].isoformat() if row["updated_at"] else None
     return {
         "configured": configured,

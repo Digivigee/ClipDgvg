@@ -731,11 +731,11 @@ def is_user_byok_active() -> bool:
 
 
 @contextmanager
-def use_user_gemini_config(api_key: str, model: str = "gemini-2.5-flash"):
+def use_user_gemini_config(api_key: str, model: str = "gemini-3.5-flash-lite"):
     """Temporarily route all AI calls in this async task through one user's Gemini key."""
     base = get_config()
     scoped = copy(base)
-    model_name = model.strip() if model else "gemini-2.5-flash"
+    model_name = model.strip() if model else "gemini-3.5-flash-lite"
     if not model_name.startswith(("google-gla:", "google:")):
         full_model = f"google-gla:{model_name}"
     else:

@@ -719,7 +719,18 @@ def transcribe_with_whisper(
         model_name,
         whisper_language or "auto",
     )
-    return model.transcribe(str(audio_path), word_timestamps=True, language=whisper_language)
+    use_fp16 = False
+    try:
+        import torch
+        use_fp16 = bool(torch.cuda.is_available())
+    except Exception:
+        use_fp16 = False
+    return model.transcribe(
+        str(audio_path),
+        word_timestamps=True,
+        language=whisper_language,
+        fp16=use_fp16,
+    )
 
 
 STRAY_WORD_SECONDS = 1.5
