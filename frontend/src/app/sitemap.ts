@@ -20,7 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     throw new Error("CHANGELOG.md has no dated sections");
   }
   const changelogUpdated = new Date(`${latestChangelog.date}T00:00:00.000Z`);
-  const currentDate = new Date("2026-07-27T00:00:00.000Z");
   const latestBlogUpdate = new Date(Math.max(...blogPosts.map(post => new Date(`${post.updatedAt}T00:00:00.000Z`).getTime())));
 
   return [
@@ -123,16 +122,46 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ],
     },
     {
+      url: `${siteUrl}/about`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteUrl}/contact`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${siteUrl}/privacy`,
-      lastModified: new Date("2026-10-05T00:00:00.000Z"),
-      changeFrequency: "yearly",
-      priority: 0.2,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${siteUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.2,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteUrl}/cookie-policy`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${siteUrl}/disclaimer`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${siteUrl}/dmca`,
+      lastModified: new Date("2026-12-31T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
   ];
 }

@@ -8,6 +8,7 @@ import { AttributionTracker } from "@/components/attribution-tracker";
 import { DataFastIdentity } from "@/components/datafast-identity";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { CookieConsentBanner } from "@/components/cookie-consent";
 import { FeedbackButton } from "@/components/feedback-button";
 import { PostHogIdentity } from "@/components/posthog-identity";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -143,6 +144,7 @@ export default async function RootLayout({
               <PostHogIdentity />
               <AttributionTracker />
               <FeedbackButton />
+              <CookieConsentBanner />
               <Toaster />
             </TooltipProvider>
           </NextIntlClientProvider>

@@ -6,7 +6,7 @@ import { HomeRouter } from "@/components/home-router";
 import { IntlScope } from "@/components/intl-scope";
 import { assignLanding, LANDING_COOKIE } from "@/lib/landing-experiment";
 import { getLandingFaqs } from "@/lib/landing-faq";
-import { APP_STORE_URL, COMPANY_NAME, COMPANY_PHONE, getSiteUrl } from "@/lib/site";
+import { COMPANY_NAME, getSiteUrl } from "@/lib/site";
 import { pageAlternates } from "@/lib/seo";
 
 const siteUrl = getSiteUrl();
@@ -58,16 +58,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       legalName: COMPANY_NAME,
       url: siteUrl,
       logo: `${siteUrl}/logo.png`,
-      telephone: COMPANY_PHONE,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "8 The Green, Suite B",
-        addressLocality: "Dover",
-        addressRegion: "DE",
-        postalCode: "19901",
-        addressCountry: "US",
+        addressCountry: "IN",
       },
-      sameAs: ["https://github.com/Digivigee/ClipDgvg", APP_STORE_URL],
+      sameAs: ["https://github.com/Digivigee/ClipDgvg"],
     },
     {
       "@context": "https://schema.org",

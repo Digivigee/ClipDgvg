@@ -1,194 +1,142 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { getLocale, getTranslations } from "next-intl/server";
-import { ExternalIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { intlLocale } from "@/i18n/config";
-import { HOSTED_APP_URL, getSiteUrl } from "@/lib/blog-posts";
-import {
-  COMPANY_FORMER_NAME,
-  COMPANY_LEGAL_EMAIL,
-  COMPANY_NAME,
-  COMPANY_REGISTERED_ADDRESS,
-  COMPANY_REGISTRATION_NUMBER,
-} from "@/lib/site";
+import { LegalPageShell, LegalSection } from "@/components/marketing/legal-shell";
 import { pageAlternates } from "@/lib/seo";
+import { COMPANY_LEGAL_EMAIL, COMPANY_NAME, DEFAULT_SITE_URL, SUPPORT_EMAIL, getSiteUrl } from "@/lib/site";
 
-const LAST_UPDATED = "2026-12-05";
-const CONTACT_EMAIL = "support@supoclip.com";
-
-function formatLegalDate(locale: string) {
-  return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${LAST_UPDATED}T00:00:00.000Z`),
-  );
-}
+const LAST_UPDATED = "December 31, 2026";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("legal");
   const url = `${getSiteUrl()}/terms`;
-
   return {
-    title: { absolute: `SupoClip.com ${t("terms.title")}` },
-    description: t("terms.metaDescription"),
+    title: { absolute: "Terms of Service | ClipDgvg" },
+    description:
+      "Terms of Service governing access to and use of ClipDgvg, including user-supplied Google Gemini API keys, copyright responsibilities, and acceptable use.",
     alternates: pageAlternates("/terms"),
     openGraph: {
-      title: t("terms.ogTitle"),
-      description: t("terms.ogDescription"),
+      title: "Terms of Service | ClipDgvg",
+      description: "Terms of Service for ClipDgvg AI video clipping platform.",
       type: "website",
       url,
-      siteName: "SupoClip",
+      siteName: "ClipDgvg",
     },
   };
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export default function TermsOfServicePage() {
   return (
-    <section className="space-y-3">
-      <h2
-        className="text-2xl font-bold tracking-tight"
-        style={{ fontFamily: "var(--font-syne), var(--font-geist-sans), system-ui" }}
-      >
-        {title}
-      </h2>
-      <div className="space-y-3 text-base leading-7 text-muted-foreground">{children}</div>
-    </section>
-  );
-}
-
-export default async function TermsOfServicePage() {
-  const t = await getTranslations("legal");
-  const locale = await getLocale();
-  const updated = formatLegalDate(locale);
-
-  return (
-    <main className="min-h-screen bg-background text-foreground">
-      <header className="border-b bg-background/95">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="rounded-lg dark:invert" />
-            <span
-              className="text-lg font-bold tracking-tight"
-              style={{ fontFamily: "var(--font-syne), var(--font-geist-sans), system-ui" }}
-            >
-              SupoClip
-            </span>
-          </Link>
-          <a href={HOSTED_APP_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
-              {t("hostedApp")}
-              <ExternalIcon className="h-3.5 w-3.5" />
-            </Button>
+    <LegalPageShell
+      title="Terms of Service"
+      subtitle={`Rules and guidelines for using ClipDgvg (${DEFAULT_SITE_URL}), operated by ${COMPANY_NAME}.`}
+      lastUpdated={LAST_UPDATED}
+      activePath="/terms"
+    >
+      <LegalSection title="1. Acceptance of Terms">
+        <p>
+          By accessing or using <strong>ClipDgvg</strong> (operated by <strong>{COMPANY_NAME}</strong> at{" "}
+          <a href={DEFAULT_SITE_URL} className="text-foreground underline underline-offset-4">
+            {DEFAULT_SITE_URL}
           </a>
-        </div>
-      </header>
-
-      <article className="mx-auto max-w-3xl px-6 py-14 md:py-20">
-        <div className="space-y-3">
-          <h1
-            className="text-4xl font-extrabold tracking-tight sm:text-5xl"
-            style={{ fontFamily: "var(--font-syne), var(--font-geist-sans), system-ui" }}
-          >
-            SupoClip.com {t("terms.title")}
-          </h1>
-          <p className="text-sm text-muted-foreground">{t("lastUpdated", { date: updated })}</p>
-          <p className="rounded-lg border bg-muted/40 px-4 py-3 text-sm leading-6 text-muted-foreground">
-            {t("bindingNotice")}
-          </p>
-        </div>
-
-        <div className="mt-12 space-y-10">
-          <Section title={t("terms.agreement.title")}>
-            <p>
-              {t("terms.agreement.p1", { company: COMPANY_NAME, formerCompany: COMPANY_FORMER_NAME })}
-            </p>
-            <p>
-              {t.rich("operatorDetails", {
-                company: COMPANY_NAME,
-                registration: COMPANY_REGISTRATION_NUMBER,
-                address: COMPANY_REGISTERED_ADDRESS,
-                legalEmail: COMPANY_LEGAL_EMAIL,
-                legal: (chunks) => (
-                  <a className="text-foreground underline" href={`mailto:${COMPANY_LEGAL_EMAIL}`}>
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </p>
-            <p>{t("terms.agreement.p2")}</p>
-          </Section>
-
-          <Section title={t("terms.account.title")}>
-            <p>{t("terms.account.p1")}</p>
-          </Section>
-
-          <Section title={t("terms.content.title")}>
-            <p>{t("terms.content.p1")}</p>
-            <p>{t("terms.content.p2")}</p>
-          </Section>
-
-          <Section title={t("terms.billing.title")}>
-            <p>{t("terms.billing.p1")}</p>
-            <p className="font-medium text-foreground">{t("terms.billing.webLabel")}</p>
-            <p>{t("terms.billing.web")}</p>
-            <p className="font-medium text-foreground">{t("terms.billing.iosLabel")}</p>
-            <p>{t("terms.billing.ios")}</p>
-            <p>{t("terms.billing.p2")}</p>
-          </Section>
-
-          <Section title={t("terms.acceptable.title")}>
-            <ul className="list-disc space-y-2 pl-6">
-              <li>{t("terms.acceptable.li1")}</li>
-              <li>{t("terms.acceptable.li2")}</li>
-              <li>{t("terms.acceptable.li3")}</li>
-              <li>{t("terms.acceptable.li4")}</li>
-            </ul>
-            <p>{t("terms.acceptable.closing")}</p>
-          </Section>
-
-          <Section title={t("terms.ip.title")}>
-            <p>{t("terms.ip.p1", { company: COMPANY_NAME })}</p>
-          </Section>
-
-          <Section title={t("terms.disclaimers.title")}>
-            <p>{t("terms.disclaimers.p1")}</p>
-          </Section>
-
-          <Section title={t("terms.liability.title")}>
-            <p>{t("terms.liability.p1", { company: COMPANY_NAME })}</p>
-          </Section>
-
-          <Section title={t("terms.termination.title")}>
-            <p>{t("terms.termination.p1")}</p>
-          </Section>
-
-          <Section title={t("terms.changes.title")}>
-            <p>{t("terms.changes.p1")}</p>
-          </Section>
-
-          <Section title={t("terms.contact.title")}>
-            <p>
-              {t.rich("terms.contact.body", {
-                email: (chunks) => (
-                  <a className="text-foreground underline" href={`mailto:${CONTACT_EMAIL}`}>
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </p>
-          </Section>
-        </div>
-
-        <div className="mt-14 border-t pt-8 text-sm text-muted-foreground">
-          <Link href="/privacy" className="underline hover:text-foreground">
-            {t("terms.privacyLink")}
+          ), you agree to be bound by these Terms of Service and our{" "}
+          <Link href="/privacy" className="text-foreground underline underline-offset-4">
+            Privacy Policy
           </Link>
-          <span className="mx-2">&middot;</span>
-          <Link href="/" className="underline hover:text-foreground">
-            {t("back")}
+          . If you do not agree with any part of these terms, please do not use the service.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="2. User Accounts">
+        <p>
+          You are responsible for maintaining the confidentiality of your account credentials and for all activities
+          conducted under your account. You must provide accurate information and notify us promptly at{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-foreground underline underline-offset-4">
+            {SUPPORT_EMAIL}
+          </a>{" "}
+          if you suspect unauthorized access.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="3. Bring-Your-Own Google Gemini API Key (BYOK)">
+        <p>
+          ClipDgvg allows you to supply your own Google Gemini API key to power AI clip selection, titles, and editing
+          suggestions. By saving a Gemini API key:
+        </p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>You confirm you are authorized to use that API key and accept all Google API terms and usage charges.</li>
+          <li>You remain solely responsible for quotas, rate limits, and billing on your Google AI Studio / Cloud account.</li>
+          <li>You may remove or rotate your saved key at any time inside Account Settings.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="4. Content Ownership & Copyright Responsibility">
+        <p>
+          You retain all ownership rights to original videos and clips you upload or create. However, you represent
+          and warrant that you own or have obtained all necessary rights, licenses, or permissions to download,
+          process, edit, and publish any source video you submit to ClipDgvg.
+        </p>
+        <p>
+          Do not use ClipDgvg to infringe third-party copyrights, trademarks, or privacy rights. See our{" "}
+          <Link href="/dmca" className="text-foreground underline underline-offset-4">
+            DMCA &amp; Copyright Policy
+          </Link>{" "}
+          for takedown procedures.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="5. Acceptable Use">
+        <p>You agree not to use ClipDgvg to:</p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>Process or distribute unlawful, abusive, defamatory, harmful, or infringing content.</li>
+          <li>Circumvent security controls, rate limits, or access another user&apos;s account or API keys.</li>
+          <li>Interfere with platform infrastructure through automated abuse, scraping, or denial-of-service attacks.</li>
+          <li>Violate the terms of service of third-party platforms (such as YouTube, Twitch, Kick, or Google).</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="6. Advertising & Third-Party Links">
+        <p>
+          ClipDgvg may display advertisements served by third-party networks (including Google AdSense) and may link
+          to external websites. We do not control or endorse third-party sites, products, or advertisements.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="7. Intellectual Property">
+        <p>
+          The ClipDgvg brand, website interface, custom design assets, and original editorial content are owned by{" "}
+          {COMPANY_NAME} or its licensors and are protected by applicable intellectual property laws.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="8. Disclaimer of Warranties & Limitation of Liability">
+        <p>
+          ClipDgvg is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of
+          any kind, express or implied. To the maximum extent permitted by law, {COMPANY_NAME} shall not be liable
+          for any indirect, incidental, special, or consequential damages resulting from your use of the service or
+          from AI-generated outputs. Please also read our{" "}
+          <Link href="/disclaimer" className="text-foreground underline underline-offset-4">
+            Disclaimer
           </Link>
-        </div>
-      </article>
-    </main>
+          .
+        </p>
+      </LegalSection>
+
+      <LegalSection title="9. Termination">
+        <p>
+          We reserve the right to suspend or terminate accounts that violate these Terms or our Acceptable Use rules,
+          with or without notice when necessary to protect the platform or comply with legal obligations.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="10. Changes & Contact">
+        <p>
+          We may update these Terms from time to time. Continued use of ClipDgvg after changes are posted constitutes
+          acceptance of the revised Terms. Questions may be sent to{" "}
+          <a href={`mailto:${COMPANY_LEGAL_EMAIL}`} className="text-foreground underline underline-offset-4">
+            {COMPANY_LEGAL_EMAIL}
+          </a>
+          .
+        </p>
+      </LegalSection>
+    </LegalPageShell>
   );
 }

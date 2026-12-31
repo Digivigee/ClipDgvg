@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "focal-sphinx-8tpdm",
+    "production": "focal-sphinx-8tpdm"
+  }
+}
