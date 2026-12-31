@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...database import get_db
 from ...media.face_tracker import DEFAULT_SCAN_DIR, detect_faces_in_video, get_scan_dir
-from ...utils.async_utils import run_in_thread
+from ...utils.async_helpers import run_in_thread
 
 logger = logging.getLogger(__name__)
 
