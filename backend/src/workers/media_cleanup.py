@@ -19,7 +19,7 @@ from ..media_storage import MediaStorage, VIDEO_SUFFIXES, STORAGE_ERRORS, is_s3
 from botocore.exceptions import ClientError
 from ..editor_document import editor_dir
 from ..local_volume import volume_id
-from ..repositories.media_repository import source_guard, queue_delete
+from ..repositories.media_repository import queue_clip_delete, source_guard, queue_delete
 from ..repositories.upload_repository import LAST_ACTIVITY
 from ..youtube_utils import get_youtube_video_id
 from ..utils.async_helpers import run_in_thread
@@ -248,6 +248,11 @@ def local_orphan_candidates(storage: MediaStorage):
         for directory in entries(editor):
             if directory.is_dir() and max((modified(p) for p in entries(directory)), default=0) < cutoff:
                 yield str(directory), True
+    face_scans = root / "face_scans"
+    if face_scans.exists():
+        for directory in entries(face_scans):
+            if directory.is_dir() and max([modified(directory), *(modified(p) for p in entries(directory))]) < cutoff:
+                yield str(directory), True
 
 
 def stored_orphan_candidates(storage: MediaStorage):
@@ -452,16 +457,17 @@ async def _expire_one_upload_session(db, storage, row) -> None:
 
 
 async def _expire_finished_upload_sessions(db, storage) -> None:
-    """Drop completed and aborted sessions after two days, and their local files.
+    """Drop completed and aborted sessions after media retention window, and their local files.
 
     A session whose ``video_path`` is still a task source stays. That row is the
     ownership record, and the file is still in use. Local storage has no bucket,
     so this expiry runs even when the multipart-abort loop does not.
     """
+    retention_hours = max(1, int(getattr(storage.config, "media_retention_hours", 24)))
     rows = (await db.execute(text("""
         SELECT id, video_path FROM media_upload_sessions
         WHERE state IN ('completed', 'aborted')
-          AND created_at < NOW() - INTERVAL '2 days'
+          AND created_at < NOW() - make_interval(hours => :hours)
           AND NOT EXISTS (
               SELECT 1 FROM sources s
               JOIN tasks t ON t.source_id = s.id
@@ -471,7 +477,7 @@ async def _expire_finished_upload_sessions(db, storage) -> None:
               SELECT 1 FROM live_sessions l
               WHERE l.status = 'active' AND l.recording_url = media_upload_sessions.video_path
           )
-    """))).all()
+    """), {"hours": retention_hours})).all()
     # Release this read before waiting on a task create. The locked re-check
     # below is what decides whether the file is still free.
     await db.rollback()
@@ -569,3 +575,120 @@ async def sweep_orphaned_media(ctx):
     async with AsyncSessionLocal() as db:
         await queue_orphans(db, storage, candidates)
         await drain_deletions(db, storage)
+
+
+async def purge_expired_media(ctx):
+    """Automatically delete finished tasks, clips, and media files older than MEDIA_RETENTION_HOURS (default 24h).
+
+    Active/processing tasks, tasks with scheduled/publishing social posts, and
+    style-learning references are preserved until they are no longer in use.
+    """
+    storage = MediaStorage()
+    retention_hours = max(1, int(getattr(storage.config, "media_retention_hours", 24)))
+    deleted_tasks = 0
+    queued_clips = 0
+
+    async with AsyncSessionLocal() as db:
+        rows = (await db.execute(text("""
+            SELECT t.id, t.source_id, s.url AS source_url,
+                   t.source_metadata->>'storage_reference' AS storage_ref
+            FROM tasks t
+            LEFT JOIN sources s ON s.id = t.source_id
+            WHERE t.status IN ('completed', 'error', 'cancelled')
+              AND COALESCE(t.completed_at, t.updated_at, t.created_at)
+                  < NOW() - make_interval(hours => :hours)
+              AND NOT EXISTS (
+                  SELECT 1 FROM social_posts sp
+                  WHERE sp.status IN ('scheduled', 'publishing', 'pending')
+                    AND (
+                        sp.task_id = t.id
+                        OR sp.clip_id IN (
+                            SELECT gc.id FROM generated_clips gc WHERE gc.task_id = t.id
+                        )
+                    )
+              )
+              AND NOT EXISTS (
+                  SELECT 1 FROM style_learning_clips slc
+                  JOIN generated_clips gc ON gc.file_path = slc.reference
+                  WHERE gc.task_id = t.id
+              )
+            ORDER BY COALESCE(t.completed_at, t.updated_at, t.created_at) ASC
+            LIMIT 100
+        """), {"hours": retention_hours})).mappings().all()
+        await db.rollback()
+
+        for row in rows:
+            task_id = row["id"]
+            source_url = row["source_url"] or ""
+            storage_ref = row["storage_ref"]
+            try:
+                locked = (await db.execute(
+                    text("SELECT id FROM tasks WHERE id = :task_id FOR UPDATE SKIP LOCKED"),
+                    {"task_id": task_id},
+                )).first()
+                if locked is None:
+                    await db.rollback()
+                    continue
+
+                clips = (await db.execute(
+                    text("SELECT id, task_id, filename, file_path FROM generated_clips WHERE task_id = :task_id"),
+                    {"task_id": task_id},
+                )).mappings().all()
+                for clip in clips:
+                    await queue_clip_delete(db, dict(clip))
+                    queued_clips += 1
+
+                if source_url.startswith("upload://"):
+                    shared = bool((await db.execute(text("""
+                        SELECT EXISTS (
+                            SELECT 1 FROM tasks t2
+                            JOIN sources s2 ON s2.id = t2.source_id
+                            WHERE s2.url = :url AND t2.id <> :task_id
+                        ) OR EXISTS (
+                            SELECT 1 FROM live_sessions l
+                            WHERE l.status = 'active' AND l.recording_url = :url
+                        )
+                    """), {"url": source_url, "task_id": task_id})).scalar())
+                    if not shared:
+                        if source_url.startswith("upload://s3/"):
+                            await queue_delete(db, storage.source_reference(source_url))
+                        else:
+                            local_path = _finished_local_upload(storage, source_url)
+                            if local_path is not None:
+                                await queue_delete(db, str(local_path))
+                                await queue_delete(db, str(local_path.with_name(f"{local_path.stem}.capped.mp4")))
+
+                if storage_ref:
+                    ref_shared = bool((await db.execute(text("""
+                        SELECT EXISTS (
+                            SELECT 1 FROM tasks
+                            WHERE id <> :task_id
+                              AND source_metadata->>'storage_reference' = :ref
+                        )
+                    """), {"task_id": task_id, "ref": storage_ref})).scalar())
+                    if not ref_shared:
+                        await queue_delete(db, storage_ref)
+
+                await db.execute(text("DELETE FROM tasks WHERE id = :task_id"), {"task_id": task_id})
+                await db.commit()
+                deleted_tasks += 1
+            except Exception:
+                await db.rollback()
+                logger.exception("Failed to purge expired task %s", task_id)
+
+        await _expire_finished_upload_sessions(db, storage)
+        local_candidates = await run_in_thread(lambda: list(local_orphan_candidates(storage)))
+        await queue_orphans(db, storage, local_candidates)
+        await drain_deletions(db, storage)
+
+    logger.info(
+        "Expired media purge complete: retention_hours=%d deleted_tasks=%d queued_clips=%d",
+        retention_hours,
+        deleted_tasks,
+        queued_clips,
+    )
+    return {
+        "retention_hours": retention_hours,
+        "deleted_tasks": deleted_tasks,
+        "queued_clips": queued_clips,
+    }

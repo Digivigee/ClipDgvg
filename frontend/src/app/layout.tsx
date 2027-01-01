@@ -9,6 +9,7 @@ import { DataFastIdentity } from "@/components/datafast-identity";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CookieConsentBanner } from "@/components/cookie-consent";
+import { MediaRetentionBanner } from "@/components/media-retention-banner";
 import { FeedbackButton } from "@/components/feedback-button";
 import { PostHogIdentity } from "@/components/posthog-identity";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -136,6 +137,7 @@ export default async function RootLayout({
           <QueryProvider>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <TooltipProvider>
+              <MediaRetentionBanner />
               {children}
               <DataFastIdentity />
               <PostHogIdentity />

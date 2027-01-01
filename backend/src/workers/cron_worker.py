@@ -29,7 +29,12 @@ from ..observability import configure_logging  # noqa: E402
 from ..cancellation_reviews.runner import process_cancellation_reviews  # noqa: E402
 from ..feedback.delivery import deliver_feedback_webhooks  # noqa: E402
 from ..style_learning.upkeep import continue_learning_runs, delete_expired_learning_media  # noqa: E402
-from .media_cleanup import cleanup_media, copy_pending_uploads, sweep_orphaned_media  # noqa: E402
+from .media_cleanup import (  # noqa: E402
+    cleanup_media,
+    copy_pending_uploads,
+    purge_expired_media,
+    sweep_orphaned_media,
+)
 from .redis_settings import arq_redis_settings, on_arq_startup  # noqa: E402
 from .media_replication import check_media_storage, replicate_pending_media  # noqa: E402
 from .tasks import (  # noqa: E402
@@ -72,6 +77,8 @@ class CronWorkerSettings:
             run_at_startup=True,
         ),
         scheduled(sweep_orphaned_media, hour={0, 6, 12, 18}, minute=15),
+        # Delete completed/failed/cancelled media and tasks older than MEDIA_RETENTION_HOURS (24h).
+        scheduled(purge_expired_media, minute=12, second=0, timeout=1200),
         scheduled(copy_pending_uploads, second=10, run_at_startup=True, timeout=1800),
         scheduled(sweep_stale_tasks, minute=set(range(0, 60, 5)), second=30, timeout=300),
         scheduled(dispatch_scheduled_social_posts, second=0, timeout=300),
