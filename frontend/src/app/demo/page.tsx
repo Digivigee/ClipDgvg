@@ -32,11 +32,24 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: "DigiClip",
+      siteName: "DigiClip by DIGIVIGEE",
       type: "website",
+      images: [
+        {
+          url: "https://clip.digivigee.com/og-image.png?v=2",
+          width: 1200,
+          height: 630,
+          alt: "DigiClip AI Video Clipper",
+        },
+      ],
       videos: DEMO_CLIPS.map((clip) => ({ url: `${getSiteUrl()}${clip.src}`, width: 540, height: 960, type: "video/mp4" })),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://clip.digivigee.com/og-image.png?v=2"],
+    },
   };
 }
 

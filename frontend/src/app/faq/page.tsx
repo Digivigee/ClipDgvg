@@ -21,7 +21,26 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("metaTitle"),
     description: t("intro"),
     alternates: pageAlternates("/faq"),
-    openGraph: { title: t("metaTitle"), description: t("intro"), url: `${getSiteUrl()}/faq` },
+    openGraph: {
+      title: t("metaTitle"),
+      description: t("intro"),
+      url: `${getSiteUrl()}/faq`,
+      siteName: "DigiClip by DIGIVIGEE",
+      images: [
+        {
+          url: "https://clip.digivigee.com/og-image.png?v=2",
+          width: 1200,
+          height: 630,
+          alt: "DigiClip AI Video Clipper",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("intro"),
+      images: ["https://clip.digivigee.com/og-image.png?v=2"],
+    },
   };
 }
 

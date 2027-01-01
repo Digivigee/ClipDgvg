@@ -3,6 +3,13 @@ import type { Metadata } from "next";
 import { markdownPath } from "@/lib/markdown-paths";
 import { getSiteUrl } from "@/lib/site";
 
+export const DEFAULT_OG_IMAGE = {
+  url: "https://clip.digivigee.com/og-image.png?v=2",
+  width: 1200,
+  height: 630,
+  alt: "DigiClip AI Video Clipper",
+} as const;
+
 /** Canonical URL of a public page, plus the Markdown copy agents can read instead. */
 export function pageAlternates(path: string): Metadata["alternates"] {
   const siteUrl = getSiteUrl();

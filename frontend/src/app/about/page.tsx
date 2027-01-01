@@ -16,7 +16,21 @@ export async function generateMetadata(): Promise<Metadata> {
       description: "About DigiClip — AI video clipping built for modern creators.",
       type: "website",
       url,
-      siteName: "DigiClip",
+      siteName: "DigiClip by DIGIVIGEE",
+      images: [
+        {
+          url: "https://clip.digivigee.com/og-image.png?v=2",
+          width: 1200,
+          height: 630,
+          alt: "DigiClip AI Video Clipper",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "About Us | DigiClip",
+      description: "About DigiClip — AI video clipping built for modern creators.",
+      images: ["https://clip.digivigee.com/og-image.png?v=2"],
     },
   };
 }

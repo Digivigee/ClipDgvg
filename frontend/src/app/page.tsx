@@ -13,13 +13,23 @@ const siteUrl = getSiteUrl();
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketing");
-  const title = t("metadata.title");
+  const title = "DigiClip – Free AI Video Clipper for Reels & Shorts";
+  const description =
+    "Turn long videos into viral 9:16 Reels, Shorts & clips with AI face tracking and auto-captions. 100% Free, No Watermark — by DIGIVIGEE.";
+  const socialDescription =
+    "100% Free, Online AI Video Clipper. Zero Watermarks. Auto Face Tracking & Captions.";
+  const ogImage = {
+    url: "https://clip.digivigee.com/og-image.png?v=2",
+    width: 1200,
+    height: 630,
+    alt: "DigiClip AI Video Clipper",
+  };
 
   return {
     title: {
       absolute: title,
     },
-    description: t("metadata.description"),
+    description,
     alternates: pageAlternates("/"),
     keywords: [
       t("metadata.keywords.clipper"),
@@ -30,15 +40,17 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       title,
-      description: t("metadata.openGraphDescription"),
-      url: siteUrl,
-      siteName: "DigiClip",
+      description: socialDescription,
+      url: "https://clip.digivigee.com",
+      siteName: "DigiClip by DIGIVIGEE",
       type: "website",
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: t("metadata.twitterDescription"),
+      description: socialDescription,
+      images: [ogImage],
     },
   };
 }
