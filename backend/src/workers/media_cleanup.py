@@ -253,6 +253,16 @@ def local_orphan_candidates(storage: MediaStorage):
         for directory in entries(face_scans):
             if directory.is_dir() and max([modified(directory), *(modified(p) for p in entries(directory))]) < cutoff:
                 yield str(directory), True
+    clip_thumbs = root / "clip-thumbnails"
+    if clip_thumbs.exists():
+        for path in entries(clip_thumbs):
+            if path.is_file() and modified(path) < cutoff:
+                yield str(path), False
+    yt_cache = root / "youtube-cache"
+    if yt_cache.exists():
+        for directory in entries(yt_cache):
+            if directory.is_dir() and max([modified(directory), *(modified(p) for p in entries(directory))]) < cutoff:
+                yield str(directory), True
 
 
 def stored_orphan_candidates(storage: MediaStorage):
