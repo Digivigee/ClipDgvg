@@ -4,9 +4,10 @@ import { markdownPath } from "@/lib/markdown-paths";
 import { getSiteUrl } from "@/lib/site";
 
 export const DEFAULT_OG_IMAGE = {
-  url: "https://clip.digivigee.com/og-image.png?v=2",
+  url: "https://clip.digivigee.com/og-image.png",
   width: 1200,
   height: 630,
+  type: "image/png",
   alt: "DigiClip AI Video Clipper",
 } as const;
 

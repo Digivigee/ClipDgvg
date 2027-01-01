@@ -49,9 +49,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const socialDescription =
     "100% Free, Online AI Video Clipper. Zero Watermarks. Auto Face Tracking & Captions.";
   const ogImage = {
-    url: "https://clip.digivigee.com/og-image.png?v=2",
+    url: "https://clip.digivigee.com/og-image.png",
     width: 1200,
     height: 630,
+    type: "image/png",
     alt: "DigiClip AI Video Clipper",
   };
 
@@ -61,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
     template: t("titleTemplate"),
   },
   description,
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL("https://clip.digivigee.com"),
   applicationName: "DigiClip",
   authors: [{ name: "DigiClip Team", url: getSiteUrl() }],
   creator: "DigiClip Team",

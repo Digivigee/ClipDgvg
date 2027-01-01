@@ -19,9 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "DigiClip by DIGIVIGEE",
       images: [
         {
-          url: "https://clip.digivigee.com/og-image.png?v=2",
+          url: "https://clip.digivigee.com/og-image.png",
           width: 1200,
           height: 630,
+          type: "image/png",
           alt: "DigiClip AI Video Clipper",
         },
       ],
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "About Us | DigiClip",
       description: "About DigiClip — AI video clipping built for modern creators.",
-      images: ["https://clip.digivigee.com/og-image.png?v=2"],
+      images: ["https://clip.digivigee.com/og-image.png"],
     },
   };
 }

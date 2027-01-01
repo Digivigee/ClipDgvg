@@ -36,9 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: "https://clip.digivigee.com/og-image.png?v=2",
+          url: "https://clip.digivigee.com/og-image.png",
           width: 1200,
           height: 630,
+          type: "image/png",
           alt: "DigiClip AI Video Clipper",
         },
       ],
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://clip.digivigee.com/og-image.png?v=2"],
+      images: ["https://clip.digivigee.com/og-image.png"],
     },
   };
 }
