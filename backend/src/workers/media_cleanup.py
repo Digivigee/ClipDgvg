@@ -229,14 +229,21 @@ def local_orphan_candidates(storage: MediaStorage):
             for path in entries(directory):
                 if path.is_file() and path.suffix.lower() in VIDEO_SUFFIXES and modified(path) < cutoff:
                     yield str(path), False
+    temp_cutoff = time.time() - 3600
     if root.exists():
         for path in entries(root):
-            if modified(path) >= cutoff:
-                continue
-            if path.is_file() and re.fullmatch(r"[A-Za-z0-9_-]{11}\.(?:mp4|webm|mkv|m4a|transcription\.mp3|assemblyai\.mp3|part)", path.name):
-                yield str(path), False
+            if path.is_file():
+                # Reclaim abandoned yt-dlp fragment/merge/temp files after 1 hour of inactivity.
+                if modified(path) < temp_cutoff and _YTDLP_TEMP_RE.fullmatch(path.name):
+                    yield str(path), False
+                    continue
+                if modified(path) < cutoff and re.fullmatch(
+                    r"[A-Za-z0-9_-]{11}\.(?:mp4|webm|mkv|m4a|transcription\.mp3|assemblyai\.mp3|part)",
+                    path.name,
+                ):
+                    yield str(path), False
             # Reclaim interrupted staging directories, including legacy providers, and clips of a learning that was killed.
-            elif path.is_dir() and path.name.startswith(("proxy-", "apify-", "rapidapi-", "oxy-", "videoscale-", "ytdl-", "learn-")):
+            elif modified(path) < cutoff and path.is_dir() and path.name.startswith(("proxy-", "apify-", "rapidapi-", "oxy-", "videoscale-", "ytdl-", "learn-")):
                 if max((modified(p) for p in entries(path)), default=0) < cutoff:
                     yield str(path), True
     # A picked part's audio and video section, left by a worker that was killed.
@@ -321,6 +328,30 @@ def modified(path):
         return time.time()
 
 
+_YTDLP_TEMP_RE = re.compile(
+    r"[A-Za-z0-9_-]{11}(?:\.(?:f\d+|temp))+\.(?:mp4|webm|mkv|m4a|mp3)(?:\.part|\.ytdl)?|[A-Za-z0-9_-]{11}\.(?:part|ytdl)"
+)
+
+
+def _sweep_stale_ytdlp_temps(storage: MediaStorage, max_age_seconds: int = 3600) -> int:
+    """Immediately remove abandoned yt-dlp temp/fragment/part files older than max_age_seconds."""
+    root = Path(storage.config.temp_dir)
+    if not root.exists():
+        return 0
+    cutoff = time.time() - max_age_seconds
+    removed = 0
+    for path in entries(root):
+        if path.is_file() and _YTDLP_TEMP_RE.fullmatch(path.name) and modified(path) < cutoff:
+            try:
+                path.unlink(missing_ok=True)
+                removed += 1
+            except OSError:
+                logger.warning("Could not remove stale temp download %s", path.name)
+    if removed:
+        logger.info("Removed %d stale yt-dlp temp file(s)", removed)
+    return removed
+
+
 async def cleanup_media(ctx):
     storage = MediaStorage()
     async with AsyncSessionLocal() as db:
@@ -337,6 +368,7 @@ async def cleanup_media(ctx):
     # Fonts uploaded before they were kept in object storage are only on the
     # API's disk. Store them so workers on other machines can render with them.
     await run_in_thread(publish_local_user_fonts)
+    await run_in_thread(_sweep_stale_ytdlp_temps, storage)
     await sweep_local_caches(storage)
 
 
