@@ -483,6 +483,7 @@ def get_youtube_video_info(
         else YOUTUBE_METADATA_PROVIDER_YTDLP
     )
     providers = [primary_provider, secondary_provider]
+    provider_errors: list[str] = []
     last_error: Optional[Exception] = None
     geo_error: Optional[Exception] = None
     # A result without a usable length. The other provider gets one try
@@ -514,6 +515,7 @@ def get_youtube_video_info(
                 )
 
             if not has_verified_duration(video_info):
+                provider_errors.append(f"{provider}: returned no duration")
                 logger.warning(
                     "YouTube metadata provider %s returned no duration for %s",
                     provider,
@@ -538,6 +540,7 @@ def get_youtube_video_info(
             return video_info
         except Exception as exc:
             last_error = exc
+            provider_errors.append(f"{provider}: {type(exc).__name__}: {exc}")
             if is_geo_restricted_error(exc):
                 geo_error = exc
             if index == 0:
@@ -559,7 +562,11 @@ def get_youtube_video_info(
     if incomplete is not None and geo_error is None:
         return incomplete
     if last_error:
-        logger.warning("YouTube video info fetch failed for %s: %s", video_id, last_error)
+        logger.warning(
+            "YouTube video info fetch failed for %s — all providers failed: %s",
+            video_id,
+            " | ".join(provider_errors),
+        )
         if errors is not None:
             errors.append(public_download_error(last_error))
     if deadline is not None and time.monotonic() >= deadline:

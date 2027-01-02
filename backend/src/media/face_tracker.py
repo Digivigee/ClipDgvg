@@ -165,8 +165,9 @@ def _resolve_stream_and_meta(source: str) -> Tuple[str, float, int, int]:
         return source, duration, w, h
 
     # Remote URL (YouTube, Vimeo, etc.) -> resolve lightweight <=480p direct URL with yt-dlp.
+    import sys
     cmd = [
-        "yt-dlp",
+        sys.executable, "-m", "yt_dlp",
         "--no-playlist",
         "--no-warnings",
         "-f",
